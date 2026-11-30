@@ -31,6 +31,14 @@ export function conceptCountLabel(count: number): string {
   return `${count} مفهوماً`;
 }
 
+/** Arabic number agreement for consecutive days, used by the streak figures. */
+export function dayCountLabel(count: number): string {
+  if (count === 1) return "يوم";
+  if (count === 2) return "يومان";
+  if (count <= 10) return "أيام";
+  return "يوماً";
+}
+
 export const MODULE_PAGE_COPY = {
   startCta: "ابدأ اختبار هذا المحور",
   startNote: "يفتح التطبيق ويبدأ هذا الاختبار مباشرة.",

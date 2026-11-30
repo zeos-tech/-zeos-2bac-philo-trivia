@@ -11,26 +11,31 @@ export function Breadcrumbs({
   return (
     <nav
       aria-label={label}
-      className="flex flex-wrap items-center gap-2 pt-2 text-xs text-zinc-500"
+      className="flex flex-wrap items-center gap-2 pt-2 text-[13px] text-ink-3"
     >
       {items.map((item, index) => {
         const isLast = index === items.length - 1;
 
         return (
-          <span key={`${item.href}-${item.name}`} className="flex items-center gap-2">
+          <span
+            key={`${item.href}-${item.name}`}
+            className="flex items-center gap-2"
+          >
             {isLast ? (
-              <span aria-current="page" className="text-zinc-300">
+              <span aria-current="page" className="text-ink-2">
                 {item.name}
               </span>
             ) : (
               <>
                 <Link
                   href={item.href}
-                  className="transition-colors hover:text-white"
+                  className="transition-colors hover:text-ink"
                 >
                   {item.name}
                 </Link>
-                <span aria-hidden="true">/</span>
+                <span aria-hidden="true" className="text-rule-strong">
+                  /
+                </span>
               </>
             )}
           </span>

@@ -76,14 +76,14 @@ export function GameShell() {
       id={PLAY_ANCHOR}
       ref={sectionRef}
       aria-label="الاختبار التفاعلي"
-      className="relative z-10 mx-auto w-full max-w-md scroll-mt-4 px-4 pb-6"
+      className="scroll-mt-6"
     >
       <GameHeader />
 
       {attempt ? (
         <QuizSession />
       ) : (
-        <div className="animate-in fade-in slide-in-from-bottom-4 space-y-8 duration-700">
+        <div className="enter space-y-8">
           {lastResult && (
             <QuizResultCard
               result={lastResult}

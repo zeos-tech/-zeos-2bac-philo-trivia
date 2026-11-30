@@ -1,86 +1,210 @@
 @import "tailwindcss";
 
-@theme {
-  --font-sans: var(--font-cairo);
-  --font-serif: var(--font-amiri);
-  
-  /* AMOLED Dark Theme Configuration */
-  --color-background: #000000;
-  --color-surface: rgba(255, 255, 255, 0.03);
-  --color-surface-highlight: rgba(255, 255, 255, 0.08);
-  --color-border: rgba(255, 255, 255, 0.1);
-  
-  --color-text-primary: #ffffff;
-  --color-text-secondary: #a1a1aa;
-  --color-text-muted: #52525b;
-
-  --color-brand-cyan: #06b6d4;
-  --color-brand-magenta: #d946ef;
-  --color-brand-violet: #8b5cf6;
-  --color-brand-blue: #3b82f6;
-  
-}
-
+/*
+ * Paper and ink.
+ *
+ * The product lives in the exam copy: warm paper, ink text, one red pen for
+ * corrections. Light is the default; the dark theme is the same desk at night,
+ * not a different brand. Every surface, border and text colour comes from this
+ * ramp, and `pen` is the only accent in the chrome.
+ */
 :root {
-  background-color: var(--color-background);
-  color: var(--color-text-primary);
+  --paper: #f6f1e7;
+  --sheet: #fffdf8;
+  --well: #ece4d5;
+  --ink: #1c1a17;
+  --ink-2: #56504a;
+  --ink-3: #6f675c;
+  --rule: rgba(28, 26, 23, 0.12);
+  --rule-strong: rgba(28, 26, 23, 0.24);
+  --pen: #b03a2c;
+  --pen-soft: rgba(176, 58, 44, 0.07);
+  --correct: #2f6b4f;
+  --correct-soft: rgba(47, 107, 79, 0.08);
+  --action: var(--pen);
+  --on-action: #fffdf8;
+  --scrim: rgba(20, 18, 15, 0.55);
+  --lift: 0 1px 2px rgba(28, 26, 23, 0.05), 0 18px 40px -28px rgba(28, 26, 23, 0.4);
+  color-scheme: light;
 }
 
-body {
-  font-family: var(--font-sans);
-  overflow-x: hidden; /* Prevent horizontal scroll from absolute elements */
-  background-color: #000000;
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #14120f;
+    --sheet: #1c1916;
+    --well: #0f0d0b;
+    --ink: #f3ede2;
+    --ink-2: #bdb4a6;
+    --ink-3: #8d8474;
+    --rule: rgba(243, 237, 226, 0.14);
+    --rule-strong: rgba(243, 237, 226, 0.26);
+    --pen: #e6755c;
+    --pen-soft: rgba(230, 117, 92, 0.1);
+    --correct: #85b79a;
+    --correct-soft: rgba(133, 183, 154, 0.1);
+    /* At night the primary action is paper on ink, and the pen stays a mark. */
+    --action: var(--ink);
+    --on-action: #17140f;
+    --scrim: rgba(8, 7, 6, 0.7);
+    --lift: none;
+    color-scheme: dark;
+  }
 }
 
-h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-serif);
+@theme inline {
+  --font-sans: var(--font-plex-arabic), system-ui, sans-serif;
+  --font-reading: var(--font-amiri), "Noto Naskh Arabic", serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+
+  --color-paper: var(--paper);
+  --color-sheet: var(--sheet);
+  --color-well: var(--well);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-rule: var(--rule);
+  --color-rule-strong: var(--rule-strong);
+  --color-pen: var(--pen);
+  --color-pen-soft: var(--pen-soft);
+  --color-correct: var(--correct);
+  --color-correct-soft: var(--correct-soft);
+  --color-action: var(--action);
+  --color-on-action: var(--on-action);
+  --color-scrim: var(--scrim);
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Glassmorphism Utilities */
-.glass-panel {
-  background: var(--color-surface);
-  backdrop-filter: blur(12px);
-  border: 1px solid var(--color-border);
-  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /*
+   * Reading face for Arabic questions and quoted philosophy. 400 only: the
+   * hierarchy comes from size and colour, never from weight. Latin pages keep
+   * the interface face, which is the Latin partner of the Arabic one.
+   */
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-sans);
+    font-weight: 400;
+    line-height: 1.32;
+    letter-spacing: 0;
+    text-wrap: balance;
+  }
+
+  [dir="rtl"] h1,
+  [dir="rtl"] h2,
+  [dir="rtl"] h3 {
+    font-family: var(--font-reading);
+  }
+
+  ::selection {
+    background-color: var(--pen-soft);
+    color: var(--ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--pen);
+    outline-offset: 2px;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
 }
 
-.glass-button {
-  background: var(--color-surface-highlight);
-  backdrop-filter: blur(8px);
-  border: 1px solid var(--color-border);
-  transition: all 0.3s ease;
+@layer components {
+  /* A sheet of paper: the one raised surface in the product. */
+  .sheet {
+    background-color: var(--sheet);
+    border: 1px solid var(--rule);
+    border-radius: 16px;
+  }
+
+  .lift {
+    box-shadow: var(--lift);
+  }
+
+  /* Ruled lines, used only where the real exam paper shows through. */
+  .ruled {
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 31px,
+      var(--rule) 31px,
+      var(--rule) 32px
+    );
+  }
+
+  /* The teacher's margin: a pen rule beside a correction or an explanation. */
+  .margin-note {
+    border-inline-start: 2px solid var(--pen);
+    padding-inline-start: 14px;
+  }
+
+  .margin-note--ink {
+    border-inline-start-color: var(--rule-strong);
+  }
+
+  .keycap {
+    display: inline-flex;
+    min-width: 20px;
+    height: 20px;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--rule-strong);
+    border-radius: 4px;
+    background-color: var(--sheet);
+    padding-inline: 4px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    line-height: 1;
+    color: var(--ink-2);
+  }
+
+  .tnum {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum";
+  }
 }
 
-.glass-button:hover {
-  background: rgba(255, 255, 255, 0.15);
-  border-color: rgba(255, 255, 255, 0.3);
-  box-shadow: 0 0 15px var(--color-brand-cyan);
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
-/* Decorative background orbs (pure CSS, no JS) */
-@keyframes orb-drift-a {
-  0%, 100% { transform: translate(0, 0) scale(1); }
-  50% { transform: translate(100px, -50px) scale(1.2); }
+@layer utilities {
+  .enter {
+    animation: enter 280ms var(--ease-out) both;
+  }
 }
-
-@keyframes orb-drift-b {
-  0%, 100% { transform: translate(0, 0) scale(1); }
-  50% { transform: translate(-70px, 100px) scale(1.5); }
-}
-
-@keyframes orb-drift-c {
-  0%, 100% { transform: translate(0, 0) scale(1); }
-  50% { transform: translate(50px, 50px) scale(1.3); }
-}
-
-.orb-a { animation: orb-drift-a 20s ease-in-out infinite; }
-.orb-b { animation: orb-drift-b 25s ease-in-out infinite 2s; }
-.orb-c { animation: orb-drift-c 18s ease-in-out infinite 5s; }
 
 @media (prefers-reduced-motion: reduce) {
-  .orb-a,
-  .orb-b,
-  .orb-c {
+  .enter {
     animation: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
   }
 }

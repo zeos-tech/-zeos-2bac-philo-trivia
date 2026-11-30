@@ -1,10 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
 import { cn, shuffleArray } from "@/lib/utils";
-import { LiquidButton } from "@/components/ui/LiquidButton";
-import { GlassCard } from "@/components/ui/GlassCard";
+import { Button } from "@/components/ui/Button";
 import { QuizTimer } from "@/components/game/quiz/QuizTimer";
 import { AnswerOptions } from "@/components/game/quiz/AnswerOptions";
 import { ConceptFeedback } from "@/components/game/quiz/ConceptFeedback";
@@ -20,9 +18,6 @@ interface QuizCardProps {
     timeTaken?: number,
   ) => AnswerScoreBreakdown | null;
   onNext: () => void;
-  currentIndex: number;
-  total: number;
-  score: number;
   timeLimit: number;
 }
 
@@ -36,9 +31,6 @@ export function QuizCard({
   mode,
   onAnswer,
   onNext,
-  currentIndex,
-  total,
-  score,
   timeLimit,
 }: QuizCardProps) {
   const timed = mode === "timed";
@@ -69,7 +61,6 @@ export function QuizCard({
     () => shuffled.findIndex((option) => option.index === question.correctAnswer),
     [shuffled, question.correctAnswer],
   );
-
 
   // Refs are initialised in an effect: Date.now() is impure and must not run
   // during render (the component remounts per question via `key`).
@@ -234,39 +225,16 @@ export function QuizCard({
 
   const isCorrectAnswer = selectedOption === shuffledCorrectIndex;
   const showNext = isSubmitted && !isCorrectAnswer;
-  const progress = Math.round(((currentIndex + 1) / total) * 100);
 
   return (
-    <GlassCard
-      className="mx-auto w-full max-w-md !p-8 border-cyan-500/20"
-      hoverEffect={false}
-    >
-      <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
-        <div
-          role="progressbar"
-            aria-label="تقدم الاختبار"
-            aria-valuemin={0}
-            aria-valuemax={100}
-            aria-valuenow={progress}
-            className="mb-4 h-1.5 overflow-hidden rounded-full bg-white/10"
-          >
-            <div
-              className="h-full rounded-full bg-gradient-to-r from-cyan-400 to-purple-500 transition-all"
-              style={{ width: `${progress}%` }}
-          />
-        </div>
+    <div className="sheet p-5 sm:p-6">
+      <QuizTimer timed={timed} timeLeft={timeLeft} timeLimit={timeLimit} />
 
-        <p className="mb-4 text-center text-sm text-gray-400">
-          س {currentIndex + 1} / {total} | {question.category} | الإجابات
-          الصحيحة: {score}
-        </p>
+      <h3 className="mt-4 font-reading text-[21px] leading-[1.65] text-ink sm:text-[23px]">
+        {question.question}
+      </h3>
 
-        <QuizTimer timed={timed} timeLeft={timeLeft} timeLimit={timeLimit} />
-
-        <h3 className="mb-8 text-center text-xl font-bold leading-relaxed text-white drop-shadow-md">
-          {question.question}
-        </h3>
-
+      <div className="mt-5">
         <AnswerOptions
           options={shuffledOptions}
           selectedOption={selectedOption}
@@ -274,83 +242,61 @@ export function QuizCard({
           isSubmitted={isSubmitted}
           onSelect={handleSelect}
         />
+      </div>
 
-        <p aria-live="polite" className="sr-only">
-          {isSubmitted
-            ? isCorrectAnswer
-              ? "إجابة صحيحة"
-              : `إجابة خاطئة. الإجابة الصحيحة هي: ${shuffledOptions[shuffledCorrectIndex]}`
-            : ""}
+      <p aria-live="polite" className="sr-only">
+        {isSubmitted
+          ? isCorrectAnswer
+            ? "إجابة صحيحة"
+            : `إجابة خاطئة. الإجابة الصحيحة هي: ${shuffledOptions[shuffledCorrectIndex]}`
+          : ""}
+      </p>
+
+      {showNext && (
+        <ConceptFeedback
+          moduleId={question.moduleId}
+          questionId={question.id}
+          category={question.category}
+        />
+      )}
+
+      <div className="mt-6 flex items-center gap-2">
+        <Button
+          className="flex-1"
+          onClick={showNext ? () => onNext() : handleSubmit}
+          disabled={!showNext && (selectedOption === null || isSubmitted)}
+        >
+          {showNext ? "التالي" : isSubmitted ? "النتيجة" : "تأكيد الإجابة"}
+        </Button>
+
+        {!isSubmitted && (
+          <Button variant="quiet" onClick={handleSkip}>
+            تخطي
+          </Button>
+        )}
+      </div>
+
+      <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
+        <p className="hidden items-center gap-1.5 text-[13px] text-ink-3 sm:flex">
+          <span className="keycap">1</span>
+          <span className="keycap">2</span>
+          <span className="keycap">3</span>
+          <span className="keycap">4</span>
+          للاختيار
+          <span className="keycap ms-1">Enter</span>
+          للتأكيد
         </p>
 
-        {showNext && (
-          <ConceptFeedback
-            moduleId={question.moduleId}
-            questionId={question.id}
-            category={question.category}
-          />
+        {isSubmitted && earnedPoints > 0 && (
+          <p className="font-mono text-[13px] text-correct tnum">
+            +{earnedPoints}
+          </p>
         )}
 
-        <div className="mt-8 flex gap-2">
-          <LiquidButton
-            onClick={showNext ? () => onNext() : handleSubmit}
-            disabled={!showNext && (selectedOption === null || isSubmitted)}
-            className={cn(
-              "flex-1",
-              !showNext &&
-                (selectedOption === null || isSubmitted) &&
-                "cursor-not-allowed opacity-50 grayscale",
-            )}
-            variant="primary"
-          >
-            {showNext ? "التالي" : isSubmitted ? "النتيجة..." : "تأكيد الإجابة"}
-          </LiquidButton>
-
-          {!isSubmitted && (
-            <button
-              type="button"
-              onClick={handleSkip}
-              className="rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm font-bold text-zinc-300 transition-colors hover:bg-white/10"
-            >
-              تخطي
-            </button>
-          )}
-        </div>
-
-        <p className="mt-3 hidden text-center text-[10px] text-zinc-600 sm:block">
-          اختصارات: 1–4 للاختيار، Enter للتأكيد
-        </p>
-
-        <AnimatePresence>
-          {isSubmitted && earnedPoints > 0 && (
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -20 }}
-              className="mt-4 text-center"
-            >
-              <div className="inline-block rounded-full bg-gradient-to-r from-green-500 to-emerald-500 px-4 py-2 text-sm font-bold text-white shadow-lg shadow-green-500/50">
-                +{earnedPoints} نقطة!
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-
-        <AnimatePresence>
-          {timedOut && (
-            <motion.div
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.9 }}
-              className="mt-4 text-center"
-            >
-              <div className="inline-block rounded-full bg-gradient-to-r from-red-500 to-red-600 px-4 py-2 text-sm font-bold text-white shadow-lg shadow-red-500/50">
-                ⏰ انتهى الوقت!
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </motion.div>
-    </GlassCard>
+        {timedOut && (
+          <p className={cn("text-[13px] text-pen")}>انتهى الوقت</p>
+        )}
+      </div>
+    </div>
   );
 }

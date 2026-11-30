@@ -31,8 +31,39 @@ Deliberately deferred (documented, not hidden):
 - a typed `partialize` pick, a `QUIZ_KINDS` table and versioned Zustand
   migrations (current merge works and is covered by the legacy test);
 - feedback for an unknown `?module=` id (silent no-op today);
-- `Cta`/`Section`/surface primitives, intentionally left for the UI/UX pass;
 - a nonce-based CSP (impossible with static export; documented in SECURITY.md).
+
+## UI pass (2026-11-24)
+
+The screen was rebuilt around one direction: **paper and red pen**. Product:
+Arabic MCQ revision for the Moroccan bac. Character: patient, exact, a little
+scholarly. World: the annotated exam copy — ruled paper, ink, a numbered
+margin, the teacher's pen. Moments: the question as an exam card, the result as
+a bulletin. Signature: the ink tick / pen stroke in the margin, used only in
+feedback and the bulletin.
+
+The pass was run with the [unslop](https://github.com/heydamir/unslop) skill by
+Damir Sokolovsky (CC BY 4.0).
+
+What changed:
+
+- every cyan/violet gradient, glow, glass panel, drifting orb and emoji was
+  removed; one tinted neutral ramp and one accent remain;
+- Cairo was replaced by IBM Plex Sans Arabic (interface), Amiri (reading) and
+  IBM Plex Mono (figures); `font-bold` went from 95 uses to none on body copy;
+- the hero is an asymmetric split showing a real curriculum question being
+  marked, with the explanation in the margin — the product is the visual;
+- the app is a worksheet: progress rail on the reading start, quiz in the fluid
+  column, instead of a 448px strip inside a marketing page;
+- the quiz, result, dashboard, module page, level list and dialogs were rebuilt
+  on three primitives (`Button`, `Progress`, `PenMark`) and the `.sheet` class;
+- Arabic copy at 10–11px was raised to 13px, and the mono face no longer catches
+  Arabic glyphs;
+- the leaked `${...}` template placeholders in the hero, meta description and
+  FAQ (all three locales) are real interpolations now;
+- `framer-motion` was removed (no component used it after the rewrite);
+- the OG card, theme colour, manifest colours and viewport `themeColor` follow
+  the new palette; dark mode follows the OS.
 
 ## Problems (grouped)
 

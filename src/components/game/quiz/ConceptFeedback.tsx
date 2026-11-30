@@ -1,10 +1,15 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
+import { ChevronRight } from "lucide-react";
 import { getModuleById, getModulePath } from "@/lib/curriculum";
 import { getExplanation } from "@/lib/explanations";
+import { MODULE_PAGE_COPY } from "@/i18n/labels";
 
+/**
+ * The correction, written in the margin: the concept to re-read, then the
+ * explanation. Two pen rules, nothing else.
+ */
 export function ConceptFeedback({
   moduleId,
   questionId,
@@ -27,37 +32,41 @@ export function ConceptFeedback({
       ? concept.description
       : null;
   const explanation = getExplanation(moduleId, questionId);
+  const moduleHref = getModulePath(moduleId);
 
   return (
-    <>
-      <div className="mt-4 rounded-xl border border-orange-500/20 bg-orange-500/10 p-3 text-right">
-        <p className="text-xs font-bold text-orange-100">
+    <div className="mt-5 space-y-4">
+      <div className="margin-note margin-note--ink">
+        <p className="text-[13px] font-medium text-ink">
           {concept ? `المفهوم: ${concept.name}` : "راجع هذا المحور"}
         </p>
         {note && (
-          <p className="mt-1 text-[11px] leading-relaxed text-orange-100/80">
-            {note}
-          </p>
+          <p className="mt-1 text-[13px] leading-[1.75] text-ink-2">{note}</p>
         )}
-        {owner && (
+        {moduleHref && (
           <Link
-            href={getModulePath(moduleId) ?? "/#curriculum"}
-            className="mt-2 inline-flex items-center gap-1 text-[11px] font-bold text-orange-200 transition-colors hover:text-white"
+            href={moduleHref}
+            className="mt-1.5 inline-flex items-center gap-1 text-[13px] text-ink-3 transition-colors hover:text-ink"
           >
-            راجع المحور كاملاً
-            <ArrowLeft aria-hidden="true" className="h-3 w-3" />
+            المحور كاملاً
+            <ChevronRight
+              aria-hidden="true"
+              className="h-3.5 w-3.5 rtl:-scale-x-100"
+            />
           </Link>
         )}
       </div>
 
       {explanation && (
-        <div className="mt-3 rounded-xl border border-cyan-500/20 bg-cyan-500/[0.06] p-3 text-right">
-          <p className="text-[11px] font-bold text-cyan-200">شرح مبسط</p>
-          <p className="mt-1 text-xs leading-relaxed text-zinc-300">
+        <div className="margin-note">
+          <p className="text-[13px] font-medium text-pen">
+            {MODULE_PAGE_COPY.explanationLabel}
+          </p>
+          <p className="mt-1 font-reading text-[15px] leading-[1.8] text-ink-2">
             {explanation}
           </p>
         </div>
       )}
-    </>
+    </div>
   );
 }

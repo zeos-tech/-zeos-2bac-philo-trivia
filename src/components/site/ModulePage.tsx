@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowLeft, BookOpen, ListChecks, Play, Sparkles } from "lucide-react";
+import { ChevronRight, Play } from "lucide-react";
 import { Breadcrumbs } from "@/components/site/Breadcrumbs";
 import { PageSeo } from "@/components/site/PageSeo";
 import { SampleQuestionCard } from "@/components/site/SampleQuestionCard";
@@ -20,6 +20,7 @@ import {
   modulePath,
   type LevelId,
 } from "@/lib/curriculum";
+import { buttonStyles } from "@/components/ui/Button";
 import type { Module } from "@/types";
 
 /**
@@ -49,7 +50,7 @@ export function ModulePage({
     .join("، ");
 
   return (
-    <div className="relative z-10 mx-auto max-w-3xl px-4 pb-8">
+    <div className="mx-auto w-full max-w-3xl px-6 pb-8">
       <PageSeo
         locale={locale}
         page="module"
@@ -61,25 +62,16 @@ export function ModulePage({
       <Breadcrumbs items={crumbs} label={chrome.breadcrumbLabel} />
 
       <header className="pt-6">
-        <div className="flex flex-wrap items-center gap-2 text-xs">
-          <span className="rounded-full border border-cyan-500/30 bg-cyan-500/10 px-3 py-1 font-bold text-cyan-200">
-            {levelTitle}
-          </span>
-          <span className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-zinc-300">
-            {questionCountLabel(locale, count)}
-          </span>
-          <span className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-zinc-300">
-            {conceptCountLabel(categories.length)}
-          </span>
-        </div>
-
-        <h1 className="mt-4 font-serif text-3xl font-bold leading-tight text-white sm:text-4xl">
-          {copy.title}
-        </h1>
-        <p className="mt-3 text-base leading-relaxed text-zinc-400">
+        <p className="text-[13px] text-ink-3">{levelTitle}</p>
+        <h1 className="mt-2 text-[30px] sm:text-[36px]">{copy.title}</h1>
+        <p className="mt-3 text-base leading-[1.8] text-ink-2">
           {copy.description}
         </p>
-        <p className="mt-3 text-sm leading-relaxed text-zinc-500">
+        <p className="mt-2 text-[13px] text-ink-3 tnum">
+          {questionCountLabel(locale, count)} ·{" "}
+          {conceptCountLabel(categories.length)}
+        </p>
+        <p className="mt-3 text-[13px] leading-[1.8] text-ink-3">
           {MODULE_PAGE_COPY.conceptsIntro(
             conceptNames,
             levelTitle,
@@ -89,60 +81,59 @@ export function ModulePage({
         </p>
       </header>
 
-      <section className="mt-8 rounded-2xl border border-cyan-500/25 bg-cyan-500/5 p-5">
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <h2 className="font-serif text-lg font-bold text-white">
-              {MODULE_PAGE_COPY.startCta}
-            </h2>
-            <p className="mt-1 text-xs text-zinc-400">
-              {MODULE_PAGE_COPY.startNote}
-            </p>
-          </div>
-          <Link
-            href={playHref(module.id)}
-            className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-cyan-500 via-blue-500 to-purple-600 px-5 py-3 text-sm font-bold text-white shadow-[0_0_24px_rgba(6,182,212,0.35)] transition-shadow hover:shadow-[0_0_36px_rgba(6,182,212,0.55)]"
-          >
-            <Play aria-hidden="true" className="h-4 w-4" />
-            {MODULE_PAGE_COPY.startCta}
-          </Link>
-        </div>
+      <section className="mt-8 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-rule bg-sheet px-5 py-4">
+        <p className="text-[13px] leading-[1.7] text-ink-2">
+          {MODULE_PAGE_COPY.startNote}
+        </p>
+        <Link
+          href={playHref(module.id)}
+          className={buttonStyles({ className: "shrink-0" })}
+        >
+          <Play aria-hidden="true" className="h-4 w-4" strokeWidth={1.5} />
+          {MODULE_PAGE_COPY.startCta}
+        </Link>
       </section>
 
       <section className="mt-12">
-        <h2 className="flex items-center gap-2 font-serif text-xl font-bold text-white">
-          <ListChecks aria-hidden="true" className="h-5 w-5 text-cyan-300" />
-          {MODULE_PAGE_COPY.categoriesTitle}
-        </h2>
-        <p className="mt-2 text-sm text-zinc-400">
+        <h2 className="text-lg text-ink">{MODULE_PAGE_COPY.categoriesTitle}</h2>
+        <p className="mt-1 text-[13px] text-ink-3">
           {MODULE_PAGE_COPY.categoriesIntro}
         </p>
 
-        <ul className="mt-4 grid gap-2 sm:grid-cols-2">
-          {categories.map((category) => (
-            <li
-              key={category.name}
-              className="flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm"
-            >
-              <span className="text-zinc-200">{category.name}</span>
-              <span className="shrink-0 rounded-full bg-cyan-500/15 px-2 py-0.5 text-xs font-bold text-cyan-200">
-                {category.count}
-              </span>
-            </li>
-          ))}
+        <ul className="mt-4 border-t border-rule">
+          {categories.map((category, index) => {
+            const percent = Math.round((category.count / count) * 100);
+            const isLargest = index === 0;
+
+            return (
+              <li key={category.name} className="border-b border-rule py-3">
+                <div className="flex items-baseline justify-between gap-3 text-sm">
+                  <span className="text-ink">{category.name}</span>
+                  <span className="font-mono text-[13px] text-ink-3 tnum">
+                    {category.count} · {percent}%
+                  </span>
+                </div>
+                <div className="mt-2 h-[3px] overflow-hidden rounded-full bg-rule">
+                  <div
+                    className={
+                      isLargest ? "h-full bg-pen" : "h-full bg-ink-3"
+                    }
+                    style={{ width: `${percent}%` }}
+                  />
+                </div>
+              </li>
+            );
+          })}
         </ul>
       </section>
 
       <section className="mt-12">
-        <h2 className="flex items-center gap-2 font-serif text-xl font-bold text-white">
-          <Sparkles aria-hidden="true" className="h-5 w-5 text-purple-300" />
-          {MODULE_PAGE_COPY.samplesTitle}
-        </h2>
-        <p className="mt-2 text-sm text-zinc-400">
+        <h2 className="text-lg text-ink">{MODULE_PAGE_COPY.samplesTitle}</h2>
+        <p className="mt-1 text-[13px] text-ink-3">
           {MODULE_PAGE_COPY.samplesIntro}
         </p>
 
-        <div className="mt-5 space-y-4">
+        <div className="mt-4 space-y-4">
           {samples.map((question, index) => (
             <SampleQuestionCard
               key={question.id}
@@ -153,25 +144,19 @@ export function ModulePage({
           ))}
         </div>
 
-        <p className="mt-4 rounded-xl border border-white/10 bg-white/5 p-4 text-xs leading-relaxed text-zinc-400">
+        <p className="mt-4 text-[13px] leading-[1.8] text-ink-3">
           {MODULE_PAGE_COPY.bankNote(count)}
         </p>
       </section>
 
       {module.concepts.length > 0 && (
         <section className="mt-12">
-          <h2 className="flex items-center gap-2 font-serif text-xl font-bold text-white">
-            <BookOpen aria-hidden="true" className="h-5 w-5 text-cyan-300" />
-            {MODULE_PAGE_COPY.conceptsTitle}
-          </h2>
-          <dl className="mt-4 space-y-3">
+          <h2 className="text-lg text-ink">{MODULE_PAGE_COPY.conceptsTitle}</h2>
+          <dl className="mt-2 border-t border-rule">
             {module.concepts.map((concept) => (
-              <div
-                key={concept.id}
-                className="rounded-xl border border-white/10 bg-white/5 p-4"
-              >
-                <dt className="text-sm font-bold text-white">{concept.name}</dt>
-                <dd className="mt-1 text-sm leading-relaxed text-zinc-400">
+              <div key={concept.id} className="border-b border-rule py-3">
+                <dt className="text-sm text-ink">{concept.name}</dt>
+                <dd className="mt-0.5 text-[13px] leading-[1.75] text-ink-2">
                   {concept.description}
                 </dd>
               </div>
@@ -182,27 +167,23 @@ export function ModulePage({
 
       {related.length > 0 && (
         <section className="mt-12">
-          <h2 className="font-serif text-xl font-bold text-white">
-            {MODULE_PAGE_COPY.relatedTitle}
-          </h2>
-          <ul className="mt-4 grid gap-3 sm:grid-cols-3">
+          <h2 className="text-lg text-ink">{MODULE_PAGE_COPY.relatedTitle}</h2>
+          <ul className="mt-2 border-t border-rule">
             {related.map((item) => {
               const itemCopy = getModuleCopy(locale, item);
 
               return (
-                <li key={item.id}>
+                <li key={item.id} className="border-b border-rule">
                   <Link
                     href={modulePath(level, item.id)}
-                    className="glass-panel block h-full rounded-xl p-4 transition-colors hover:border-cyan-500/30"
+                    className="flex items-baseline justify-between gap-4 py-3 text-sm text-ink transition-colors hover:text-pen"
                   >
-                    <span className="text-sm font-bold text-white">
-                      {itemCopy.title}
-                    </span>
-                    <span className="mt-2 flex items-center gap-1 text-xs text-cyan-300">
-                      {questionCountLabel(locale, item.quiz?.length ?? 0)}
-                      <ArrowLeft
+                    <span>{itemCopy.title ?? item.title}</span>
+                    <span className="flex shrink-0 items-center gap-2 font-mono text-[13px] text-ink-3 tnum">
+                      {item.quiz?.length ?? 0}
+                      <ChevronRight
                         aria-hidden="true"
-                        className="h-3 w-3 rtl:rotate-0 ltr:rotate-180"
+                        className="h-3.5 w-3.5 rtl:-scale-x-100"
                       />
                     </span>
                   </Link>
@@ -213,14 +194,14 @@ export function ModulePage({
         </section>
       )}
 
-      <div className="mt-12 flex flex-col items-center gap-3 text-center">
+      <div className="mt-12 border-t border-rule pt-6">
         <Link
           href={`${localePath(locale)}#curriculum`}
-          className="text-sm font-bold text-cyan-300 transition-colors hover:text-cyan-200"
+          className="text-sm text-ink-2 transition-colors hover:text-ink"
         >
           {MODULE_PAGE_COPY.allModules}
         </Link>
-        <p className="max-w-lg text-xs leading-relaxed text-zinc-500">
+        <p className="mt-2 max-w-lg text-[13px] leading-[1.8] text-ink-3">
           {MODULE_PAGE_COPY.disclaimer}
         </p>
       </div>

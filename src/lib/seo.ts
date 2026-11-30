@@ -127,8 +127,11 @@ export function buildModuleMetadata(
 }
 
 export const siteViewport: Viewport = {
-  themeColor: SITE.themeColor,
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: SITE.themeColor },
+    { media: "(prefers-color-scheme: dark)", color: "#14120f" },
+  ],
   width: "device-width",
   initialScale: 1,
-  colorScheme: "dark",
+  colorScheme: "light dark",
 };
