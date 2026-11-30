@@ -10,65 +10,50 @@ export function SiteHeader({ locale }: { locale: Locale }) {
   const nav = chrome.nav;
 
   return (
-    <header className="relative z-20 mx-auto flex w-full max-w-5xl flex-wrap items-center justify-between gap-3 px-4 py-5">
-      <Link
-        href={localePath(locale)}
-        className="flex items-center gap-3 rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-400"
-      >
-        <span
-          aria-hidden="true"
-          className="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-cyan-400 to-purple-600 font-serif text-lg font-bold text-white shadow-[0_0_18px_rgba(6,182,212,0.45)]"
+    <header className="border-b border-rule">
+      <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-4 px-6">
+        <Link
+          href={localePath(locale)}
+          className="flex items-baseline gap-2 rounded-lg leading-none"
         >
-          ف
-        </span>
-        <span className="leading-tight">
-          <span className="block text-sm font-bold text-white sm:text-base">
-            {SITE.name}
-          </span>
-          <span className="block text-[11px] text-zinc-500">
+          <span className="font-reading text-lg text-ink">{SITE.name}</span>
+          <span className="hidden text-[13px] text-ink-3 sm:inline">
             {SITE.brand}
           </span>
-        </span>
-      </Link>
-
-      <nav
-        aria-label={chrome.navLabel}
-        className="flex items-center gap-1 text-sm text-zinc-400"
-      >
-        <Link
-          href={`${localePath(locale)}#curriculum`}
-          className="rounded-lg px-2.5 py-1.5 transition-colors hover:bg-white/5 hover:text-white"
-        >
-          {nav.curriculum}
-        </Link>
-        <Link
-          href={`${localePath(locale)}#faq`}
-          className="rounded-lg px-2.5 py-1.5 transition-colors hover:bg-white/5 hover:text-white"
-        >
-          {nav.faq}
         </Link>
 
-        <span
-          aria-hidden="true"
-          className="mx-1 hidden h-4 w-px bg-white/10 sm:block"
-        />
-
-        <LocaleSwitcher
-          locale={locale}
-          label={nav.language}
-          variant="compact"
-        />
-
-        <a
-          href={SITE.github}
-          target="_blank"
-          rel="noreferrer noopener"
-          aria-label="GitHub"
-          className="ms-1 rounded-lg p-1.5 text-zinc-500 transition-colors hover:bg-white/5 hover:text-white"
+        <nav
+          aria-label={chrome.navLabel}
+          className="flex items-center gap-1 text-sm"
         >
-          <Github className="h-4 w-4" />
-        </a>
-      </nav>
+          <Link
+            href={`${localePath(locale)}#curriculum`}
+            className="rounded-lg px-3 py-2 text-ink-2 transition-colors hover:bg-well hover:text-ink"
+          >
+            {nav.curriculum}
+          </Link>
+          <Link
+            href={`${localePath(locale)}#faq`}
+            className="hidden rounded-lg px-3 py-2 text-ink-2 transition-colors hover:bg-well hover:text-ink sm:inline"
+          >
+            {nav.faq}
+          </Link>
+
+          <span aria-hidden="true" className="mx-2 h-4 w-px bg-rule" />
+
+          <LocaleSwitcher locale={locale} label={nav.language} />
+
+          <a
+            href={SITE.github}
+            target="_blank"
+            rel="noreferrer noopener"
+            aria-label="GitHub"
+            className="ms-1 hidden rounded-lg p-2 text-ink-3 transition-colors hover:bg-well hover:text-ink sm:inline-flex"
+          >
+            <Github aria-hidden="true" className="h-4 w-4" strokeWidth={1.5} />
+          </a>
+        </nav>
+      </div>
     </header>
   );
 }

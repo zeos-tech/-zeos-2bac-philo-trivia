@@ -49,13 +49,13 @@ export const calculateAnswerScore = ({
 };
 
 const RANKS = [
-  { min: 0, max: 1000, rank: "متأمل مبتدئ", emoji: "📜" },
-  { min: 1001, max: 5000, rank: "تلميذ سقراط", emoji: "🦉" },
-  { min: 5001, max: 20000, rank: "فيلسوف ناشئ", emoji: "🧠" },
-  { min: 20001, max: Infinity, rank: "حكيم الأطلس", emoji: "💎" },
+  { min: 0, max: 1000, rank: "متأمل مبتدئ" },
+  { min: 1001, max: 5000, rank: "تلميذ سقراط" },
+  { min: 5001, max: 20000, rank: "فيلسوف ناشئ" },
+  { min: 20001, max: Infinity, rank: "حكيم الأطلس" },
 ] as const;
 
-export function getRankInfo(points: number): { rank: string; emoji: string } {
+export function getRankInfo(points: number): { rank: string } {
   return (
     RANKS.find((item) => points >= item.min && points <= item.max) ?? RANKS[0]
   );
@@ -65,9 +65,12 @@ export function accuracyOf(correct: number, answered: number): number {
   return answered > 0 ? Math.round((correct / answered) * 100) : 0;
 }
 
-export const getMasteryLabel = (accuracy: number): { label: string; emoji: string; tone: string } => {
-  if (accuracy >= 90) return { label: 'إتقان ممتاز', emoji: '🏆', tone: 'text-yellow-300' };
-  if (accuracy >= 75) return { label: 'فهم قوي', emoji: '🧠', tone: 'text-cyan-300' };
-  if (accuracy >= 50) return { label: 'في طور التحسن', emoji: '📚', tone: 'text-purple-300' };
-  return { label: 'تحتاج مراجعة', emoji: '📝', tone: 'text-orange-300' };
+/** Mastery is a sentence, not a badge: label plus one text role. */
+export const getMasteryLabel = (
+  accuracy: number,
+): { label: string; tone: string } => {
+  if (accuracy >= 90) return { label: "إتقان", tone: "text-correct" };
+  if (accuracy >= 75) return { label: "فهم قوي", tone: "text-ink" };
+  if (accuracy >= 50) return { label: "في تحسن", tone: "text-ink-2" };
+  return { label: "يحتاج مراجعة", tone: "text-pen" };
 };

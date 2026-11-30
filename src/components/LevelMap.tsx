@@ -1,7 +1,5 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { BookOpen, ChevronLeft } from "lucide-react";
 import { getLevelCopy } from "@/i18n/curriculum-copy";
 import { LEVELS } from "@/lib/curriculum";
 import { useGameStore } from "@/store/useStore";
@@ -16,70 +14,40 @@ export function LevelMap() {
   const setLevel = useGameStore((state) => state.setLevel);
 
   return (
-    <div className="relative mx-auto flex w-full max-w-lg flex-col items-center gap-8 py-10">
-      <div className="absolute bottom-12 left-8 top-12 hidden w-1 bg-gradient-to-b from-cyan-900/0 via-cyan-500/30 to-purple-900/0 sm:block" />
-
+    <ul className="border-t border-rule">
       {LEVELS.map((level, index) => {
         const isActive = currentLevel === level.id;
 
         return (
-          <motion.button
-            key={level.id}
-            whileTap={{ scale: 0.98 }}
-            onClick={() => setLevel(level.id)}
-            aria-pressed={isActive}
-            className={cn(
-              "group relative flex w-full items-center justify-between overflow-hidden rounded-2xl p-6 transition-all",
-              isActive
-                ? "glass-panel border-cyan-500/50 shadow-[0_0_30px_rgba(6,182,212,0.2)]"
-                : "glass-panel border-white/5 hover:bg-white/5",
-            )}
-          >
-            {isActive && (
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-cyan-500/10 to-transparent" />
-            )}
-
-            <div className="relative z-10 flex items-center gap-4">
-              <div
+          <li key={level.id}>
+            <button
+              type="button"
+              onClick={() => setLevel(level.id)}
+              aria-pressed={isActive}
+              className={cn(
+                "flex w-full items-baseline gap-4 border-b border-rule py-3 text-start transition-colors duration-150",
+                isActive ? "text-ink" : "text-ink-2 hover:bg-well",
+              )}
+            >
+              <span
+                aria-hidden="true"
                 className={cn(
-                  "flex h-14 w-14 items-center justify-center rounded-full text-xl font-bold shadow-lg transition-all",
-                  isActive
-                    ? "scale-110 bg-gradient-to-br from-cyan-400 to-blue-600 text-white shadow-[0_0_20px_rgba(6,182,212,0.5)]"
-                    : "border border-slate-700 bg-slate-800 text-slate-400",
+                  "w-4 shrink-0 font-mono text-[13px] tnum",
+                  isActive ? "text-pen" : "text-ink-3",
                 )}
               >
                 {index + 1}
-              </div>
-              <div className="text-right">
-                <h3
-                  className={cn(
-                    "text-lg font-bold transition-colors",
-                    isActive ? "text-cyan-300" : "text-slate-300",
-                  )}
-                >
-                  {getLevelCopy("ar", level.id).title}
-                </h3>
-                <p className="text-sm text-slate-400">
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="block text-sm">{getLevelCopy("ar", level.id).title}</span>
+                <span className="mt-0.5 block text-[13px] leading-[1.6] text-ink-3">
                   {getLevelCopy("ar", level.id).description}
-                </p>
-              </div>
-            </div>
-
-            <div
-              className={cn(
-                "relative z-10 transition-colors",
-                isActive ? "text-cyan-400" : "text-slate-500",
-              )}
-            >
-              {isActive ? (
-                <BookOpen aria-hidden="true" className="h-6 w-6" />
-              ) : (
-                <ChevronLeft aria-hidden="true" className="h-6 w-6" />
-              )}
-            </div>
-          </motion.button>
+                </span>
+              </span>
+            </button>
+          </li>
         );
       })}
-    </div>
+    </ul>
   );
 }

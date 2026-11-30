@@ -16,18 +16,16 @@ const RetentionDashboard = dynamic(
       <section
         aria-busy="true"
         aria-label="جارٍ تحميل لوحة التقدم"
-        className="relative z-10 mx-auto w-full max-w-3xl px-4 pb-8"
+        className="sheet p-5"
       >
-        <div className="glass-panel animate-pulse rounded-2xl p-5 sm:p-6">
-          <div className="h-6 w-40 rounded bg-white/10" />
-          <div className="mt-5 grid gap-3 sm:grid-cols-2">
-            {[0, 1, 2, 3].map((index) => (
-              <div
-                key={index}
-                className="h-[150px] rounded-xl bg-white/[0.04]"
-              />
-            ))}
-          </div>
+        <div className="h-4 w-28 rounded bg-well" />
+        <div className="mt-4 h-3 w-40 rounded bg-well" />
+        <div className="mt-6 h-9 w-full rounded-lg bg-well" />
+        <div className="mt-3 h-9 w-full rounded-lg bg-well" />
+        <div className="mt-6 grid grid-cols-2 gap-3">
+          {[0, 1, 2, 3].map((index) => (
+            <div key={index} className="h-12 rounded-lg bg-well" />
+          ))}
         </div>
       </section>
     ),

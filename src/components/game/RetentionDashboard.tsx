@@ -1,30 +1,20 @@
 "use client";
 
-import {
-  ArrowLeft,
-  CalendarCheck,
-  CheckCircle2,
-  Flame,
-  ListChecks,
-  Play,
-  RotateCcw,
-  Target,
-  Timer,
-  X,
-} from "lucide-react";
+import { ArrowLeft, CalendarDays, ListChecks, Target } from "lucide-react";
 import { DAILY_SIZE, localDateKey } from "@/lib/daily";
 import { TOTAL_MODULES, TOTAL_QUESTIONS } from "@/lib/curriculum";
-import { questionCountLabel } from "@/i18n/labels";
+import { questionCountLabel, dayCountLabel } from "@/i18n/labels";
 import { accuracyOf } from "@/lib/scoring";
 import { recommendedModule } from "@/lib/recommendation";
 import { scrollToId } from "@/lib/scroll";
 import { DASHBOARD_ANCHOR, PLAY_ANCHOR } from "@/lib/routes";
 import { useGameStore } from "@/store/useStore";
 import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/Button";
 
 /**
- * The return-visit surface: daily challenge, mistake review, resume and the
- * numbers that make progress feel real.
+ * The return-visit surface. In the worksheet it is the rail: streak, today's
+ * challenge, the mistake bank, the unfinished attempt and your figures.
  */
 export function RetentionDashboard() {
   const currentLevel = useGameStore((state) => state.currentLevel);
@@ -56,218 +46,183 @@ export function RetentionDashboard() {
     dailyStreak > 0 || totalAnswered > 0 || completedModules.length > 0;
   const showIntro = !isReturning && !onboardingDismissed;
   const recommended = recommendedModule(currentLevel, completedModules);
+  const todayLabel = new Intl.DateTimeFormat("ar-MA", {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+  }).format(new Date());
 
   return (
     <section
       id={DASHBOARD_ANCHOR}
       aria-label="لوحة التقدم"
-      className="relative z-10 mx-auto w-full max-w-3xl scroll-mt-4 px-4 pb-8"
+      className="sheet scroll-mt-6"
     >
-      <div className="glass-panel rounded-2xl p-5 sm:p-6">
-        <div className="flex flex-wrap items-start justify-between gap-4">
-          <div>
-            <p className="text-xs font-bold text-cyan-300">
-              {isReturning ? "مرحباً بعودتك" : "ابدأ رحلتك"}
-            </p>
-            <h2 className="mt-1 font-serif text-xl font-bold text-white sm:text-2xl">
-              لوحتك اليومية
-            </h2>
-          </div>
+      <header className="flex items-baseline justify-between gap-3 px-5 pb-3 pt-4">
+        <h2 className="font-sans text-[15px] font-medium text-ink">
+          لوحة التقدم
+        </h2>
+        <p className="text-[13px] text-ink-3">{todayLabel}</p>
+      </header>
 
-          <div className="flex items-center gap-2">
-            <span
-              className={cn(
-                "inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-bold",
-                dailyStreak > 0
-                  ? "border-orange-500/30 bg-orange-500/10 text-orange-200"
-                  : "border-white/10 bg-white/5 text-zinc-400",
-              )}
-            >
-              <Flame
-                aria-hidden="true"
-                className={cn("h-4 w-4", dailyStreak > 0 && "text-orange-300")}
-              />
-              {dailyStreak > 0
-                ? `${dailyStreak} يوم متتالي`
-                : "لا سلسلة بعد"}
-            </span>
+      <div className="flex gap-1 border-y border-rule px-5 py-2">
+        {(
+          [
+            { id: "timed", label: "مؤقت" },
+            { id: "study", label: "دراسة" },
+          ] as const
+        ).map((option) => (
+          <button
+            key={option.id}
+            type="button"
+            onClick={() => setQuizMode(option.id)}
+            aria-pressed={quizMode === option.id}
+            className={cn(
+              "h-7 rounded-md px-3 text-[13px] transition-colors duration-150",
+              quizMode === option.id
+                ? "bg-well text-ink"
+                : "text-ink-3 hover:text-ink",
+            )}
+          >
+            {option.label}
+          </button>
+        ))}
+        <p className="ms-auto self-center text-[13px] text-ink-3">
+          {dailyStreak > 0
+            ? `${dailyStreak} ${dayCountLabel(dailyStreak)} على التوالي`
+            : "لا سلسلة بعد"}
+        </p>
+      </div>
 
-            <button
-              type="button"
-              onClick={() =>
-                setQuizMode(quizMode === "timed" ? "study" : "timed")
-              }
-              className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-bold text-zinc-300 transition-colors hover:bg-white/10"
-              aria-pressed={quizMode === "study"}
-            >
-              {quizMode === "timed" ? (
-                <Timer aria-hidden="true" className="h-4 w-4" />
-              ) : (
-                <CheckCircle2 aria-hidden="true" className="h-4 w-4" />
-              )}
-              {quizMode === "timed" ? "وضع المؤقت" : "وضع الدراسة"}
-            </button>
-          </div>
-        </div>
-
+      <div className="divide-y divide-rule">
         {showIntro && (
-          <div className="mt-4 rounded-xl border border-cyan-500/20 bg-cyan-500/[0.05] p-4">
-            <div className="flex items-start justify-between gap-3">
-              <div>
-                <h3 className="text-sm font-bold text-white">
-                  كيف تستعمل التطبيق؟
-                </h3>
-                <ol className="mt-2 list-inside list-decimal space-y-1 text-xs leading-relaxed text-zinc-400">
-                  <li>ابدأ بتحدي اليوم أو بالمحور المقترح.</li>
-                  <li>أجب على الأسئلة؛ كل خطأ يُحفظ في بنك الأخطاء.</li>
-                  <li>راجع أخطاءك لاحقاً، وحافظ على سلسلتك اليومية.</li>
-                </ol>
-              </div>
+          <div className="px-5 py-4">
+            <div className="flex items-baseline justify-between gap-3">
+              <h3 className="text-sm text-ink">كيف تستعمل التطبيق</h3>
               <button
                 type="button"
                 onClick={() => dismissOnboarding()}
-                aria-label="إغلاق الشرح"
-                className="rounded-lg p-1 text-zinc-500 transition-colors hover:bg-white/5 hover:text-white"
+                className="-me-1 rounded-md px-1.5 text-[13px] text-ink-3 transition-colors hover:text-ink"
               >
-                <X aria-hidden="true" className="h-4 w-4" />
+                إخفاء
               </button>
             </div>
+            <ol className="mt-2 space-y-1 text-[13px] leading-[1.7] text-ink-2">
+              <li>ابدأ بتحدي اليوم أو بالمحور المقترح.</li>
+              <li>كل خطأ يُحفظ في بنك الأخطاء.</li>
+              <li>راجع أخطاءك لاحقاً وحافظ على سلسلتك.</li>
+            </ol>
           </div>
         )}
 
-        <div className="mt-5 grid gap-3 sm:grid-cols-2">
-          <article className="flex flex-col justify-between gap-3 rounded-xl border border-cyan-500/25 bg-cyan-500/[0.06] p-4">
-            <div>
-              <h3 className="flex items-center gap-2 text-sm font-bold text-white">
-                <CalendarCheck
-                  aria-hidden="true"
-                  className="h-4 w-4 text-cyan-300"
-                />
-                تحدي اليوم
-              </h3>
-              <p className="mt-2 text-xs leading-relaxed text-zinc-400">
-                {dailyDone
-                  ? `أكملت تحدي اليوم بنتيجة ${dailyResult.correct}/${dailyResult.total}. عد غداً لتحافظ على السلسلة.`
-                  : `${DAILY_SIZE} أسئلة مختارة من كل المستويات. نفس التحدي لكل التلاميذ اليوم.`}
-              </p>
-            </div>
-            <button
-              type="button"
-              onClick={() => startDailyChallenge()}
-              className="inline-flex items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-cyan-500 to-blue-600 px-4 py-2 text-xs font-bold text-white shadow-[0_0_18px_rgba(6,182,212,0.3)] transition-shadow hover:shadow-[0_0_26px_rgba(6,182,212,0.5)]"
+        <div className="px-5 py-4">
+          <h3 className="flex items-center gap-2 text-sm text-ink">
+            <CalendarDays
+              aria-hidden="true"
+              className="h-4 w-4 text-ink-3"
+              strokeWidth={1.5}
+            />
+            تحدي اليوم
+          </h3>
+          <p className="mt-1.5 text-[13px] leading-[1.7] text-ink-2">
+            {dailyDone
+              ? `أكملت تحدي اليوم: ${dailyResult.correct} من ${dailyResult.total}`
+              : `${DAILY_SIZE} أسئلة من كل المستويات، نفس التحدي لكل التلاميذ اليوم`}
+          </p>
+          <Button
+            size="sm"
+            className="mt-3 w-full"
+            onClick={() => startDailyChallenge()}
+          >
+            {dailyDone ? "أعد التحدي" : "ابدأ التحدي"}
+          </Button>
+        </div>
+
+        <div className="px-5 py-4">
+          <h3 className="flex items-center gap-2 text-sm text-ink">
+            <ListChecks
+              aria-hidden="true"
+              className="h-4 w-4 text-ink-3"
+              strokeWidth={1.5}
+            />
+            بنك الأخطاء
+          </h3>
+          <p className="mt-1.5 text-[13px] leading-[1.7] text-ink-2">
+            {mistakeCount > 0
+              ? `${mistakeCount} سؤال محفوظ، يخرج منها ما تجيب عنه صحيحاً`
+              : "لا أخطاء محفوظة. كل خطأ في أي اختبار يُضاف هنا"}
+          </p>
+          <Button
+            variant="outline"
+            size="sm"
+            className="mt-3 w-full"
+            onClick={() => startReview()}
+            disabled={mistakeCount === 0}
+          >
+            {mistakeCount > 0
+              ? `راجع ${Math.min(mistakeCount, 20)} سؤالاً`
+              : "لا أخطاء بعد"}
+          </Button>
+        </div>
+
+        <div className="px-5 py-4">
+          <h3 className="flex items-center gap-2 text-sm text-ink">
+            <Target
+              aria-hidden="true"
+              className="h-4 w-4 text-ink-3"
+              strokeWidth={1.5}
+            />
+            {currentAttempt ? "اختبار غير مكتمل" : "التالي المقترح"}
+          </h3>
+          <p className="mt-1.5 text-[13px] leading-[1.7] text-ink-2">
+            {currentAttempt
+              ? `${currentAttempt.moduleTitle}، السؤال ${currentAttempt.currentIndex + 1} من ${currentAttempt.total}`
+              : `${recommended.title}، ${questionCountLabel("ar", recommended.quiz?.length ?? 0)}`}
+          </p>
+          {currentAttempt ? (
+            <Button
+              variant="outline"
+              size="sm"
+              className="mt-3 w-full"
+              onClick={() => scrollToId(PLAY_ANCHOR)}
             >
-              {dailyDone ? (
-                <RotateCcw aria-hidden="true" className="h-4 w-4" />
-              ) : (
-                <Play aria-hidden="true" className="h-4 w-4" />
-              )}
-              {dailyDone ? "أعد التحدي" : "ابدأ التحدي"}
-            </button>
-          </article>
-
-          <article className="flex flex-col justify-between gap-3 rounded-xl border border-white/10 bg-white/[0.03] p-4">
-            <div>
-              <h3 className="flex items-center gap-2 text-sm font-bold text-white">
-                <ListChecks
-                  aria-hidden="true"
-                  className="h-4 w-4 text-purple-300"
-                />
-                راجع أخطاءك
-              </h3>
-              <p className="mt-2 text-xs leading-relaxed text-zinc-400">
-                {mistakeCount > 0
-                  ? `بنك أخطائك: ${mistakeCount}. تخرج الأسئلة منه عندما تجيب صحيحاً.`
-                  : "لا توجد أخطاء محفوظة بعد. كل خطأ في أي اختبار سيُضاف هنا تلقائياً."}
-              </p>
-            </div>
-            <button
-              type="button"
-              onClick={() => startReview()}
-              disabled={mistakeCount === 0}
-              className={cn(
-                "inline-flex items-center justify-center gap-2 rounded-lg border px-4 py-2 text-xs font-bold transition-colors",
-                mistakeCount > 0
-                  ? "border-purple-500/30 bg-purple-500/10 text-purple-100 hover:bg-purple-500/20"
-                  : "cursor-not-allowed border-white/5 bg-white/[0.02] text-zinc-600",
-              )}
+              متابعة الاختبار
+              <ArrowLeft aria-hidden="true" className="h-4 w-4" />
+            </Button>
+          ) : (
+            <Button
+              variant="outline"
+              size="sm"
+              className="mt-3 w-full"
+              onClick={() => startModuleQuiz(recommended.id)}
             >
-              <RotateCcw aria-hidden="true" className="h-4 w-4" />
-              {mistakeCount > 0
-                ? `راجع أخطاءك (${Math.min(mistakeCount, 20)})`
-                : "لا أخطاء للمراجعة"}
-            </button>
-          </article>
+              ابدأ الآن
+            </Button>
+          )}
+        </div>
 
-          <article className="flex flex-col justify-between gap-3 rounded-xl border border-white/10 bg-white/[0.03] p-4">
-            <div>
-              <h3 className="flex items-center gap-2 text-sm font-bold text-white">
-                <Target aria-hidden="true" className="h-4 w-4 text-green-300" />
-                {currentAttempt ? "اختبار غير مكتمل" : "التالي المقترح"}
-              </h3>
-              <p className="mt-2 text-xs leading-relaxed text-zinc-400">
-                {currentAttempt
-                  ? `${currentAttempt.moduleTitle} — السؤال ${currentAttempt.currentIndex + 1} من ${currentAttempt.total}. تقدمك محفوظ.`
-                  : `${recommended.title} — ${questionCountLabel("ar", recommended.quiz?.length ?? 0)}.`}
-              </p>
-            </div>
-
-            {currentAttempt ? (
-              <button
-                type="button"
-                onClick={() => scrollToId(PLAY_ANCHOR)}
-                className="inline-flex items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-cyan-500 to-blue-600 px-4 py-2 text-xs font-bold text-white"
-              >
-                متابعة الاختبار
-                <ArrowLeft aria-hidden="true" className="h-4 w-4" />
-              </button>
-            ) : (
-              <button
-                type="button"
-                onClick={() => startModuleQuiz(recommended.id)}
-                className="inline-flex items-center justify-center gap-2 rounded-lg border border-green-500/25 bg-green-500/10 px-4 py-2 text-xs font-bold text-green-100 transition-colors hover:bg-green-500/20"
-              >
-                <Play aria-hidden="true" className="h-4 w-4" />
-                ابدأ الآن
-              </button>
-            )}
-          </article>
-
-          <article className="rounded-xl border border-white/10 bg-white/[0.03] p-4">
-            <h3 className="flex items-center gap-2 text-sm font-bold text-white">
-              <Flame aria-hidden="true" className="h-4 w-4 text-yellow-300" />
-              أرقامك
-            </h3>
-            <dl className="mt-3 grid grid-cols-2 gap-2 text-center">
-              <div className="rounded-lg bg-black/20 p-2">
-                <dt className="text-[10px] text-zinc-500">دقة</dt>
-                <dd className="mt-1 text-sm font-bold text-white">
-                  {accuracy}%
+        <div className="px-5 py-4">
+          <dl className="grid grid-cols-2 gap-y-4">
+            {[
+              { label: "الدقة", value: `${accuracy}%` },
+              { label: "الأجوبة", value: totalAnswered },
+              { label: "المحاور", value: completedModules.length },
+              { label: "أعلى سلسلة", value: bestStreak },
+            ].map((item) => (
+              <div key={item.label}>
+                <dd className="font-mono text-lg text-ink tnum">
+                  {item.value}
                 </dd>
+                <dt className="mt-0.5 text-[13px] text-ink-3">
+                  {item.label}
+                </dt>
               </div>
-              <div className="rounded-lg bg-black/20 p-2">
-                <dt className="text-[10px] text-zinc-500">أجوبة</dt>
-                <dd className="mt-1 text-sm font-bold text-white">
-                  {totalAnswered}
-                </dd>
-              </div>
-              <div className="rounded-lg bg-black/20 p-2">
-                <dt className="text-[10px] text-zinc-500">محاور</dt>
-                <dd className="mt-1 text-sm font-bold text-white">
-                  {completedModules.length}
-                </dd>
-              </div>
-              <div className="rounded-lg bg-black/20 p-2">
-                <dt className="text-[10px] text-zinc-500">أعلى سلسلة</dt>
-                <dd className="mt-1 text-sm font-bold text-white">
-                  {bestStreak}
-                </dd>
-              </div>
-            </dl>
-            <p className="mt-2 text-[10px] leading-relaxed text-zinc-500">
-              {TOTAL_QUESTIONS} سؤالاً · {TOTAL_MODULES} محاور · تُحفظ أرقامك
-              على جهازك فقط.
-            </p>
-          </article>
+            ))}
+          </dl>
+          <p className="mt-4 text-[13px] leading-[1.7] text-ink-3">
+            {TOTAL_QUESTIONS} سؤالاً في {TOTAL_MODULES} محاور، تُحفظ أرقامك على
+            جهازك فقط
+          </p>
         </div>
       </div>
     </section>

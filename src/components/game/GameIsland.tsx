@@ -15,10 +15,16 @@ const GameShell = dynamic(
       <section
         id="play"
         aria-busy="true"
-        className="relative z-10 mx-auto w-full max-w-md px-4 pb-6"
+        aria-label="جارٍ تحميل الاختبار"
+        className="sheet p-6"
       >
-        <div className="glass-panel animate-pulse rounded-2xl p-10 text-center text-sm text-zinc-400">
-          جارٍ تحميل الاختبار…
+        <div className="h-4 w-32 rounded bg-well" />
+        <div className="mt-6 h-3 w-16 rounded bg-well" />
+        <div className="mt-4 h-6 w-3/4 rounded bg-well" />
+        <div className="mt-6 space-y-3">
+          {[0, 1, 2, 3].map((index) => (
+            <div key={index} className="h-12 rounded-lg bg-well" />
+          ))}
         </div>
       </section>
     ),

@@ -2,20 +2,11 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { motion } from "framer-motion";
-import {
-  ArrowLeft,
-  BookOpenCheck,
-  RotateCcw,
-  Share2,
-  Star,
-  Target,
-  Zap,
-} from "lucide-react";
-import { GlassCard } from "@/components/ui/GlassCard";
-import { LiquidButton } from "@/components/ui/LiquidButton";
+import { ChevronRight } from "lucide-react";
+import { Button, buttonStyles } from "@/components/ui/Button";
+import { PenMark } from "@/components/ui/PenMark";
 import { getMasteryLabel } from "@/lib/scoring";
-import { mistakeCountLabel, questionCountLabel } from "@/i18n/labels";
+import { mistakeCountLabel } from "@/i18n/labels";
 import { getModulePath } from "@/lib/curriculum";
 import { cn } from "@/lib/utils";
 import type { QuizResult } from "@/types/quiz";
@@ -28,6 +19,10 @@ interface QuizResultCardProps {
   onReviewMistakes: () => void;
 }
 
+/**
+ * The bulletin: the mark sits where a teacher writes it, and the correction
+ * follows in the margin. No trophies, no confetti.
+ */
 export function QuizResultCard({
   result,
   totalPoints,
@@ -78,204 +73,166 @@ export function QuizResultCard({
   };
 
   return (
-    <GlassCard className="border-cyan-500/30 bg-cyan-500/5">
-      <motion.div
-        initial={{ opacity: 0, scale: 0.95 }}
-        animate={{ opacity: 1, scale: 1 }}
-        className="space-y-5 text-center"
-      >
-        <div>
-          <div className="mb-2 text-5xl">{mastery.emoji}</div>
-          <h2 className={`font-serif text-2xl font-bold ${mastery.tone}`}>
+    <div className="sheet enter">
+      <header className="flex items-end justify-between gap-4 border-b border-rule px-5 py-4">
+        <div className="min-w-0">
+          <p className="truncate text-[13px] text-ink-3">{title}</p>
+          <h2 className="mt-1 text-2xl text-ink">النتيجة</h2>
+        </div>
+        <div className="text-end">
+          <p className="font-mono text-[28px] leading-none text-ink tnum">
+            {result.correct}/{result.total}
+          </p>
+          <p className={cn("mt-1 text-[13px]", mastery.tone)}>
             {mastery.label}
-          </h2>
-          <p className="mt-1 text-xs font-bold text-cyan-300">{title}</p>
-          <p className="mt-1 text-sm text-gray-400">نتيجة الاختبار الأخيرة</p>
+          </p>
+        </div>
+      </header>
+
+      <dl className="grid grid-cols-2 gap-y-4 px-5 py-4 sm:grid-cols-4">
+        {[
+          { label: "الدقة", value: `${result.accuracy}%` },
+          { label: "نقاط الجلسة", value: `+${result.pointsEarned}` },
+          { label: "مجموع النقاط", value: totalPoints.toLocaleString("en") },
+          { label: "متجاوز", value: skipped.length },
+        ].map((item) => (
+          <div key={item.label}>
+            <dd className="font-mono text-lg text-ink tnum">
+              <bdi dir="ltr">{item.value}</bdi>
+            </dd>
+            <dt className="mt-0.5 text-[13px] text-ink-3">{item.label}</dt>
+          </div>
+        ))}
+      </dl>
+
+      {weakest && result.correct < result.total && (
+        <div className="margin-note mx-5 mb-4">
+          <p className="text-[13px] text-ink-3">أكثر ما يحتاج مراجعة</p>
+          <p className="mt-0.5 text-sm text-ink">
+            {weakest[0]}{" "}
+            <span className="text-[13px] text-ink-3">
+              ({mistakeCountLabel(weakest[1])})
+            </span>
+          </p>
+          {reviewPath && (
+            <Link
+              href={reviewPath}
+              className="mt-1 inline-flex items-center gap-1 text-[13px] text-ink-3 transition-colors hover:text-ink"
+            >
+              راجع المحور كاملاً
+              <ChevronRight
+                aria-hidden="true"
+                className="h-3.5 w-3.5 rtl:-scale-x-100"
+              />
+            </Link>
+          )}
+        </div>
+      )}
+
+      <div className="border-y border-rule px-5 py-4">
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <h3 className="text-sm text-ink">مراجعة الإجابات</h3>
+          <p className="text-[13px] text-ink-3 tnum">
+            {mistakes.length} خطأ · {skipped.length} متجاوز · {unanswered} دون
+            إجابة
+          </p>
         </div>
 
-        <div className="grid grid-cols-4 gap-2">
-          <div className="rounded-xl border border-white/10 bg-white/5 p-2">
-            <Target className="mx-auto mb-1 h-3 w-3 text-green-300" />
-            <div className="text-sm font-bold text-white">
-              {result.correct}/{result.total}
-            </div>
-            <div className="text-xs text-gray-400">صحيح</div>
-          </div>
-          <div className="rounded-xl border border-white/10 bg-white/5 p-2">
-            <Star className="mx-auto mb-1 h-3 w-3 text-yellow-300" />
-            <div className="text-sm font-bold text-white">
-              {result.accuracy}%
-            </div>
-            <div className="text-xs text-gray-400">الدقة</div>
-          </div>
-          <div className="rounded-xl border border-white/10 bg-white/5 p-2">
-            <Zap className="mx-auto mb-1 h-3 w-3 text-cyan-300" />
-            <div className="text-sm font-bold text-white">
-              +{result.pointsEarned}
-            </div>
-            <div className="text-xs text-gray-400">نقطة</div>
-          </div>
-          <div className="rounded-xl border border-white/10 bg-white/5 p-2">
-            <BookOpenCheck className="mx-auto mb-1 h-3 w-3 text-red-300" />
-            <div className="text-sm font-bold text-white">{skipped.length}</div>
-            <div className="text-xs text-gray-400">متجاوز</div>
-          </div>
-        </div>
-
-        <div className="rounded-xl border border-purple-500/20 bg-purple-500/10 p-3 text-sm text-purple-100">
-          مجموع نقاطك الآن:{" "}
-          <span className="font-bold text-white">
-            {totalPoints.toLocaleString()}
-          </span>
-        </div>
-
-        {weakest && result.correct < result.total && (
-          <div className="rounded-xl border border-orange-500/20 bg-orange-500/10 p-3 text-right text-sm">
-            <p className="text-xs text-orange-200">
-              أكثر ما يحتاج مراجعة في هذه الجلسة
-            </p>
-            <p className="mt-1 font-bold text-white">
-              {weakest[0]}{" "}
-              <span className="text-xs font-normal text-orange-200">
-                ({mistakeCountLabel(weakest[1])})
-              </span>
-            </p>
-            {reviewPath && (
-              <Link
-                href={reviewPath}
-                className="mt-1 inline-flex items-center gap-1 text-xs font-bold text-orange-200 transition-colors hover:text-white"
-              >
-                راجع المحور كاملاً
-                <ArrowLeft aria-hidden="true" className="h-3 w-3" />
-              </Link>
+        {answered === 0 ? (
+          <p className="mt-3 text-[13px] text-ink-2">
+            لم تُسجّل أي إجابة. أعد المحاولة.
+          </p>
+        ) : result.correct === result.total ? (
+          <p className="margin-note mt-3 text-[13px] text-ink-2">
+            أجبت على جميع الأسئلة إجابة صحيحة.
+          </p>
+        ) : (
+          <>
+            {unanswered > 0 && (
+              <p className="mt-3 text-[13px] text-ink-2">
+                أجبت على {answered} من {result.total}. أكمل بقية الأسئلة أو أعد
+                المحاولة.
+              </p>
             )}
-          </div>
+
+            {finishedAll && mistakes.length === 0 && skipped.length === 0 && (
+              <p className="mt-3 text-[13px] text-ink-2">
+                لا توجد أخطاء لمراجعتها.
+              </p>
+            )}
+
+            {result.reviewItems.length > 0 && (
+              <ul className="mt-2 max-h-72 overflow-y-auto">
+                {result.reviewItems.map((item, index) => (
+                  <li
+                    key={`${item.moduleId}-${item.questionId}-${index}`}
+                    className="border-b border-rule py-3 last:border-b-0"
+                  >
+                    <div className="flex items-baseline justify-between gap-3">
+                      <p className="text-[13px] text-ink-3">
+                        {item.category || "بدون تصنيف"}
+                      </p>
+                      <PenMark
+                        kind={item.isCorrect ? "correct" : "wrong"}
+                        className={cn(
+                          "h-3.5 w-3.5",
+                          item.isCorrect ? "text-correct" : "text-pen",
+                        )}
+                      />
+                    </div>
+                    <p className="mt-1 font-reading text-[15px] leading-[1.75] text-ink">
+                      {item.question}
+                    </p>
+                    <div className="mt-1 space-y-0.5 text-[13px]">
+                      {item.selectedAnswer === null ? (
+                        <p className="text-ink-3">لم تختر إجابة</p>
+                      ) : (
+                        <p
+                          className={
+                            item.isCorrect ? "text-correct" : "text-pen"
+                          }
+                        >
+                          إجابتك: {item.selectedAnswer}
+                        </p>
+                      )}
+                      {!item.isCorrect && (
+                        <p className="text-ink-2">
+                          الصحيحة: {item.correctAnswer}
+                        </p>
+                      )}
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </>
+        )}
+      </div>
+
+      <div className="flex flex-wrap items-center gap-2 px-5 py-4">
+        <Button onClick={onRetry}>أعد المحاولة</Button>
+
+        {mistakes.length > 0 ? (
+          <Button variant="outline" onClick={onReviewMistakes}>
+            راجع أخطاءك ({mistakes.length})
+          </Button>
+        ) : (
+          <Button variant="outline" onClick={onClose}>
+            العودة للدروس
+          </Button>
         )}
 
-        <div className="space-y-3 text-right">
-          <div className="flex items-center justify-between gap-3">
-            <h3 className="flex items-center gap-2 text-base font-bold text-white">
-              <BookOpenCheck className="h-4 w-4 text-cyan-300" />
-              مراجعة الإجابات
-            </h3>
-            <span className="rounded-full bg-white/5 px-3 py-1 text-xs text-gray-300">
-              {mistakeCountLabel(mistakes.length)} | {skipped.length} متجاوز |{" "}
-              {unanswered} دون إجابة
-            </span>
-          </div>
-
-          {answered === 0 ? (
-            <div className="rounded-xl border border-yellow-500/20 bg-yellow-500/10 p-3 text-sm text-yellow-100">
-              لم يتم تسجيل أي إجابات. يرجى المحاولة مرة أخرى.
-            </div>
-          ) : result.correct === result.total ? (
-            <div className="rounded-xl border border-green-500/20 bg-green-500/10 p-3 text-sm text-green-100">
-              ممتاز! أجبت على جميع الأسئلة بشكل صحيح.
-            </div>
-          ) : (
-            <>
-              {unanswered > 0 && (
-                <div className="rounded-xl border border-cyan-500/20 bg-cyan-500/10 p-3 text-sm text-cyan-100">
-                  أجبت على {answered} من {result.total}{" "}
-                  {questionCountLabel("ar", result.total)}. أكمل بقية الأسئلة
-                  أو أعد المحاولة لتحسين نتيجتك.
-                </div>
-              )}
-
-              {finishedAll && mistakes.length === 0 && skipped.length === 0 && (
-                <div className="rounded-xl border border-green-500/20 bg-green-500/10 p-3 text-sm text-green-100">
-                  لا توجد أخطاء لمراجعتها.
-                </div>
-              )}
-
-              {result.reviewItems.length > 0 && (
-                <div className="max-h-72 space-y-3 overflow-y-auto pr-1">
-                  {result.reviewItems.map((item, index) => (
-                    <div
-                      key={`${item.moduleId}-${item.questionId}-${index}`}
-                      className={cn(
-                        "rounded-xl border p-3",
-                        item.isCorrect
-                          ? "border-green-500/20 bg-green-500/10"
-                          : item.selectedAnswer === null
-                            ? "border-yellow-500/20 bg-yellow-500/10"
-                            : "border-red-500/20 bg-red-500/10",
-                      )}
-                    >
-                      <div className="mb-2 text-xs text-cyan-200/80">
-                        {item.category || "بدون تصنيف"}
-                      </div>
-                      <p className="mb-3 text-sm font-semibold leading-relaxed text-white">
-                        {item.question}
-                      </p>
-                      <div className="space-y-2 text-xs">
-                        {item.selectedAnswer === null ? (
-                          <div className="rounded-lg bg-yellow-950/40 p-2 text-yellow-100">
-                            لم تختر إجابة (تم تجاوز السؤال)
-                          </div>
-                        ) : (
-                          <div
-                            className={cn(
-                              "rounded-lg p-2",
-                              item.isCorrect
-                                ? "bg-green-950/40 text-green-100"
-                                : "bg-red-950/40 text-red-100",
-                            )}
-                          >
-                            إجابتك:{" "}
-                            <span className="font-bold">
-                              {item.selectedAnswer}
-                            </span>
-                          </div>
-                        )}
-                        {!item.isCorrect && (
-                          <div className="rounded-lg bg-green-950/40 p-2 text-green-100">
-                            الإجابة الصحيحة:{" "}
-                            <span className="font-bold">
-                              {item.correctAnswer}
-                            </span>
-                          </div>
-                        )}
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              )}
-            </>
-          )}
-        </div>
-
-        <div className="grid gap-3 sm:grid-cols-2">
-          <LiquidButton onClick={onRetry} variant="primary" className="w-full">
-            <RotateCcw className="h-4 w-4" />
-            أعد المحاولة
-          </LiquidButton>
-
-          {mistakes.length > 0 ? (
-            <LiquidButton
-              onClick={onReviewMistakes}
-              variant="secondary"
-              className="w-full"
-            >
-              <RotateCcw className="h-4 w-4" />
-              راجع أخطاءك ({mistakes.length})
-            </LiquidButton>
-          ) : (
-            <LiquidButton onClick={onClose} variant="secondary" className="w-full">
-              العودة للدروس
-            </LiquidButton>
-          )}
-
-          <button
-            type="button"
-            onClick={shareResult}
-            className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm font-bold text-zinc-200 transition-colors hover:bg-white/10 sm:col-span-2"
-          >
-            <Share2 aria-hidden="true" className="h-4 w-4" />
-            {shareState === "copied" ? "تم نسخ الرابط" : "شارك نتيجتك"}
-          </button>
-        </div>
-      </motion.div>
-    </GlassCard>
+        <button
+          type="button"
+          onClick={shareResult}
+          className={buttonStyles({
+            variant: "quiet",
+            className: "ms-auto",
+          })}
+        >
+          {shareState === "copied" ? "تم نسخ الرابط" : "شارك نتيجتك"}
+        </button>
+      </div>
+    </div>
   );
 }

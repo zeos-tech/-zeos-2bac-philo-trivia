@@ -55,7 +55,7 @@ export const SITE_CONTENT = {
     meta: {
       title: "رحلة الفيلسوف — اختبار الفلسفة للباكالوريا المغربية",
       description:
-        "تطبيق مجاني ومفتوح المصدر لمراجعة الفلسفة للباكالوريا المغربية: أسئلة تفاعلية على ${TOTAL_MODULES} محاور و${LEVELS.length} مستويات، مع تصحيح فوري ومراجعة للأخطاء. يعمل دون إنترنت وبدون حساب.",
+        `تطبيق مجاني ومفتوح المصدر لمراجعة الفلسفة للباكالوريا المغربية: ${TOTAL_QUESTIONS} سؤالاً على ${TOTAL_MODULES} محاور و${LEVELS.length} مستويات، مع تصحيح فوري ومراجعة للأخطاء. يعمل دون إنترنت وبدون حساب.`,
       keywords: [
         "فلسفة الثانية باك",
         "الفلسفة للباكالوريا",
@@ -78,7 +78,7 @@ export const SITE_CONTENT = {
       title: "رحلة الفيلسوف",
       titleLine2: "اختبار الفلسفة للباكالوريا المغربية",
       subtitle:
-        "اختبار الفلسفة للباكالوريا المغربية: ${TOTAL_QUESTIONS} سؤالاً على ${TOTAL_MODULES} محاور و${LEVELS.length} مستويات، مع تصحيح فوري، سلاسل نقاط، ومراجعة أخطائك بعد كل اختبار.",
+        `أسئلة اختيار متعدد على ${TOTAL_QUESTIONS} سؤالاً موزعة على ${TOTAL_MODULES} محاور و${LEVELS.length} مستويات، مع تصحيح فوري وشرح مبسط، وتحدٍّ يومي، وبنك أخطاء يعيد إليك ما أخطأت فيه.`,
       primaryCta: "ابدأ الاختبار الآن",
       secondaryCta: "استكشف المحاور",
     },
@@ -89,7 +89,7 @@ export const SITE_CONTENT = {
       { value: "0", label: "حساب مطلوب" },
     ],
     features: {
-      title: "لماذا هذا التطبيق مختلف",
+      title: "ما الذي يقدمه التطبيق",
       intro:
         "أداة مراجعة صُممت حول طريقة المراجعة الفعلية: أسئلة قصيرة، تغذية راجعة فورية، وتكرار الأسئلة التي أخطأت فيها.",
       items: [
@@ -155,7 +155,7 @@ export const SITE_CONTENT = {
         },
         {
           q: "كم عدد الأسئلة والمحاور؟",
-          a: "يحتوي التطبيق على ${TOTAL_QUESTIONS} سؤالاً موزعة على ${TOTAL_MODULES} محاور و3 مستويات: الجذع المشترك، الأولى باك، والثانية باك.",
+          a: `يحتوي التطبيق على ${TOTAL_QUESTIONS} سؤالاً موزعة على ${TOTAL_MODULES} محاور و${LEVELS.length} مستويات: الجذع المشترك، الأولى باك، والثانية باك.`,
         },
         {
           q: "هل يعمل بدون إنترنت؟",
@@ -192,7 +192,7 @@ export const SITE_CONTENT = {
     meta: {
       title: "Philosophe 2BAC — quiz de philosophie pour le bac marocain",
       description:
-        "Application gratuite et open source pour réviser la philosophie du baccalauréat marocain : ${TOTAL_QUESTIONS} questions, ${TOTAL_MODULES} thèmes, ${LEVELS.length} niveaux, correction immédiate et révision des erreurs. Sans compte, fonctionne hors ligne.",
+        `Application gratuite et open source pour réviser la philosophie du baccalauréat marocain : ${TOTAL_QUESTIONS} questions, ${TOTAL_MODULES} thèmes, ${LEVELS.length} niveaux, correction immédiate et révision des erreurs. Sans compte, fonctionne hors ligne.`,
       keywords: [
         "philosophie 2 bac",
         "philosophie bac maroc",
@@ -212,7 +212,7 @@ export const SITE_CONTENT = {
       title: "La philosophie du bac, en questions.",
       titleLine2: `${TOTAL_MODULES} thèmes · ${LEVELS.length} niveaux · gratuit`,
       subtitle:
-        "${TOTAL_QUESTIONS} questions interactives sur les ${TOTAL_MODULES} thèmes du programme marocain, réparties en ${LEVELS.length} niveaux. Correction immédiate, séries de points et révision de vos erreurs.",
+        `Questions à choix multiple sur les ${TOTAL_MODULES} thèmes du programme, correction immédiate avec explication, défi quotidien et révision des erreurs, en ${LEVELS.length} niveaux.`,
       primaryCta: "Lancer le quiz",
       secondaryCta: "Voir les thèmes",
       note: "L'interface et les questions du quiz sont en arabe, langue d'enseignement de la philosophie au Maroc. Cette page explique l'outil en français.",
@@ -290,7 +290,7 @@ export const SITE_CONTENT = {
         },
         {
           q: "Combien y a-t-il de questions ?",
-          a: "${TOTAL_QUESTIONS} questions réparties sur ${TOTAL_MODULES} thèmes et ${LEVELS.length} niveaux : tronc commun, 1re et 2e année du baccalauréat.",
+          a: `${TOTAL_QUESTIONS} questions réparties sur ${TOTAL_MODULES} thèmes et ${LEVELS.length} niveaux : tronc commun, 1re et 2e année du baccalauréat.`,
         },
         {
           q: "Le quiz est-il en arabe ?",
@@ -327,7 +327,7 @@ export const SITE_CONTENT = {
     meta: {
       title: "Philosophy Quiz for the Moroccan Baccalaureate (2BAC)",
       description:
-        "Free, open-source philosophy revision for Moroccan Baccalaureate students: ${TOTAL_QUESTIONS} interactive questions across ${TOTAL_MODULES} themes and ${LEVELS.length} levels, with instant feedback and mistake review. No account, works offline.",
+        `Free, open-source philosophy revision for Moroccan Baccalaureate students: ${TOTAL_QUESTIONS} interactive questions across ${TOTAL_MODULES} themes and ${LEVELS.length} levels, with instant feedback and mistake review. No account, works offline.`,
       keywords: [
         "philosophy quiz morocco",
         "2 bac philosophy",
@@ -346,7 +346,7 @@ export const SITE_CONTENT = {
       title: "Philosophy revision, one question at a time.",
       titleLine2: `${TOTAL_MODULES} themes · ${LEVELS.length} levels · free`,
       subtitle:
-        "${TOTAL_QUESTIONS} interactive questions covering the ${TOTAL_MODULES} themes of the Moroccan philosophy curriculum, across ${LEVELS.length} school levels. Instant feedback, point streaks and a mistake review after every quiz.",
+        `Multiple-choice questions across the ${TOTAL_MODULES} curriculum themes, instant correction with an explanation, a daily challenge and a mistake bank that returns what you missed, in ${LEVELS.length} school levels.`,
       primaryCta: "Start the quiz",
       secondaryCta: "Explore the themes",
       note: "The quiz interface and questions are in Arabic, the language of philosophy teaching in Morocco. This page explains the tool in English.",
@@ -424,7 +424,7 @@ export const SITE_CONTENT = {
         },
         {
           q: "How many questions are there?",
-          a: "${TOTAL_QUESTIONS} questions across ${TOTAL_MODULES} themes and ${LEVELS.length} levels: common core, 11th grade and 12th grade.",
+          a: `${TOTAL_QUESTIONS} questions across ${TOTAL_MODULES} themes and ${LEVELS.length} levels: common core, 11th grade and 12th grade.`,
         },
         {
           q: "Is the quiz in Arabic?",

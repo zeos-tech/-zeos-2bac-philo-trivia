@@ -1,4 +1,4 @@
-import { Github, Heart } from "lucide-react";
+import { Github } from "lucide-react";
 import { SITE_CONTENT } from "@/i18n/site-content";
 import type { Locale } from "@/i18n/locales";
 import { LocaleSwitcher } from "@/components/site/LocaleSwitcher";
@@ -8,38 +8,28 @@ export function SiteFooter({ locale }: { locale: Locale }) {
   const content = SITE_CONTENT[locale];
 
   return (
-    <footer className="relative z-10 mx-auto mt-16 w-full max-w-3xl border-t border-white/10 px-4 py-8 text-sm text-zinc-500">
-      <div className="flex flex-col items-center gap-4 text-center">
-        <p className="flex items-center gap-2 text-zinc-400">
-          <Heart aria-hidden="true" className="h-4 w-4 text-pink-400" />
-          {content.footer.made}
-        </p>
+    <footer className="mt-20 border-t border-rule">
+      <div className="mx-auto flex w-full max-w-6xl flex-col gap-4 px-6 py-10 text-[13px] text-ink-3 sm:flex-row sm:items-center sm:justify-between">
+        <p className="text-ink-2">{content.footer.made}</p>
 
-        <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
           <a
             href={SITE.github}
             target="_blank"
             rel="noreferrer noopener"
-            className="inline-flex items-center gap-1.5 transition-colors hover:text-white"
+            className="inline-flex items-center gap-2 text-ink-2 transition-colors hover:text-ink"
           >
-            <Github aria-hidden="true" className="h-4 w-4" />
+            <Github aria-hidden="true" className="h-4 w-4" strokeWidth={1.5} />
             {content.footer.openSource}
           </a>
-          <span aria-hidden="true" className="hidden sm:inline">
-            ·
-          </span>
           <span>{content.footer.license}</span>
-          <span aria-hidden="true" className="hidden sm:inline">
-            ·
-          </span>
           <span>{SITE.brand}</span>
+          <LocaleSwitcher
+            locale={locale}
+            label={SITE_CONTENT[locale].chrome.nav.language}
+            variant="full"
+          />
         </div>
-
-        <LocaleSwitcher
-          locale={locale}
-          label={SITE_CONTENT[locale].chrome.nav.language}
-          variant="full"
-        />
       </div>
     </footer>
   );

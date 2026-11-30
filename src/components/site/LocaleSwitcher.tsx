@@ -22,7 +22,7 @@ export function LocaleSwitcher({
   return (
     <span
       aria-label={label}
-      className={cn("flex items-center", compact ? "gap-0.5" : "gap-3 text-xs")}
+      className={cn("flex items-center", compact ? "gap-1" : "gap-3")}
     >
       {LOCALES.map((item) => (
         <Link
@@ -32,19 +32,16 @@ export function LocaleSwitcher({
           aria-current={item === locale ? "page" : undefined}
           title={LOCALE_LABEL[item]}
           className={cn(
+            "rounded-md transition-colors",
             compact
-              ? "rounded-lg px-1.5 py-1 text-xs font-bold uppercase tracking-wide transition-colors"
-              : "transition-colors",
+              ? "px-1.5 py-1 font-mono text-[13px]"
+              : "text-[13px]",
             item === locale
-              ? compact
-                ? "text-cyan-300"
-                : "font-bold text-cyan-300"
-              : compact
-                ? "text-zinc-500 hover:text-white"
-                : "hover:text-white",
+              ? "text-ink"
+              : "text-ink-3 hover:text-ink",
           )}
         >
-          {compact ? item : LOCALE_LABEL[item]}
+          {item}
         </Link>
       ))}
     </span>

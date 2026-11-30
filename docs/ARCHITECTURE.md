@@ -117,16 +117,44 @@ These are intentional, not accidental:
 The generated worker is registered only in production. There is no manual
 `CACHE_VERSION` bump and no Workbox artifact.
 
+## Design system
+
+The interface is built from one idea: the annotated exam copy. Warm paper, ink
+text, and a single red pen for corrections.
+
+- **Tokens** live in `src/app/globals.css`: `paper`, `sheet`, `well`, `ink`,
+  `ink-2`, `ink-3`, `rule`, `rule-strong`, `pen`, `correct`, plus `action` and
+  `on-action` for buttons. Dark mode overrides the same variables under
+  `prefers-color-scheme`, so every utility follows the theme without `dark:`
+  variants. `--action` is the pen on paper and paper on ink at night.
+- **Type**: IBM Plex Sans Arabic for the interface, Amiri for Arabic reading
+  text (questions, explanations, quotes) and IBM Plex Mono for figures. Latin
+  pages keep the interface face for headings; `[dir="rtl"]` switches to Amiri.
+  Weights stop at 500, 600 is rare.
+- **Primitives** are in `src/components/ui`: `Button` (one control radius,
+  disabled steps down to a neutral surface), `Progress` (3px rule moved with
+  `transform`), `PenMark` (the tick and the stroke). There is no card primitive:
+  `.sheet` is a class, so a surface cannot grow its own padding or shadow.
+- **Signature**: the pen mark and the margin rule (`.margin-note`) appear only
+  in feedback, worked examples and the result bulletin — never as decoration.
+- **Motion**: one `enter` fade-and-rise on a mounted block, colour transitions on
+  controls, and the number tween in `useScoreAnimation`. No looping animation,
+  no hover scale, no animated layout properties. `framer-motion` was removed.
+
 ## Fonts
 
-`next/font/google` self-hosts Cairo (UI) and Amiri (headings) at build time and
-exposes them as `--font-cairo` / `--font-amiri`. No runtime request to Google.
+`next/font/google` self-hosts IBM Plex Sans Arabic, IBM Plex Mono and Amiri at
+build time and exposes them as `--font-plex-arabic`, `--font-plex-mono` and
+`--font-amiri`. No runtime request to Google.
 
 ## Accessibility decisions
 
 - A skip link, `aria-live` feedback in the quiz, `progressbar` semantics for the
-  timer, dialog semantics and Escape handling for the philosopher modal.
-- `MotionConfig reducedMotion="user"` honours the OS setting.
+  timer, dialog semantics and Escape handling for the modals.
+- `prefers-reduced-motion` disables the entrance animation and shortens
+  transitions.
+- Arabic body text is 15px or larger and captions stop at 13px; letter spacing
+  is always zero.
 - Entrance animations were removed from server-rendered cards: content must not
   start at `opacity: 0`, otherwise no-JS users and crawlers see blank space.
 - `maximumScale` is not set, so pinch-zoom keeps working.
