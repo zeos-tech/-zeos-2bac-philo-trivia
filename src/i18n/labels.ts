@@ -41,11 +41,11 @@ export function dayCountLabel(count: number): string {
 
 export const MODULE_PAGE_COPY = {
   startCta: "ابدأ اختبار هذا المحور",
-  startNote: "يفتح التطبيق ويبدأ هذا الاختبار مباشرة.",
+  startNote: "يفتح التطبيق ويبدأ هذا الاختبار مباشرة",
   categoriesTitle: "توزيع الأسئلة حسب المفهوم",
-  categoriesIntro: "عدد الأسئلة المخصصة لكل مفهوم داخل هذا المحور.",
+  categoriesIntro: "عدد الأسئلة المخصصة لكل مفهوم داخل هذا المحور",
   samplesTitle: "أمثلة من الأسئلة",
-  samplesIntro: "أسئلة نموذجية من بنك هذا المحور، مع الإجابة الصحيحة.",
+  samplesIntro: "أسئلة نموذجية من بنك هذا المحور، مع الإجابة الصحيحة",
   questionOf: (index: number) => `سؤال ${index + 1}`,
   explanationLabel: "الشرح",
   conceptsIntro: (
@@ -54,14 +54,14 @@ export const MODULE_PAGE_COPY = {
     questions: string,
     conceptsCount: string,
   ) =>
-    `يغطي هذا المحور ${concepts} ضمن مستوى ${level}. يضم بنك الأسئلة ${questions} موزعة على ${conceptsCount}، مع تصحيح فوري ومراجعة للأخطاء.`,
+    `يغطي هذا المحور ${concepts} ضمن مستوى ${level}. يضم بنك الأسئلة ${questions} موزعة على ${conceptsCount}، مع تصحيح فوري ومراجعة للأخطاء`,
   correctAnswer: "الإجابة الصحيحة",
   conceptsTitle: "المفاهيم الأساسية",
   relatedTitle: "محاور أخرى في نفس المستوى",
   allModules: "كل المحاور",
   disclaimer:
-    "أسئلة تدريبية وشروح مبسطة وفق محاور المقرر المغربي؛ ليست أسئلة امتحان رسمية ولا تغني عن مراجعة الأستاذ.",
+    "أسئلة تدريبية وشروح مبسطة وفق محاور المقرر المغربي؛ ليست أسئلة امتحان رسمية ولا تغني عن مراجعة الأستاذ",
   bankNote: (count: number) =>
-    `هذه أمثلة فقط. الاختبار الكامل يحتوي على ${count} سؤالاً، مع تصحيح فوري ومراجعة للأخطاء في النهاية.`,
+    `هذه أمثلة فقط. الاختبار الكامل يحتوي على ${count} سؤالاً، مع تصحيح فوري ومراجعة للأخطاء في النهاية`,
 } as const;
 
