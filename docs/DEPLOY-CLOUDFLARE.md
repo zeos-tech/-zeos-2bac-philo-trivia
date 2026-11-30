@@ -120,15 +120,15 @@ Because every URL is derived from `NEXT_PUBLIC_SITE_URL`, this updates the
 canonical tag, hreflang, Open Graph URLs, sitemap, robots and JSON-LD in one
 build. No find-and-replace.
 
-## 6. Retire the Vercel deployment
+## 6. Legacy Vercel deployment
 
-Only after the Pages URL and (if used) the custom domain serve the new site:
+Cloudflare Pages is the only deployment target. The previous Vercel project
+was deleted on 2026-11-24; no Vercel files, scripts, dependencies or config
+remain in this repository.
 
-1. verify canonical, sitemap and hreflang point to the new origin;
-2. keep the old Vercel project for a short rollback window if you need it;
-3. then delete the Vercel project and remove its domain/DNS records.
-
-Leaving both live splits indexing and keeps an unmaintained deployment online.
+Do not reintroduce Vercel: it would create a second origin, split indexing
+between two canonical hosts, and put an unmaintained deployment back online.
+`https://zoes-philo.pages.dev` (or `NEXT_PUBLIC_SITE_URL`) is the only origin.
 
 ## Headers and caching
 
