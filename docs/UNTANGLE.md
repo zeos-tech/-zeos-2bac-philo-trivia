@@ -67,6 +67,41 @@ What changed:
 - `lucide-react` 1.0 dropped brand icons: the GitHub link uses the inlined mark
   in `src/components/ui/GitHubMark.tsx`.
 
+## UX pass (2026-12-02)
+
+The flows were measured at 390×844 and 1440×900 before changing anything.
+
+Problems found:
+
+- the hero's primary action ("ابدأ الاختبار الآن") scrolled to a browser of
+  levels, so starting a quiz always took a second, unexplained click;
+- a correct answer auto-advanced after 1.4s and never showed the explanation,
+  so the product's main learning content only appeared on mistakes;
+- once the correction appeared, the primary action fell below the fold on a
+  390×844 phone (measured: button bottom at 761–900px);
+- after answering, focus stayed on a removed option and Enter did nothing, so
+  keyboard and screen-reader users lost their place;
+- an unknown `?module=` id silently did nothing;
+- starting another quiz discarded an unfinished attempt without a word.
+
+What changed:
+
+- the hero action starts the recommended module for the current level, resumes
+  an unfinished attempt instead of replacing it, and is an anchor so it still
+  works before hydration (the app's default level is now 2BAC, matching the
+  copy and the product's audience);
+- every answer shows the concept note and the explanation, and the next question
+  is user-paced; `NEXT_DELAY_MS` is gone;
+- the action bar sticks to the viewport bottom inside the sheet while a
+  correction is taller than the screen, and is part of the sheet, so it scrolls
+  away with the card (verified: the last note clears the bar at the card end);
+- focus moves to the question on mount, to the primary action after answering,
+  and to the bulletin heading when a quiz ends; Enter continues, `1–4` select;
+- an unknown module link shows a quiet notice and clears the query string;
+- `pendingStart` in the store holds a start request when an attempt is open, and
+  one confirmation dialog asks whether to replace it or continue;
+- re-opening the module you are already in resumes it instead of restarting.
+
 ## Problems (grouped)
 
 ### 1. The same curriculum facts are written in four places

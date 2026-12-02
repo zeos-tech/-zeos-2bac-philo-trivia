@@ -37,7 +37,7 @@ export function LandingPage({
   return (
     <>
       <PageSeo locale={locale} page="landing" />
-      <Hero content={content} playHref={playHref} />
+      <Hero content={content} playHref={playHref} canStart={Boolean(game)} />
       {showStats && <StatsGrid content={content} />}
       {dashboard && game && (
         <section className="mx-auto w-full max-w-6xl px-6 pt-10">

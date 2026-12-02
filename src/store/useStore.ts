@@ -24,6 +24,11 @@ import type {
   QuizReviewItem,
 } from "@/types/quiz";
 
+export type PendingStart =
+  | { kind: "module"; moduleId: string }
+  | { kind: "daily" }
+  | { kind: "review"; keys?: string[] };
+
 interface GameState {
   currentLevel: LevelId;
   points: number;
@@ -40,6 +45,8 @@ interface GameState {
   currentAttempt: CurrentAttempt | null;
   quizMode: QuizMode;
   onboardingDismissed: boolean;
+  /** A start request held back because another attempt is unfinished. */
+  pendingStart: PendingStart | null;
 
   setLevel: (level: LevelId) => void;
   setQuizMode: (mode: QuizMode) => void;
@@ -48,6 +55,8 @@ interface GameState {
   startDailyChallenge: () => void;
   startReview: (keys?: string[]) => void;
   startReviewFromResult: (result: QuizResult) => void;
+  confirmPendingStart: () => void;
+  cancelPendingStart: () => void;
   submitAnswer: (
     answer: QuizReviewItem,
     timeTaken?: number,
@@ -92,7 +101,7 @@ function readLegacyOnboarding(): boolean {
 const legacyScore = readLegacyScore();
 
 const INITIAL_DATA = {
-  currentLevel: "common-core" as LevelId,
+  currentLevel: "2nd-bac" as LevelId,
   points: legacyScore.points,
   currentStreak: legacyScore.currentStreak,
   bestStreak: legacyScore.bestStreak,
@@ -107,6 +116,7 @@ const INITIAL_DATA = {
   currentAttempt: null,
   quizMode: "timed" as QuizMode,
   onboardingDismissed: readLegacyOnboarding(),
+  pendingStart: null,
 };
 
 function normalizeAttempt(value: unknown): CurrentAttempt | null {
@@ -204,6 +214,32 @@ export const useGameStore = create<GameState>()(
         });
       };
 
+      const startModule = (moduleId: string) => {
+        const owner = getModuleById(moduleId);
+        if (!owner?.quiz?.length) return;
+
+        begin(
+          "module",
+          owner.id,
+          owner.title,
+          owner.quiz.map((question) => ({
+            ...question,
+            moduleId: owner.id,
+          })),
+        );
+      };
+
+      const startDaily = () =>
+        begin("daily", "daily", "تحدي اليوم", getDailyChallenge());
+
+      const startReviewNow = (keys: string[]) =>
+        begin(
+          "review",
+          "review",
+          REVIEW_TITLE,
+          questionsForKeys(keys.slice(0, MAX_REVIEW)),
+        );
+
       return {
         ...INITIAL_DATA,
 
@@ -219,22 +255,22 @@ export const useGameStore = create<GameState>()(
         },
 
         startModuleQuiz: (moduleId) => {
-          const owner = getModuleById(moduleId);
-          if (!owner?.quiz?.length) return;
-
-          begin(
-            "module",
-            owner.id,
-            owner.title,
-            owner.quiz.map((question) => ({
-              ...question,
-              moduleId: owner.id,
-            })),
-          );
+          const attempt = get().currentAttempt;
+          if (attempt) {
+            // Re-opening the same module resumes it instead of resetting to 0.
+            if (attempt.moduleId === moduleId) return;
+            set({ pendingStart: { kind: "module", moduleId } });
+            return;
+          }
+          startModule(moduleId);
         },
 
         startDailyChallenge: () => {
-          begin("daily", "daily", "تحدي اليوم", getDailyChallenge());
+          if (get().currentAttempt) {
+            set({ pendingStart: { kind: "daily" } });
+            return;
+          }
+          startDaily();
         },
 
         startReview: (keys) => {
@@ -245,12 +281,16 @@ export const useGameStore = create<GameState>()(
               .sort(([, a], [, b]) => b.count - a.count)
               .map(([key]) => key);
 
-          begin(
-            "review",
-            "review",
-            REVIEW_TITLE,
-            questionsForKeys(selected.slice(0, MAX_REVIEW)),
-          );
+          if (state.currentAttempt) {
+            set({
+              pendingStart: {
+                kind: "review",
+                keys: selected.slice(0, MAX_REVIEW),
+              },
+            });
+            return;
+          }
+          startReviewNow(selected);
         },
 
         startReviewFromResult: (result) => {
@@ -259,6 +299,18 @@ export const useGameStore = create<GameState>()(
             .map((item) => contentKey(item.moduleId, item.questionId));
           get().startReview(keys);
         },
+
+        confirmPendingStart: () => {
+          const pending = get().pendingStart;
+          set({ pendingStart: null });
+          if (!pending) return;
+
+          if (pending.kind === "module") startModule(pending.moduleId);
+          else if (pending.kind === "daily") startDaily();
+          else startReviewNow(pending.keys ?? []);
+        },
+
+        cancelPendingStart: () => set({ pendingStart: null }),
 
         submitAnswer: (answer, timeTaken) => {
           const state = get();

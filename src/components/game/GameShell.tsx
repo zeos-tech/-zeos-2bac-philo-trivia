@@ -1,11 +1,14 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { GameHeader } from "@/components/game/GameHeader";
 import { LevelBrowser } from "@/components/game/LevelBrowser";
 import { QuizSession } from "@/components/game/QuizSession";
 import { QuizResultCard } from "@/components/QuizResultCard";
+import { ConfirmDialog } from "@/components/ui/ConfirmDialog";
 import { MODULE_QUERY_PARAM, PLAY_ANCHOR } from "@/lib/routes";
+import { scrollToId } from "@/lib/scroll";
+import { getModuleById } from "@/lib/curriculum";
 import { useGameStore } from "@/store/useStore";
 
 /**
@@ -16,6 +19,7 @@ export function GameShell() {
   const attempt = useGameStore((state) => state.currentAttempt);
   const lastResult = useGameStore((state) => state.lastQuizResult);
   const points = useGameStore((state) => state.points);
+  const pendingStart = useGameStore((state) => state.pendingStart);
   const startModuleQuiz = useGameStore((state) => state.startModuleQuiz);
   const startDailyChallenge = useGameStore(
     (state) => state.startDailyChallenge,
@@ -25,15 +29,33 @@ export function GameShell() {
     (state) => state.startReviewFromResult,
   );
   const clearLastResult = useGameStore((state) => state.clearLastResult);
+  const confirmPendingStart = useGameStore(
+    (state) => state.confirmPendingStart,
+  );
+  const cancelPendingStart = useGameStore((state) => state.cancelPendingStart);
   const sectionRef = useRef<HTMLElement>(null);
   const startedAt = attempt?.startedAt;
   const hadAttempt = useRef(false);
+  const [unknownModule, setUnknownModule] = useState(() => {
+    if (typeof window === "undefined") return false;
+    const id = new URLSearchParams(window.location.search).get(
+      MODULE_QUERY_PARAM,
+    );
+    return Boolean(id && !getModuleById(id));
+  });
 
   useEffect(() => {
     const moduleId = new URLSearchParams(window.location.search).get(
       MODULE_QUERY_PARAM,
     );
     if (!moduleId) return;
+
+    if (!getModuleById(moduleId)) {
+      const url = new URL(window.location.href);
+      url.searchParams.delete(MODULE_QUERY_PARAM);
+      window.history.replaceState({}, "", url);
+      return;
+    }
 
     if (!useGameStore.getState().currentAttempt) {
       startModuleQuiz(moduleId);
@@ -78,6 +100,19 @@ export function GameShell() {
       aria-label="الاختبار التفاعلي"
       className="scroll-mt-6"
     >
+      {unknownModule && (
+        <div className="mb-4 flex items-start justify-between gap-3 rounded-lg border border-rule bg-well px-4 py-3 text-[13px] leading-[1.7] text-ink-2">
+          <span>لم نجد اختباراً بهذا الرابط. اختر محوراً من القائمة أدناه.</span>
+          <button
+            type="button"
+            onClick={() => setUnknownModule(false)}
+            className="shrink-0 text-ink-3 transition-colors hover:text-ink"
+          >
+            إخفاء
+          </button>
+        </div>
+      )}
+
       <GameHeader />
 
       {attempt ? (
@@ -96,6 +131,19 @@ export function GameShell() {
           <LevelBrowser />
         </div>
       )}
+
+      <ConfirmDialog
+        open={Boolean(pendingStart)}
+        title="لديك اختبار غير مكتمل"
+        body={`تقدّمك في «${attempt?.moduleTitle ?? "الاختبار الحالي"}» محفوظ. بدء اختبار جديد سيلغيه.`}
+        confirmLabel="ابدأ الاختبار الجديد"
+        cancelLabel="تابع الاختبار الحالي"
+        onConfirm={confirmPendingStart}
+        onCancel={() => {
+          cancelPendingStart();
+          scrollToId(PLAY_ANCHOR);
+        }}
+      />
     </section>
   );
 }

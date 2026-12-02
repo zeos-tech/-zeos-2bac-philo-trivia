@@ -64,6 +64,20 @@ Keeping marketing copy server-rendered is what makes the page indexable: the
 Arabic home page ships ~500 words of visible text plus five JSON-LD graphs,
 instead of an empty client shell.
 
+## Quiz flow
+
+- The hero action and the rail both go through the store, never through a
+  local `useState`. `startModuleQuiz` / `startDailyChallenge` / `startReview`
+  refuse to replace an open attempt: they set `pendingStart`, and `GameShell`
+  asks one confirmation dialog before starting.
+- Opening the module you are already in is a resume, not a restart.
+- Answering never advances on a timer. The correction (concept note plus
+  explanation) stays on screen, the primary action takes focus, and the user
+  continues with a tap or Enter.
+- The quiz card's action bar is sticky inside the sheet, so it stays reachable
+  when a correction is longer than the phone screen.
+- An unknown `?module=` id clears itself from the URL and shows a notice.
+
 ## State
 
 One persisted store, `useGameStore` (`src/store/useStore.ts`):
