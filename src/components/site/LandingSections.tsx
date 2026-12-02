@@ -11,6 +11,7 @@ import {
 } from "@/lib/curriculum";
 import { getExplanation } from "@/lib/explanations";
 import { buttonStyles } from "@/components/ui/Button";
+import { StartQuizButton } from "@/components/game/StartQuizButton";
 import { PenMark } from "@/components/ui/PenMark";
 import type { Module, Question } from "@/types";
 
@@ -99,9 +100,11 @@ function ExamPreview() {
 export function Hero({
   content,
   playHref,
+  canStart = false,
 }: {
   content: SiteContent;
   playHref: string;
+  canStart?: boolean;
 }) {
   return (
     <section className="mx-auto w-full max-w-6xl px-6 pb-16 pt-14 lg:pt-20">
@@ -129,12 +132,13 @@ export function Hero({
           )}
 
           <div className="mt-8 flex flex-wrap items-center gap-3">
-            <Link
-              href={playHref}
-              className={buttonStyles({ size: "lg" })}
-            >
-              {content.hero.primaryCta}
-            </Link>
+            {canStart ? (
+              <StartQuizButton label={content.hero.primaryCta} />
+            ) : (
+              <Link href={playHref} className={buttonStyles({ size: "lg" })}>
+                {content.hero.primaryCta}
+              </Link>
+            )}
             <a
               href="#curriculum"
               className={buttonStyles({ variant: "outline", size: "lg" })}

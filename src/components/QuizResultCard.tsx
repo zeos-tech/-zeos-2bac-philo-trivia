@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import { Button, buttonStyles } from "@/components/ui/Button";
@@ -31,6 +31,12 @@ export function QuizResultCard({
   onReviewMistakes,
 }: QuizResultCardProps) {
   const [shareState, setShareState] = useState<"idle" | "copied">("idle");
+  const headingRef = useRef<HTMLHeadingElement>(null);
+
+  // The bulletin replaces the quiz; move focus so it is announced, not skipped.
+  useEffect(() => {
+    headingRef.current?.focus({ preventScroll: true });
+  }, []);
 
   const mastery = getMasteryLabel(result.accuracy);
   const mistakes = result.reviewItems.filter((item) => !item.isCorrect);
@@ -77,7 +83,7 @@ export function QuizResultCard({
       <header className="flex items-end justify-between gap-4 border-b border-rule px-5 py-4">
         <div className="min-w-0">
           <p className="truncate text-[13px] text-ink-3">{title}</p>
-          <h2 className="mt-1 text-2xl text-ink">النتيجة</h2>
+          <h2 ref={headingRef} tabIndex={-1} className="mt-1 text-2xl text-ink focus:outline-none">النتيجة</h2>
         </div>
         <div className="text-end">
           <p className="font-mono text-[28px] leading-none text-ink tnum">
