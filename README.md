@@ -17,13 +17,15 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/zoes-tech/-zeos-2bac-philo-trivia/actions/workflows/deploy.yml"><img alt="Deploy" src="https://github.com/zoes-tech/-zeos-2bac-philo-trivia/actions/workflows/deploy.yml/badge.svg" /></a>
-  <img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-1c1a17?style=flat-square" />
-  <img alt="Next.js 16" src="https://img.shields.io/badge/Next.js-16-1c1a17?style=flat-square" />
-  <img alt="Arabic RTL" src="https://img.shields.io/badge/Arabic-RTL-b03a2c?style=flat-square" />
+  <a href="https://github.com/zoes-tech/-zeos-2bac-philo-trivia/actions/workflows/deploy.yml"><img alt="Deploy" src="https://img.shields.io/github/actions/workflow/status/zoes-tech/-zeos-2bac-philo-trivia/deploy.yml?style=for-the-badge&label=deploy&labelColor=1c1a17&color=2f6b4f" /></a>
+  <img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-1c1a17?style=for-the-badge&labelColor=1c1a17&color=b03a2c" />
+  <img alt="Next.js 16" src="https://img.shields.io/badge/Next.js-16-1c1a17?style=for-the-badge&labelColor=1c1a17" />
+  <img alt="Arabic RTL" src="https://img.shields.io/badge/Arabic-RTL-1c1a17?style=for-the-badge&labelColor=b03a2c" />
 </p>
 
----
+<p align="center">
+  <img src="docs/assets/divider.svg" alt="" width="100%" />
+</p>
 
 ## Why it exists
 
@@ -67,6 +69,19 @@ has no account.
 - **No account, no server, no tracking cookies.** Progress lives in
   `localStorage`.
 
+## Shortcuts and modes
+
+| Key | Action |
+| --- | --- |
+| <kbd>1</kbd>–<kbd>4</kbd> | Select an answer |
+| <kbd>Enter</kbd> | Confirm, then continue to the next question |
+| <kbd>Esc</kbd> | Close a dialog |
+
+| Mode | Timer | Speed bonus | For |
+| --- | --- | --- | --- |
+| Timed | 20s per question (18s ≤25, 15s >25), +3s for a correct answer | Yes | Exam pace |
+| Study | None | No | Calm revision |
+
 ## How it works
 
 <img src="docs/assets/architecture.png" width="100%" alt="Content manifests are validated at build time, exported by Next.js, shipped by GitHub Actions to Cloudflare Pages; the browser owns the state" />
@@ -75,6 +90,19 @@ There is no backend. `next build` emits a static `out/`, GitHub Actions audits
 and builds it, and Cloudflare Pages serves it from the edge. The quiz state is
 one Zustand store persisted to `localStorage`; the only server-side work is done
 once, at build time, by the content and SEO scripts.
+
+<details>
+<summary>Editable diagram (Mermaid)</summary>
+
+```mermaid
+flowchart LR
+  data["data manifests<br/>levels · locales · site"] --> build["Next.js static export<br/>RTL · JSON-LD · sitemap · SW"]
+  build --> ci["GitHub Actions<br/>audit → typecheck → lint → build"]
+  ci --> pages["Cloudflare Pages<br/>CDN · HSTS · CSP"]
+  pages --> browser["Browser<br/>Zustand + localStorage"]
+```
+
+</details>
 
 ## Run it locally
 
@@ -164,6 +192,19 @@ Static export to Cloudflare Pages, deployed by GitHub Actions on every push to
 `main`. The canonical origin comes from the `SITE_URL` repository variable, so a
 domain change is one variable plus a rebuild. Full steps:
 [docs/DEPLOY-CLOUDFLARE.md](docs/DEPLOY-CLOUDFLARE.md).
+
+<details>
+<summary>Environment variables</summary>
+
+| Variable | Default | Purpose |
+| --- | --- | --- |
+| `NEXT_PUBLIC_SITE_URL` | `https://zeos-philo.pages.dev` | Canonical URL, sitemap, robots, OG, JSON-LD |
+| `NEXT_PUBLIC_CF_ANALYTICS_TOKEN` | unset | Optional Cloudflare Web Analytics beacon |
+
+`NEXT_PUBLIC_SITE_URL` is inlined at build time; changing domains is one
+variable plus a rebuild.
+
+</details>
 
 ## Security and privacy
 
