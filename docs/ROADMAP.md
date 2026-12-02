@@ -91,7 +91,7 @@ static; only `/api/*` becomes dynamic.
 ## Phase 6 — Products and lead capture (deferred)
 
 Only after Phases 3–5 show that students return and learn. At that point, and
-only then, a showcase for Zoes Tech products can be added.
+only then, a showcase for ZEOS products can be added.
 
 - [ ] Product pages with real, verifiable descriptions (no placeholders).
 - [ ] One low-friction capture, clearly optional.

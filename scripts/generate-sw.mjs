@@ -25,9 +25,9 @@ const fallbacks = locales
   .map((locale) => [locale.path, locale.path]);
 
 const output = template
-  .replaceAll("__CACHE_VERSION__", `zoes-philo-${version}`)
+  .replaceAll("__CACHE_VERSION__", `zeos-philo-${version}`)
   .replaceAll("__PRECACHE_PAGES__", JSON.stringify(precache))
   .replaceAll("__FALLBACK_RULES__", JSON.stringify(fallbacks));
 
 fs.writeFileSync(path.join(outDir, "sw.js"), output);
-console.log(`Service worker written (cache zoes-philo-${version})`);
+console.log(`Service worker written (cache zeos-philo-${version})`);

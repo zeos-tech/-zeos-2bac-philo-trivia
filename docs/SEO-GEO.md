@@ -18,7 +18,7 @@
 
 | Type | Where | Purpose |
 | --- | --- | --- |
-| `Organization` | all pages | Entity for "Zoes Tech" |
+| `Organization` | all pages | Entity for "ZEOS" |
 | `WebSite` | all pages | Site entity |
 | `SoftwareApplication` (`EducationalApplication`) | all pages | What the app is, free offer, features |
 | `ItemList` of `LearningResource` | all pages | Each curriculum module as a learning resource |
@@ -38,7 +38,7 @@ to quote correctly. This repo does four things:
    publisher, licence, price, languages, question count, themes, limits.
 2. **Answer-first copy** — the FAQ gives a direct sentence before any nuance,
    which is what extractive systems quote.
-3. **Consistent entity facts** — name, brand (`Zoes Tech`), licence (`MIT`),
+3. **Consistent entity facts** — name, brand (`ZEOS`), licence (`MIT`),
    price (`0`), language (`ar-MA`) appear identically in metadata, JSON-LD,
    `llms.txt` and the visible page.
 4. **No paywall, no login, no cookie wall** — AI crawlers and humans see the same

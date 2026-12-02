@@ -1,8 +1,8 @@
 {
-  "name": "zoes-philo",
+  "name": "zeos-philo",
   "version": "2.0.0",
   "description": "Free, open-source philosophy quiz for Moroccan Baccalaureate students",
-  "author": "Zoes Tech",
+  "author": "ZEOS",
   "license": "MIT",
   "private": true,
   "engines": {
@@ -14,7 +14,7 @@
     "preview": "npx --yes serve out",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
-    "deploy": "wrangler pages deploy out --project-name zoes-philo",
+    "deploy": "wrangler pages deploy out --project-name zeos-philo",
     "og": "node scripts/generate-og.mjs"
   },
   "dependencies": {

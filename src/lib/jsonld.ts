@@ -26,7 +26,7 @@ export function organizationJsonLd(): JsonLd {
     url: SITE.url,
     sameAs: [SITE.github],
     description:
-      "Zoes Tech builds free, open-source learning tools for Moroccan students.",
+      "ZEOS builds free, open-source learning tools for Moroccan students.",
   };
 }
 

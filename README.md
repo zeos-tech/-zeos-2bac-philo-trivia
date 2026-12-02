@@ -4,8 +4,8 @@ A free, open-source philosophy quiz for Moroccan Baccalaureate students.
 
 **349 questions · 7 curriculum themes · 3 school levels · Arabic (RTL), with French and English overview pages.**
 
-- Live (free Cloudflare Pages URL): <https://zoes-philo.pages.dev>
-- Maintained by [Zoes Tech](https://github.com/zoes-tech)
+- Live (free Cloudflare Pages URL): <https://zeos-philo.pages.dev>
+- Maintained by [ZEOS](https://github.com/zoes-tech)
 - Licence: MIT
 
 ## Why this exists
@@ -134,7 +134,7 @@ automatically (`generateStaticParams`).
 
 | Variable | Default | Purpose |
 | --- | --- | --- |
-| `NEXT_PUBLIC_SITE_URL` | `https://zoes-philo.pages.dev` | Canonical URL, sitemap, robots, OG, JSON-LD |
+| `NEXT_PUBLIC_SITE_URL` | `https://zeos-philo.pages.dev` | Canonical URL, sitemap, robots, OG, JSON-LD |
 | `NEXT_PUBLIC_CF_ANALYTICS_TOKEN` | unset | Optional Cloudflare Web Analytics beacon |
 
 `NEXT_PUBLIC_SITE_URL` is inlined at build time. Changing domains is a one-line

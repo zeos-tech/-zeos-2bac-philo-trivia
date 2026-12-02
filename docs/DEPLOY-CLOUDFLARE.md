@@ -7,13 +7,13 @@ from its CDN and there is no compute bill.
 
 | Item | Value |
 | --- | --- |
-| Cloudflare project | `zoes-philo` |
-| Production URL | <https://zoes-philo.pages.dev> |
+| Cloudflare project | `zeos-philo` |
+| Production URL | <https://zeos-philo.pages.dev> |
 | First deployment | manual `wrangler pages deploy out`, then GitHub Actions |
 | CI status | green (`main`, commit `0b402f8`) |
 | Verified | headers, sitemap, `llms.txt`, `security.txt`, quiz under CSP |
 
-The project was created with `wrangler pages project create zoes-philo
+The project was created with `wrangler pages project create zeos-philo
 --production-branch main --force`. The `--force` bypasses Wrangler's new
 delegation of Pages to Workers and creates a classic Pages project. **Do not pass
 `--force` again**: once the project exists, `pages deploy` runs directly against
@@ -30,7 +30,7 @@ Repository configuration:
 | --- | --- | --- |
 | `CLOUDFLARE_API_TOKEN` | secret | custom token, **Account → Cloudflare Pages → Edit** only |
 | `CLOUDFLARE_ACCOUNT_ID` | secret | the account ID |
-| `SITE_URL` | variable | `https://zoes-philo.pages.dev` |
+| `SITE_URL` | variable | `https://zeos-philo.pages.dev` |
 
 The API token is deliberately limited to Pages: no DNS, WAF, Workers or User
 permissions. It has an expiration date and must be rotated.
@@ -39,7 +39,7 @@ Manual fallback (only if CI is unavailable):
 
 ```bash
 npm run build
-npx wrangler pages deploy out --project-name zoes-philo --branch main
+npx wrangler pages deploy out --project-name zeos-philo --branch main
 ```
 
 ## How the deploy works
@@ -54,20 +54,20 @@ GitHub Actions (.github/workflows/deploy.yml)
    ├── npm run typecheck
    ├── npm run lint
    ├── npm run build          → out/
-   └── wrangler pages deploy out --project-name zoes-philo
+   └── wrangler pages deploy out --project-name zeos-philo
 ```
 
 ## 1. Create the Pages project (once)
 
 Either create it in the dashboard:
 
-> **Workers & Pages → Create → Pages → Upload assets** → name it `zoes-philo`
+> **Workers & Pages → Create → Pages → Upload assets** → name it `zeos-philo`
 
 …or with wrangler:
 
 ```bash
 npx wrangler login
-npx wrangler pages project create zoes-philo --production-branch main
+npx wrangler pages project create zeos-philo --production-branch main
 ```
 
 ## 2. Add repository secrets
@@ -83,7 +83,7 @@ Optional repository **variable** (Settings → Variables):
 
 | Variable | Purpose |
 | --- | --- |
-| `SITE_URL` | Canonical URL, e.g. `https://philo.example.com`. Defaults to `https://zoes-philo.pages.dev`. |
+| `SITE_URL` | Canonical URL, e.g. `https://philo.example.com`. Defaults to `https://zeos-philo.pages.dev`. |
 
 ## 3. Security checks in CI
 
@@ -105,7 +105,7 @@ Push to `main`, or run the workflow manually:
 
 ## 5. Attach a domain
 
-Free option: use the generated `https://zoes-philo.pages.dev` URL. It is
+Free option: use the generated `https://zeos-philo.pages.dev` URL. It is
 indexable and HTTPS by default.
 
 Custom domain later:
@@ -128,7 +128,7 @@ remain in this repository.
 
 Do not reintroduce Vercel: it would create a second origin, split indexing
 between two canonical hosts, and put an unmaintained deployment back online.
-`https://zoes-philo.pages.dev` (or `NEXT_PUBLIC_SITE_URL`) is the only origin.
+`https://zeos-philo.pages.dev` (or `NEXT_PUBLIC_SITE_URL`) is the only origin.
 
 ## Headers and caching
 
