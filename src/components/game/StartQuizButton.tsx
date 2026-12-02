@@ -25,10 +25,13 @@ export function StartQuizButton({ label }: { label: string }) {
       className={buttonStyles({ size: "lg" })}
       onClick={(event) => {
         event.preventDefault();
-        if (!currentAttempt) {
-          startModuleQuiz(recommendedModule(currentLevel, completedModules).id);
+        if (currentAttempt) {
+          scrollToId(PLAY_ANCHOR);
+          return;
         }
-        scrollToId(PLAY_ANCHOR);
+        // The quiz scrolls itself into view once the attempt exists, so the
+        // target is measured after the marketing sections are hidden.
+        startModuleQuiz(recommendedModule(currentLevel, completedModules).id);
       }}
     >
       {label}

@@ -10,6 +10,7 @@ import {
   StatsGrid,
 } from "@/components/site/LandingSections";
 import { PageSeo } from "@/components/site/PageSeo";
+import { ExamMode } from "@/components/game/ExamMode";
 
 /**
  * The shared landing composition. The Arabic page passes the game islands as
@@ -41,8 +42,12 @@ export function LandingPage({
       {showStats && <StatsGrid content={content} />}
       {dashboard && game && (
         <section className="mx-auto w-full max-w-6xl px-6 pt-10">
-          <div className="grid gap-8 lg:grid-cols-[300px_minmax(0,1fr)] lg:items-start lg:gap-12">
-            <div>{dashboard}</div>
+          <ExamMode />
+          <div
+            data-worksheet
+            className="grid gap-8 lg:grid-cols-[300px_minmax(0,1fr)] lg:items-start lg:gap-12"
+          >
+            <div data-rail>{dashboard}</div>
             <div className="min-w-0">{game}</div>
           </div>
         </section>

@@ -107,7 +107,7 @@ export function Hero({
   canStart?: boolean;
 }) {
   return (
-    <section className="mx-auto w-full max-w-6xl px-6 pb-16 pt-14 lg:pt-20">
+    <section data-marketing className="mx-auto w-full max-w-6xl px-6 pb-16 pt-14 lg:pt-20">
       <div className="grid items-center gap-14 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-20">
         <div>
           <p className="text-[13px] text-ink-3">
@@ -158,6 +158,7 @@ export function StatsGrid({ content }: { content: SiteContent }) {
   return (
     <section
       aria-label={content.hero.title}
+      data-marketing
       className="mx-auto w-full max-w-6xl px-6"
     >
       <dl className="grid grid-cols-2 gap-y-6 border-y border-rule py-6 sm:grid-cols-4">
@@ -202,7 +203,7 @@ function SectionHead({
 
 export function FeatureGrid({ content }: { content: SiteContent }) {
   return (
-    <section className="mx-auto w-full max-w-6xl px-6 py-20">
+    <section data-marketing className="mx-auto w-full max-w-6xl px-6 py-20">
       <SectionHead
         title={content.features.title}
         intro={content.features.intro}
@@ -234,6 +235,7 @@ export function CurriculumList({
   return (
     <section
       id="curriculum"
+      data-marketing
       className="mx-auto w-full max-w-6xl scroll-mt-8 px-6 py-20"
     >
       <SectionHead
@@ -259,33 +261,37 @@ export function CurriculumList({
                 return (
                   <li
                     key={module.id}
-                    className="border-b border-rule py-3 last:border-b-0"
+                    className="border-b border-rule last:border-b-0"
                   >
-                    <div className="flex items-baseline justify-between gap-3">
-                      <h4 className="font-reading text-[15px] text-ink">
-                        {canLink ? (
-                          <Link
-                            href={modulePath(level.id, module.id)}
-                            className="transition-colors hover:text-pen"
-                          >
-                            {copy.title ?? module.title}
-                          </Link>
-                        ) : (
-                          (copy.title ?? module.title)
-                        )}
-                      </h4>
-                      <span className="shrink-0 text-[13px] text-ink-3">
-                        {questionCountLabel(locale, count)}
-                      </span>
-                    </div>
-                    {canLink && (
+                    {canLink ? (
                       <Link
                         href={modulePath(level.id, module.id)}
-                        className="mt-1 inline-flex items-center gap-1 text-[13px] text-ink-3 transition-colors hover:text-ink"
+                        className="group -mx-2 block rounded-lg px-2 py-3 transition-colors hover:bg-well"
                       >
-                        صفحة المحور
-                        <ChevronRight aria-hidden="true" className={FORWARD} />
+                        <span className="flex items-baseline justify-between gap-3">
+                          <h4 className="font-reading text-[15px] text-ink transition-colors group-hover:text-pen">
+                            {copy.title ?? module.title}
+                          </h4>
+                          <span className="shrink-0 text-[13px] text-ink-3">
+                            {questionCountLabel(locale, count)}
+                          </span>
+                        </span>
+                        <span className="mt-1 inline-flex items-center gap-1 text-[13px] text-ink-3">
+                          صفحة المحور
+                          <ChevronRight aria-hidden="true" className={FORWARD} />
+                        </span>
                       </Link>
+                    ) : (
+                      <div className="py-3">
+                        <div className="flex items-baseline justify-between gap-3">
+                          <h4 className="font-reading text-[15px] text-ink">
+                            {copy.title ?? module.title}
+                          </h4>
+                          <span className="shrink-0 text-[13px] text-ink-3">
+                            {questionCountLabel(locale, count)}
+                          </span>
+                        </div>
+                      </div>
                     )}
                   </li>
                 );
@@ -300,7 +306,7 @@ export function CurriculumList({
 
 export function HowItWorks({ content }: { content: SiteContent }) {
   return (
-    <section className="mx-auto w-full max-w-6xl px-6 py-20">
+    <section data-marketing className="mx-auto w-full max-w-6xl px-6 py-20">
       <SectionHead title={content.how.title} />
 
       <ol className="mt-8 grid gap-8 border-t border-rule pt-8 sm:grid-cols-3">
@@ -324,6 +330,7 @@ export function FaqSection({ content }: { content: SiteContent }) {
   return (
     <section
       id="faq"
+      data-marketing
       className="mx-auto w-full max-w-3xl scroll-mt-8 px-6 py-20"
     >
       <SectionHead title={content.faq.title} intro={content.faq.intro} />

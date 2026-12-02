@@ -58,7 +58,7 @@ export function ConceptFeedback({
       </div>
 
       {explanation && (
-        <div className="margin-note">
+        <div className="margin-note margin-note--tint">
           <p className="text-[13px] font-medium text-pen">
             {MODULE_PAGE_COPY.explanationLabel}
           </p>

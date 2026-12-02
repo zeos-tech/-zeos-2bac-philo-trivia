@@ -14,7 +14,7 @@
   --well: #ece4d5;
   --ink: #1c1a17;
   --ink-2: #56504a;
-  --ink-3: #6f675c;
+  --ink-3: #665e53;
   --rule: rgba(28, 26, 23, 0.12);
   --rule-strong: rgba(28, 26, 23, 0.24);
   --pen: #b03a2c;
@@ -162,6 +162,18 @@
     border-inline-start-color: var(--rule-strong);
   }
 
+  /* The explanation is the one callout that carries a surface, so it reads as
+     the teacher's note rather than more body text. */
+  .margin-note--tint {
+    background-color: var(--pen-soft);
+    border-start-start-radius: 0;
+    border-end-start-radius: 0;
+    border-start-end-radius: 8px;
+    border-end-end-radius: 8px;
+    padding-block: 10px;
+    padding-inline-end: 12px;
+  }
+
   .keycap {
     display: inline-flex;
     min-width: 20px;
@@ -182,6 +194,22 @@
     font-variant-numeric: tabular-nums;
     font-feature-settings: "tnum";
   }
+}
+
+/*
+ * Exam mode. While an attempt (or its result) is open, the marketing page and
+ * the progress rail step aside; the sheet is the only thing on screen.
+ */
+html[data-exam] [data-marketing],
+html[data-exam] [data-rail],
+html[data-exam] footer {
+  display: none;
+}
+
+html[data-exam] [data-worksheet] {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 760px;
+  margin-inline: auto;
 }
 
 @keyframes enter {

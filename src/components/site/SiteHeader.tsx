@@ -28,12 +28,14 @@ export function SiteHeader({ locale }: { locale: Locale }) {
         >
           <Link
             href={`${localePath(locale)}#curriculum`}
+            data-marketing
             className="rounded-lg px-3 py-2 text-ink-2 transition-colors hover:bg-well hover:text-ink"
           >
             {nav.curriculum}
           </Link>
           <Link
             href={`${localePath(locale)}#faq`}
+            data-marketing
             className="hidden rounded-lg px-3 py-2 text-ink-2 transition-colors hover:bg-well hover:text-ink sm:inline"
           >
             {nav.faq}

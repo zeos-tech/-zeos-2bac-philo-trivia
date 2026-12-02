@@ -35,11 +35,12 @@ export function LevelBrowser() {
         <ul className="border-t border-rule">
           {modules.map((module) => {
             const count = module.quiz?.length ?? 0;
+            const done = completedModules.includes(module.id);
 
             return (
               <li
                 key={module.id}
-                className="flex flex-wrap items-start justify-between gap-x-6 gap-y-3 border-b border-rule py-4"
+                className="flex flex-wrap items-start justify-between gap-x-6 gap-y-3 border-b border-rule py-4 transition-colors hover:bg-well"
               >
                 <div className="min-w-0 flex-1">
                   <h3 className="text-base text-ink">{module.title}</h3>
@@ -49,6 +50,9 @@ export function LevelBrowser() {
                 </div>
 
                 <div className="flex items-center gap-3">
+                  {done && (
+                    <span className="text-[13px] text-correct">مكتمل</span>
+                  )}
                   <span className="font-mono text-[13px] text-ink-3 tnum">
                     {count}
                   </span>

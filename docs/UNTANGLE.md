@@ -102,6 +102,27 @@ What changed:
   one confirmation dialog asks whether to replace it or continue;
 - re-opening the module you are already in resumes it instead of restarting.
 
+### Focus mode (2026-12-02)
+
+A review flagged that the marketing page and a live quiz shared one screen, and
+that resume controls appeared twice. Both came from the same cause: the quiz
+was a section inside the landing page with the progress rail beside it.
+
+- `ExamMode` sets `data-exam` on `<html>` while an attempt or its result is
+  open. CSS then hides `[data-marketing]`, the rail, the footer and the header
+  links, and collapses the worksheet to one 760px column.
+- The result keeps focus mode until it is closed, so the bulletin is not
+  surrounded by marketing copy.
+- It is rendered inside the worksheet, so a page without a quiz (`/fr`, `/en`)
+  never hides its content, even when an attempt exists in storage.
+- The rail's resume block is therefore no longer visible during a quiz; one
+  banner remains.
+- Light-theme muted text on the sunken surface was 4.41:1; `ink-3` moved to
+  `#665e53` (5.05:1). The explanation callout carries a warm tint behind the
+  pen rule.
+- Curriculum rows are now one link with a hover surface instead of a small
+  "صفحة المحور" target; completed modules are marked in the level browser.
+
 ## Problems (grouped)
 
 ### 1. The same curriculum facts are written in four places

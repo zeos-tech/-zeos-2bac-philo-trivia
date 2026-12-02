@@ -20,7 +20,7 @@ const DISABLED: Record<Variant, string> = {
 };
 
 const SIZES: Record<Size, string> = {
-  sm: "h-8 px-3 text-[13px]",
+  sm: "h-9 px-3 text-[13px]",
   md: "h-10 px-4 text-sm",
   lg: "h-11 px-5 text-[15px]",
 };
