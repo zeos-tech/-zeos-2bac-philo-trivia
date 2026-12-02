@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import Script from "next/script";
 import { CloudflareAnalytics } from "@/components/site/CloudflareAnalytics";
 import { ServiceWorkerRegistrar } from "@/components/site/ServiceWorkerRegistrar";
 import { SiteHeader } from "@/components/site/SiteHeader";
@@ -26,13 +27,13 @@ export function RootShell({
       className={`${plexArabic.variable} ${plexMono.variable} ${amiri.variable}`}
     >
       <body className="min-h-screen bg-paper text-ink antialiased">
-        <script
-          // Runs before the page paints, so a pinned theme never flashes light.
-          dangerouslySetInnerHTML={{
-            __html:
-              '(function(){try{var t=localStorage.getItem("zeos-theme");if(t==="light"||t==="dark"){document.documentElement.style.colorScheme=t;document.querySelectorAll(\'meta[name="theme-color"]\').forEach(function(m){m.setAttribute("content",t==="dark"?"#14120f":"#f6f1e7")})}}catch(e){}})()',
-          }}
-        />
+        {/* Runs before the page paints, so a pinned theme never flashes light.
+            The lint rule targets the Pages Router; the App Router root layout is
+            the supported place for a beforeInteractive script. */}
+        {/* eslint-disable-next-line @next/next/no-before-interactive-script-outside-document */}
+        <Script id="theme-boot" strategy="beforeInteractive">
+          {`(function(){try{var t=localStorage.getItem("zeos-theme");if(t==="light"||t==="dark"){document.documentElement.style.colorScheme=t;document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){m.setAttribute("content",t==="dark"?"#14120f":"#f6f1e7")})}}catch(e){}})()`}
+        </Script>
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:start-3 focus:z-50 focus:rounded-lg focus:bg-action focus:px-4 focus:py-2 focus:text-sm focus:text-on-action"

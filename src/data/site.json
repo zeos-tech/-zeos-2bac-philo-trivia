@@ -12,5 +12,9 @@
   "backgroundColor": "#f6f1e7",
   "company": "ZEOS",
   "founder": "Othmane Seffar",
-  "logo": "/icon-512.png"
+  "logo": "/icon-512.png",
+  "companyAliases": [
+    "Zeos-Tech",
+    "Zoes Tech"
+  ]
 }

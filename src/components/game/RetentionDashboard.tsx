@@ -11,6 +11,7 @@ import { DASHBOARD_ANCHOR, PLAY_ANCHOR } from "@/lib/routes";
 import { useGameStore } from "@/store/useStore";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/Button";
+import { PromoSlot } from "@/components/site/PromoSlot";
 
 /**
  * The return-visit surface. In the worksheet it is the rail: streak, today's
@@ -225,6 +226,8 @@ export function RetentionDashboard() {
           </p>
         </div>
       </div>
+
+      <PromoSlot placement="mistakes" />
     </section>
   );
 }

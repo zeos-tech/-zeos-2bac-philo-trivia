@@ -8,8 +8,8 @@ import {
   localePath,
   type Locale,
 } from "@/i18n/locales";
-import { modulePath, type LevelId } from "@/lib/curriculum";
-import type { Module } from "@/types";
+import { conceptPath, modulePath, type LevelId } from "@/lib/curriculum";
+import type { Concept, Module } from "@/types";
 import { SITE } from "@/lib/site";
 
 interface PageMeta {
@@ -135,3 +135,34 @@ export const siteViewport: Viewport = {
   initialScale: 1,
   colorScheme: "light dark",
 };
+
+/** Metadata for a concept page (Arabic only, like the module pages). */
+export function buildConceptMetadata(
+  level: LevelId,
+  module: Module,
+  concept: Concept,
+  questionCount: number,
+): Metadata {
+  const locale = MODULE_PAGE_LOCALES[0];
+  const levelTitle = getLevelCopy(locale, level).title;
+  const path = conceptPath(level, module.id, concept.id);
+  const lead = concept.content || concept.description;
+
+  return buildPageMetadata({
+    locale,
+    path,
+    title: `${concept.name} — ${module.title} | ${SITE.name}`,
+    description: `${lead} ${questionCount} سؤالاً مع التصحيح والشرح في مستوى ${levelTitle}.`,
+    keywords: [
+      concept.name,
+      `${concept.name} باك`,
+      module.title,
+      levelTitle,
+      "الفلسفة باكالوريا",
+    ],
+    alternates: {
+      [LOCALE_CONFIG[locale].hreflang]: path,
+      "x-default": path,
+    },
+  });
+}

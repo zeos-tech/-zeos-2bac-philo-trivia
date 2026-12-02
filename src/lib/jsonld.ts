@@ -7,10 +7,11 @@ import {
   LEVELS,
   MODULES_BY_LEVEL,
   TOTAL_QUESTIONS,
+  conceptPath,
   modulePath,
   type LevelId,
 } from "@/lib/curriculum";
-import type { Module } from "@/types";
+import type { Concept, Module } from "@/types";
 import { SITE } from "@/lib/site";
 
 type JsonLd = Record<string, unknown>;
@@ -23,7 +24,10 @@ export function organizationJsonLd(): JsonLd {
     "@type": "Organization",
     "@id": `${SITE.url}/#organization`,
     name: SITE.company,
-    ...(SITE.brand !== SITE.company ? { alternateName: SITE.brand } : {}),
+    alternateName: [
+      ...(SITE.brand !== SITE.company ? [SITE.brand] : []),
+      ...(SITE.companyAliases ?? []),
+    ],
     url: SITE.url,
     logo: `${SITE.url}${SITE.logo}`,
     founder: { "@type": "Person", name: SITE.founder },
@@ -164,5 +168,27 @@ export function moduleJsonLd(level: LevelId, module: Module): JsonLd {
   return {
     "@context": "https://schema.org",
     ...moduleEntity(MODULE_PAGE_LOCALES[0], level, module),
+  };
+}
+
+export function conceptJsonLd(
+  level: LevelId,
+  module: Module,
+  concept: Concept,
+): JsonLd {
+  const url = `${SITE.url}${conceptPath(level, module.id, concept.id)}`;
+  const locale = MODULE_PAGE_LOCALES[0];
+
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "@id": `${url}#article`,
+    headline: `${concept.name} — ${module.title}`,
+    description: concept.content || concept.description,
+    inLanguage: HTML_LANG[locale],
+    about: { "@type": "Thing", name: concept.name },
+    isPartOf: { "@id": `${SITE.url}/#website` },
+    publisher: { "@id": `${SITE.url}/#organization` },
+    mainEntityOfPage: url,
   };
 }

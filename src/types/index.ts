@@ -15,7 +15,7 @@ export interface Philosopher {
   quote: string;
 }
 
-interface Concept {
+export interface Concept {
   id: string;
   name: string;
   description: string;

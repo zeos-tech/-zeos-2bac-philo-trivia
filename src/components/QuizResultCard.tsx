@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import { Button, buttonStyles } from "@/components/ui/Button";
 import { PenMark } from "@/components/ui/PenMark";
+import { PromoSlot } from "@/components/site/PromoSlot";
 import { getMasteryLabel } from "@/lib/scoring";
 import { mistakeCountLabel } from "@/i18n/labels";
 import { getModulePath } from "@/lib/curriculum";
@@ -239,6 +240,8 @@ export function QuizResultCard({
           {shareState === "copied" ? "تم نسخ الرابط" : "شارك نتيجتك"}
         </button>
       </div>
+
+      <PromoSlot placement="result" />
     </div>
   );
 }

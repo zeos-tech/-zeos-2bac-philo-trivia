@@ -4,7 +4,7 @@ import firstBac from "@/data/curriculum/1st-bac.json";
 import secondBac from "@/data/curriculum/2nd-bac.json";
 import secondBacKnowledge from "@/data/curriculum/2nd-bac-knowledge.json";
 import secondBacMorality from "@/data/curriculum/2nd-bac-morality.json";
-import type { Module, Question } from "@/types";
+import type { Concept, Module, Question } from "@/types";
 
 export type LevelId = "common-core" | "1st-bac" | "2nd-bac";
 
@@ -75,6 +75,59 @@ function getLevelOfModule(id: string): LevelId | undefined {
 
 export function modulePath(level: LevelId, moduleId: string): string {
   return `/${LEVEL_SLUG[level]}/${moduleId}/`;
+}
+
+export function conceptPath(
+  level: LevelId,
+  moduleId: string,
+  conceptId: string,
+): string {
+  return `/${LEVEL_SLUG[level]}/${moduleId}/${conceptId}/`;
+}
+
+/** Every concept page; also used by `generateStaticParams`. */
+export const CONCEPT_PAGES = LEVELS.flatMap((level) =>
+  MODULES_BY_LEVEL[level.id].flatMap((module) =>
+    module.concepts.map((concept) => ({
+      level: level.id,
+      levelSlug: LEVEL_SLUG[level.id],
+      moduleId: module.id,
+      conceptId: concept.id,
+    })),
+  ),
+);
+
+export function findConcept(
+  levelSlug: string,
+  moduleId: string,
+  conceptId: string,
+): { level: LevelId; module: Module; concept: Concept } | undefined {
+  const level = LEVEL_FROM_SLUG[levelSlug];
+  if (!level) return undefined;
+  const owner = MODULES_BY_LEVEL[level].find((item) => item.id === moduleId);
+  const concept = owner?.concepts.find((item) => item.id === conceptId);
+  return owner && concept ? { level, module: owner, concept } : undefined;
+}
+
+/**
+ * Questions that belong to a concept. Categories are free text, so the match
+ * is by containment in either direction, never by an empty string.
+ */
+export function questionsForConcept(
+  module: Module,
+  concept: Concept,
+  limit = 6,
+): Question[] {
+  const name = concept.name.trim();
+  return (module.quiz ?? [])
+    .filter((question) => {
+      const category = (question.category ?? "").trim();
+      if (!category) return false;
+      return (
+        category === name || category.includes(name) || name.includes(category)
+      );
+    })
+    .slice(0, limit);
 }
 
 export function getModulePath(moduleId: string): string | undefined {

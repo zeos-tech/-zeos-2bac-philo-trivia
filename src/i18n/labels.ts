@@ -39,6 +39,17 @@ export function dayCountLabel(count: number): string {
   return "يوماً";
 }
 
+export const CONCEPT_PAGE_COPY = {
+  questionsInConcept: (count: number) => `${count} سؤالاً في هذا المفهوم`,
+  philosopherTitle: "الفيلسوف المرتبط",
+  examplesTitle: "أسئلة من هذا المفهوم",
+  examplesIntro: "أسئلة نموذجية مع الإجابة الصحيحة والشرح",
+  relatedTitle: "مفاهيم أخرى في نفس المحور",
+  moduleCta: "اختبر المحور كاملاً",
+  backToModule: "صفحة المحور",
+  moduleLabel: "المحور",
+} as const;
+
 export const MODULE_PAGE_COPY = {
   startCta: "ابدأ اختبار هذا المحور",
   startNote: "يفتح التطبيق ويبدأ هذا الاختبار مباشرة",

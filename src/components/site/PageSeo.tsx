@@ -4,13 +4,14 @@ import type { LevelId } from "@/lib/curriculum";
 import {
   appJsonLd,
   breadcrumbJsonLd,
+  conceptJsonLd,
   curriculumJsonLd,
   faqJsonLd,
   moduleJsonLd,
   organizationJsonLd,
   websiteJsonLd,
 } from "@/lib/jsonld";
-import type { Module } from "@/types";
+import type { Concept, Module } from "@/types";
 import type { Crumb } from "@/lib/breadcrumbs";
 
 type PageSeoProps =
@@ -20,6 +21,14 @@ type PageSeoProps =
       page: "module";
       level: LevelId;
       module: Module;
+      breadcrumbs: Crumb[];
+    }
+  | {
+      locale: Locale;
+      page: "concept";
+      level: LevelId;
+      module: Module;
+      concept: Concept;
       breadcrumbs: Crumb[];
     };
 
@@ -36,6 +45,10 @@ export function PageSeo(props: PageSeoProps) {
           <JsonLd data={curriculumJsonLd(props.locale)} />
           <JsonLd data={faqJsonLd(props.locale)} />
         </>
+      ) : props.page === "concept" ? (
+        <JsonLd
+          data={conceptJsonLd(props.level, props.module, props.concept)}
+        />
       ) : (
         <JsonLd data={moduleJsonLd(props.level, props.module)} />
       )}

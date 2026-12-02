@@ -51,6 +51,13 @@ const modulePages = modules.map((module) => ({
   priority: "0.7",
 }));
 
+const conceptPages = modules.flatMap((module) =>
+  (module.concepts ?? []).map((concept) => ({
+    path: `/${module.levelSlug}/${module.id}/${concept.id}/`,
+    priority: "0.6",
+  })),
+);
+
 const localeAlternates = [
   ...locales.map((locale) => [locale.hreflang, `${siteUrl}${locale.path}`]),
   ["x-default", `${siteUrl}${arLocale.path}`],
@@ -77,6 +84,20 @@ ${localePages
     <changefreq>monthly</changefreq>
     <priority>${page.priority}</priority>
 ${alternateLinks(localeAlternates)}
+  </url>`,
+  )
+  .join("\n")}
+${conceptPages
+  .map(
+    (page) => `  <url>
+    <loc>${siteUrl}${page.path}</loc>
+    <lastmod>${lastmod}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>${page.priority}</priority>
+${alternateLinks([
+  [arLocale.hreflang, `${siteUrl}${page.path}`],
+  ["x-default", `${siteUrl}${page.path}`],
+])}
   </url>`,
   )
   .join("\n")}
@@ -182,5 +203,5 @@ fs.writeFileSync(
 );
 
 console.log(
-  `SEO assets written: robots.txt, sitemap.xml, llms.txt, manifest.json (${questionCount} questions, ${modules.length} modules, ${modulePages.length} module pages)`,
+  `SEO assets written: robots.txt, sitemap.xml, llms.txt, manifest.json (${questionCount} questions, ${modules.length} modules, ${modulePages.length} module pages, ${conceptPages.length} concept pages)`,
 );

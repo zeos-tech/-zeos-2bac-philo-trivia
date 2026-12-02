@@ -19,6 +19,7 @@ import {
   getMiniQuizQuestions,
   getSampleQuestions,
   MODULES_BY_LEVEL,
+  conceptPath,
   modulePath,
   type LevelId,
 } from "@/lib/curriculum";
@@ -168,7 +169,14 @@ export function ModulePage({
           <dl className="mt-2 border-t border-rule">
             {module.concepts.map((concept) => (
               <div key={concept.id} className="border-b border-rule py-3">
-                <dt className="text-sm text-ink">{concept.name}</dt>
+                <dt className="text-sm text-ink">
+                  <Link
+                    href={conceptPath(level, module.id, concept.id)}
+                    className="transition-colors hover:text-pen"
+                  >
+                    {concept.name}
+                  </Link>
+                </dt>
                 {concept.description &&
                   concept.description !== concept.name && (
                     <dd className="mt-0.5 text-[13px] leading-[1.75] text-ink-2">
