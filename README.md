@@ -37,11 +37,19 @@ has no account.
 
 ## Screens
 
-| Answering | The bulletin |
-| :---: | :---: |
-| <img src="docs/assets/screens/quiz-mobile.png" width="320" alt="A question with a marked answer and the explanation in the margin" /> | <img src="docs/assets/screens/result-mobile.png" width="320" alt="The end-of-quiz bulletin with the mark, the review list and the weakest concept" /> |
+<p align="center">
+  <img src="docs/assets/screens/quiz-mobile.png" width="300" alt="A question with a marked answer and the explanation in the margin" />
+  &nbsp;&nbsp;&nbsp;
+  <img src="docs/assets/screens/result-mobile.png" width="300" alt="The end-of-quiz bulletin with the mark, the review list and the weakest concept" />
+</p>
 
-<img src="docs/assets/screens/module-desktop.png" width="100%" alt="A module page: overview, question distribution, worked examples with explanations" />
+<p align="center">
+  <sub>Answering &nbsp;·&nbsp; The bulletin</sub>
+</p>
+
+<p align="center">
+  <img src="docs/assets/screens/module-desktop.png" width="100%" alt="A module page: overview, question distribution, worked examples with explanations" />
+</p>
 
 <details>
 <summary>Dark mode</summary>

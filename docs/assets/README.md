@@ -9,7 +9,7 @@ app's own design system — same tokens, same fonts, same paper.
 | `architecture.png` | 1600×780 | Build and delivery diagram |
 | `screens/landing-desktop.png` | 1440×1000 | The landing page |
 | `screens/landing-dark.png` | 1440×1000 | The dark theme |
-| `screens/quiz-mobile.png` | 390×844 | A question with its correction |
+| `screens/quiz-mobile.png` | 390×900 | A question with its correction |
 | `screens/result-mobile.png` | 390×900 | The end-of-quiz bulletin |
 | `screens/module-desktop.png` | 1440×1000 | A module page |
 
