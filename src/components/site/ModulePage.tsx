@@ -3,6 +3,7 @@ import { ChevronRight, Play } from "lucide-react";
 import { Breadcrumbs } from "@/components/site/Breadcrumbs";
 import { PageSeo } from "@/components/site/PageSeo";
 import { SampleQuestionCard } from "@/components/site/SampleQuestionCard";
+import { ModuleMiniQuiz } from "@/components/site/ModuleMiniQuiz";
 import { getLevelCopy, getModuleCopy } from "@/i18n/curriculum-copy";
 import { playHref } from "@/lib/routes";
 import {
@@ -15,6 +16,7 @@ import { SITE_CONTENT } from "@/i18n/site-content";
 import { moduleCrumbs } from "@/lib/breadcrumbs";
 import {
   getCategoryCounts,
+  getMiniQuizQuestions,
   getSampleQuestions,
   MODULES_BY_LEVEL,
   modulePath,
@@ -40,6 +42,11 @@ export function ModulePage({
   const count = module.quiz?.length ?? 0;
   const categories = getCategoryCounts(module);
   const samples = getSampleQuestions(module, 4);
+  const miniQuiz = getMiniQuizQuestions(
+    module,
+    samples.map((item) => item.id),
+    5,
+  );
   const related = MODULES_BY_LEVEL[level]
     .filter((item) => item.id !== module.id)
     .slice(0, 3);
@@ -149,6 +156,12 @@ export function ModulePage({
         </p>
       </section>
 
+      {miniQuiz.length > 0 && (
+        <section className="mt-12">
+          <ModuleMiniQuiz moduleId={module.id} questions={miniQuiz} />
+        </section>
+      )}
+
       {module.concepts.length > 0 && (
         <section className="mt-12">
           <h2 className="text-lg text-ink">{MODULE_PAGE_COPY.conceptsTitle}</h2>
@@ -156,9 +169,12 @@ export function ModulePage({
             {module.concepts.map((concept) => (
               <div key={concept.id} className="border-b border-rule py-3">
                 <dt className="text-sm text-ink">{concept.name}</dt>
-                <dd className="mt-0.5 text-[13px] leading-[1.75] text-ink-2">
-                  {concept.description}
-                </dd>
+                {concept.description &&
+                  concept.description !== concept.name && (
+                    <dd className="mt-0.5 text-[13px] leading-[1.75] text-ink-2">
+                      {concept.description}
+                    </dd>
+                  )}
               </div>
             ))}
           </dl>

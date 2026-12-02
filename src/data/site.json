@@ -9,5 +9,8 @@
   "ogWidth": 1200,
   "ogHeight": 630,
   "themeColor": "#f6f1e7",
-  "backgroundColor": "#f6f1e7"
+  "backgroundColor": "#f6f1e7",
+  "company": "ZEOS",
+  "founder": "Othmane Seffar",
+  "logo": "/icon-512.png"
 }

@@ -22,11 +22,13 @@ export function organizationJsonLd(): JsonLd {
     "@context": "https://schema.org",
     "@type": "Organization",
     "@id": `${SITE.url}/#organization`,
-    name: SITE.brand,
+    name: SITE.company,
+    ...(SITE.brand !== SITE.company ? { alternateName: SITE.brand } : {}),
     url: SITE.url,
+    logo: `${SITE.url}${SITE.logo}`,
+    founder: { "@type": "Person", name: SITE.founder },
     sameAs: [SITE.github],
-    description:
-      "ZEOS builds free, open-source learning tools for Moroccan students.",
+    description: `${SITE.company} builds free, open-source learning tools for Moroccan students.`,
   };
 }
 
@@ -65,6 +67,8 @@ export function appJsonLd(locale: Locale): JsonLd {
       audienceType: "Moroccan Baccalaureate students",
     },
     creator: { "@id": `${SITE.url}/#organization` },
+    publisher: { "@id": `${SITE.url}/#organization` },
+    isPartOf: { "@id": `${SITE.url}/#website` },
     offers: {
       "@type": "Offer",
       price: "0",

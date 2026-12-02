@@ -119,6 +119,16 @@ export function getSampleQuestions(module: Module, limit = 4): Question[] {
   );
 }
 
+/** Five questions for the in-page mini-quiz, never repeating the samples. */
+export function getMiniQuizQuestions(
+  module: Module,
+  exclude: string[] = [],
+  limit = 5,
+): Question[] {
+  const skip = new Set(exclude);
+  return (module.quiz ?? []).filter((item) => !skip.has(item.id)).slice(0, limit);
+}
+
 /** Every module page; also used by `generateStaticParams`. */
 export const MODULE_PAGES = LEVELS.flatMap((level) =>
   MODULES_BY_LEVEL[level.id].map((module) => ({
