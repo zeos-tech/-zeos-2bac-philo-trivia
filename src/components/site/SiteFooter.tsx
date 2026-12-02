@@ -1,4 +1,4 @@
-import { Github } from "lucide-react";
+import { GitHubMark } from "@/components/ui/GitHubMark";
 import { SITE_CONTENT } from "@/i18n/site-content";
 import type { Locale } from "@/i18n/locales";
 import { LocaleSwitcher } from "@/components/site/LocaleSwitcher";
@@ -19,7 +19,7 @@ export function SiteFooter({ locale }: { locale: Locale }) {
             rel="noreferrer noopener"
             className="inline-flex items-center gap-2 text-ink-2 transition-colors hover:text-ink"
           >
-            <Github aria-hidden="true" className="h-4 w-4" strokeWidth={1.5} />
+            <GitHubMark className="h-4 w-4" />
             {content.footer.openSource}
           </a>
           <span>{content.footer.license}</span>

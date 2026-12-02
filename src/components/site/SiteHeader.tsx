@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Github } from "lucide-react";
+import { GitHubMark } from "@/components/ui/GitHubMark";
 import { localePath, type Locale } from "@/i18n/locales";
 import { LocaleSwitcher } from "@/components/site/LocaleSwitcher";
 import { SITE_CONTENT } from "@/i18n/site-content";
@@ -50,7 +50,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
             aria-label="GitHub"
             className="ms-1 hidden rounded-lg p-2 text-ink-3 transition-colors hover:bg-well hover:text-ink sm:inline-flex"
           >
-            <Github aria-hidden="true" className="h-4 w-4" strokeWidth={1.5} />
+            <GitHubMark className="h-4 w-4" />
           </a>
         </nav>
       </div>
