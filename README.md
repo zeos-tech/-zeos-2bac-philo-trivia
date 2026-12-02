@@ -199,8 +199,10 @@ The interface is the annotated exam copy: warm paper, ink, a numbered margin and
 one red pen.
 
 - **Tokens** live in `src/app/globals.css` (`paper`, `sheet`, `well`, `ink`,
-  `ink-2`, `ink-3`, `rule`, `pen`, `correct`). Dark mode overrides the same
-  variables, so no component carries a `dark:` variant.
+  `ink-2`, `ink-3`, `rule`, `pen`, `correct`) as `light-dark()` pairs, so the
+  theme is one `color-scheme` on `<html>`.
+- **Theme**: follows the device by default; the header control pins light or
+  dark, persists the choice, and is applied before first paint.
 - **Type**: IBM Plex Sans Arabic for the interface, Amiri for questions and
   explanations, IBM Plex Mono for figures.
 - **Signature**: the ink tick and the pen stroke, drawn only in feedback and the

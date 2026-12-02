@@ -138,9 +138,13 @@ text, and a single red pen for corrections.
 
 - **Tokens** live in `src/app/globals.css`: `paper`, `sheet`, `well`, `ink`,
   `ink-2`, `ink-3`, `rule`, `rule-strong`, `pen`, `correct`, plus `action` and
-  `on-action` for buttons. Dark mode overrides the same variables under
-  `prefers-color-scheme`, so every utility follows the theme without `dark:`
-  variants. `--action` is the pen on paper and paper on ink at night.
+  `on-action` for buttons. Each token is a `light-dark()` pair, so the theme is
+  one `color-scheme` on `<html>` and no component carries a `dark:` variant.
+  `--action` is the pen on paper and paper on ink at night.
+- **Theme**: follows the device by default. The header control cycles
+  system → light → dark, stores the choice in `zeos-theme`, and a small inline
+  script applies it before the first paint so a pinned theme never flashes.
+  Browsers without `light-dark()` keep the light tokens.
 - **Type**: IBM Plex Sans Arabic for the interface, Amiri for Arabic reading
   text (questions, explanations, quotes) and IBM Plex Mono for figures. Latin
   pages keep the interface face for headings; `[dir="rtl"]` switches to Amiri.

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { GitHubMark } from "@/components/ui/GitHubMark";
 import { localePath, type Locale } from "@/i18n/locales";
 import { LocaleSwitcher } from "@/components/site/LocaleSwitcher";
+import { ThemeToggle } from "@/components/site/ThemeToggle";
 import { SITE_CONTENT } from "@/i18n/site-content";
 import { SITE } from "@/lib/site";
 
@@ -44,6 +45,8 @@ export function SiteHeader({ locale }: { locale: Locale }) {
           <span aria-hidden="true" className="mx-2 h-4 w-px bg-rule" />
 
           <LocaleSwitcher locale={locale} label={nav.language} />
+
+          <ThemeToggle locale={locale} />
 
           <a
             href={SITE.github}

@@ -8,6 +8,11 @@
  * not a different brand. Every surface, border and text colour comes from this
  * ramp, and `pen` is the only accent in the chrome.
  */
+/*
+ * One token list, two schemes. `light-dark()` resolves against the used
+ * color-scheme, so the toggle only has to set `color-scheme` on <html>.
+ * Browsers without `light-dark()` keep the light theme below.
+ */
 :root {
   --paper: #f6f1e7;
   --sheet: #fffdf8;
@@ -28,26 +33,25 @@
   color-scheme: light;
 }
 
-@media (prefers-color-scheme: dark) {
+@supports (color: light-dark(#fff, #000)) {
   :root {
-    --paper: #14120f;
-    --sheet: #1c1916;
-    --well: #0f0d0b;
-    --ink: #f3ede2;
-    --ink-2: #bdb4a6;
-    --ink-3: #8d8474;
-    --rule: rgba(243, 237, 226, 0.14);
-    --rule-strong: rgba(243, 237, 226, 0.26);
-    --pen: #e6755c;
-    --pen-soft: rgba(230, 117, 92, 0.1);
-    --correct: #85b79a;
-    --correct-soft: rgba(133, 183, 154, 0.1);
+    color-scheme: light dark;
+    --paper: light-dark(#f6f1e7, #14120f);
+    --sheet: light-dark(#fffdf8, #1c1916);
+    --well: light-dark(#ece4d5, #0f0d0b);
+    --ink: light-dark(#1c1a17, #f3ede2);
+    --ink-2: light-dark(#56504a, #bdb4a6);
+    --ink-3: light-dark(#665e53, #8d8474);
+    --rule: light-dark(rgba(28, 26, 23, 0.12), rgba(243, 237, 226, 0.14));
+    --rule-strong: light-dark(rgba(28, 26, 23, 0.24), rgba(243, 237, 226, 0.26));
+    --pen: light-dark(#b03a2c, #e6755c);
+    --pen-soft: light-dark(rgba(176, 58, 44, 0.07), rgba(230, 117, 92, 0.1));
+    --correct: light-dark(#2f6b4f, #85b79a);
+    --correct-soft: light-dark(rgba(47, 107, 79, 0.08), rgba(133, 183, 154, 0.1));
     /* At night the primary action is paper on ink, and the pen stays a mark. */
-    --action: var(--ink);
-    --on-action: #17140f;
-    --scrim: rgba(8, 7, 6, 0.7);
-    --lift: none;
-    color-scheme: dark;
+    --action: light-dark(#b03a2c, #f3ede2);
+    --on-action: light-dark(#fffdf8, #17140f);
+    --scrim: light-dark(rgba(20, 18, 15, 0.55), rgba(8, 7, 6, 0.7));
   }
 }
 

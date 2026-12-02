@@ -41,6 +41,7 @@ export interface SiteContent {
     navLabel: string;
     breadcrumbHome: string;
     breadcrumbLabel: string;
+    theme: { label: string; system: string; light: string; dark: string };
   };
   footer: {
     made: string;
@@ -181,6 +182,7 @@ export const SITE_CONTENT = {
       navLabel: "التنقل",
       breadcrumbHome: "الرئيسية",
       breadcrumbLabel: "مسار التنقل",
+      theme: { label: "المظهر", system: "تلقائي", light: "فاتح", dark: "داكن" },
     },
     footer: {
       made: "صُنع لتلاميذ المغرب",
@@ -316,6 +318,7 @@ export const SITE_CONTENT = {
       navLabel: "Navigation",
       breadcrumbHome: "Accueil",
       breadcrumbLabel: "Fil d'Ariane",
+      theme: { label: "Thème", system: "Auto", light: "Clair", dark: "Sombre" },
     },
     footer: {
       made: "Fait pour les élèves du Maroc",
@@ -450,6 +453,7 @@ export const SITE_CONTENT = {
       navLabel: "Navigation",
       breadcrumbHome: "Home",
       breadcrumbLabel: "Breadcrumb",
+      theme: { label: "Theme", system: "System", light: "Light", dark: "Dark" },
     },
     footer: {
       made: "Made for students in Morocco",
