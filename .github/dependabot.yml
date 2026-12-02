@@ -10,6 +10,19 @@ updates:
         dependency-type: production
       development:
         dependency-type: development
+    # Tooling majors are migrations, not bumps: they need a branch, a config
+    # change and a full build. Patch and minor updates still arrive normally.
+    # @types/node must track the Node runtime used in CI (22), not the newest
+    # published types.
+    ignore:
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "eslint"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "eslint-config-next"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: github-actions
     directory: "/"
