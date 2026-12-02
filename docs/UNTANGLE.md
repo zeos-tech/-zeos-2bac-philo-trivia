@@ -27,7 +27,6 @@ Deliberately deferred (documented, not hidden):
   manifests; the remaining duplication is URL/env/count helpers and is low-risk;
 - the static curriculum import map beside `levels.json` (Next needs static
   imports; a runtime guard catches a missing bank);
-- feature icon keys in copy (currently positional; six items, three locales);
 - a typed `partialize` pick, a `QUIZ_KINDS` table and versioned Zustand
   migrations (current merge works and is covered by the legacy test);
 - feedback for an unknown `?module=` id (silent no-op today);
@@ -63,7 +62,10 @@ What changed:
   FAQ (all three locales) are real interpolations now;
 - `framer-motion` was removed (no component used it after the rewrite);
 - the OG card, theme colour, manifest colours and viewport `themeColor` follow
-  the new palette; dark mode follows the OS.
+  the new palette; dark mode follows the OS;
+- the feature list no longer uses icons, so the positional icon-key debt is gone;
+- `lucide-react` 1.0 dropped brand icons: the GitHub link uses the inlined mark
+  in `src/components/ui/GitHubMark.tsx`.
 
 ## Problems (grouped)
 
