@@ -79,16 +79,24 @@ has no account.
 
 ## Shortcuts and modes
 
+<div align="center">
+
 | Key | Action |
 | :---: | :---: |
 | <kbd>1</kbd>–<kbd>4</kbd> | Select an answer |
 | <kbd>Enter</kbd> | Confirm, then continue to the next question |
 | <kbd>Esc</kbd> | Close a dialog |
 
+</div>
+
+<div align="center">
+
 | Mode | Timer | Speed bonus | For |
 | :---: | :---: | :---: | :---: |
 | Timed | 20s per question (18s ≤25, 15s >25), +3s for a correct answer | Yes | Exam pace |
 | Study | None | No | Calm revision |
+
+</div>
 
 ## How it works
 
@@ -123,6 +131,8 @@ Node.js 22. `npm run build` runs the static export, the SEO and service-worker
 generators, and the content check (it fails if any question lacks an
 explanation).
 
+<div align="center">
+
 | Script | What it does |
 | :---: | :---: |
 | `npm run dev` | Development server |
@@ -132,6 +142,8 @@ explanation).
 | `npm run lint` | ESLint |
 | `npm run og` | Regenerates `public/og.png` |
 | `npm run deploy` | `wrangler pages deploy out` |
+
+</div>
 
 ## Project layout
 
@@ -204,10 +216,14 @@ domain change is one variable plus a rebuild. Full steps:
 <details>
 <summary>Environment variables</summary>
 
+<div align="center">
+
 | Variable | Default | Purpose |
 | :---: | :---: | :---: |
 | `NEXT_PUBLIC_SITE_URL` | `https://zeos-philo.pages.dev` | Canonical URL, sitemap, robots, OG, JSON-LD |
 | `NEXT_PUBLIC_CF_ANALYTICS_TOKEN` | unset | Optional Cloudflare Web Analytics beacon |
+
+</div>
 
 `NEXT_PUBLIC_SITE_URL` is inlined at build time; changing domains is one
 variable plus a rebuild.
