@@ -85,6 +85,30 @@ function buildPageMetadata({
   };
 }
 
+/** Metadata for a standalone page (legal, sources). */
+export function buildStaticPageMetadata({
+  locale,
+  path,
+  title,
+  description,
+}: {
+  locale: Locale;
+  path: string;
+  title: string;
+  description: string;
+}): Metadata {
+  return buildPageMetadata({
+    locale,
+    path,
+    title,
+    description,
+    alternates: {
+      [LOCALE_CONFIG[locale].hreflang]: path,
+      "x-default": path,
+    },
+  });
+}
+
 export function buildMetadata(locale: Locale): Metadata {
   const meta = SITE_CONTENT[locale].meta;
   return buildPageMetadata({

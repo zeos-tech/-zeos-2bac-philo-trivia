@@ -51,6 +51,13 @@ const modulePages = modules.map((module) => ({
   priority: "0.7",
 }));
 
+const staticPages = [
+  { path: "/sources/", priority: "0.4" },
+  { path: "/privacy/", priority: "0.3" },
+  { path: "/terms/", priority: "0.3" },
+  { path: "/accessibility/", priority: "0.3" },
+];
+
 const conceptPages = modules.flatMap((module) =>
   (module.concepts ?? []).map((concept) => ({
     path: `/${module.levelSlug}/${module.id}/${concept.id}/`,
@@ -84,6 +91,20 @@ ${localePages
     <changefreq>monthly</changefreq>
     <priority>${page.priority}</priority>
 ${alternateLinks(localeAlternates)}
+  </url>`,
+  )
+  .join("\n")}
+${staticPages
+  .map(
+    (page) => `  <url>
+    <loc>${siteUrl}${page.path}</loc>
+    <lastmod>${lastmod}</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>${page.priority}</priority>
+${alternateLinks([
+  [arLocale.hreflang, `${siteUrl}${page.path}`],
+  ["x-default", `${siteUrl}${page.path}`],
+])}
   </url>`,
   )
   .join("\n")}

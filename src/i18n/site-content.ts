@@ -47,6 +47,11 @@ export interface SiteContent {
     made: string;
     openSource: string;
     license: string;
+    privacy: string;
+    terms: string;
+    accessibility: string;
+    sources: string;
+    legalLabel: string;
   };
 }
 
@@ -188,6 +193,11 @@ export const SITE_CONTENT = {
       made: "صُنع لتلاميذ المغرب",
       openSource: "مشروع مفتوح المصدر على GitHub",
       license: "رخصة MIT",
+      privacy: "الخصوصية",
+      terms: "الشروط",
+      accessibility: "إمكانية الوصول",
+      sources: "المصادر",
+      legalLabel: "روابط قانونية",
     },
   },
   fr: {
@@ -324,6 +334,11 @@ export const SITE_CONTENT = {
       made: "Fait pour les élèves du Maroc",
       openSource: "Projet open source sur GitHub",
       license: "Licence MIT",
+      privacy: "Confidentialité",
+      terms: "Conditions",
+      accessibility: "Accessibilité",
+      sources: "Sources",
+      legalLabel: "Informations légales",
     },
   },
   en: {
@@ -459,6 +474,11 @@ export const SITE_CONTENT = {
       made: "Made for students in Morocco",
       openSource: "Open source on GitHub",
       license: "MIT licence",
+      privacy: "Privacy",
+      terms: "Terms",
+      accessibility: "Accessibility",
+      sources: "Sources",
+      legalLabel: "Legal",
     },
   },
 } satisfies Record<Locale, SiteContent>;

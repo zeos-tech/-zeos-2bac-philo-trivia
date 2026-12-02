@@ -243,12 +243,14 @@ variable plus a rebuild.
   protected against force pushes and deletion.
 - See [SECURITY.md](SECURITY.md) for reporting.
 
-## Content status
+## Content and sources
 
-Questions follow the Moroccan curriculum. **Explanations are authored drafts and
-have not been reviewed by a philosophy teacher yet**; the 2BAC set has been
-accuracy-audited (reports in [`docs/reviews/`](docs/reviews/)). The app labels
-them as explanations and never claims official status.
+Questions, options and answer keys were written for this project from the
+Moroccan philosophy programme; the explanations were written per question and
+the 2BAC set has been audited ([reports](docs/reviews/)). No textbook, exam
+paper or third-party page is redistributed. Full provenance:
+[`docs/CONTENT-SOURCES.md`](docs/CONTENT-SOURCES.md) and the public
+[`/sources/`](https://zeos-philo.pages.dev/sources/) page.
 
 ## Licence
 
