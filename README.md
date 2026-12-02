@@ -1,160 +1,189 @@
-# رحلة الفيلسوف — Philosopher's Journey
+<div align="center">
+  <img src="docs/assets/hero.png" alt="رحلة الفيلسوف — an Arabic exam card with a marked answer, on warm paper" width="100%" />
+</div>
 
-A free, open-source philosophy quiz for Moroccan Baccalaureate students.
+<h1 align="center">رحلة الفيلسوف · Philosopher's Journey</h1>
 
-**349 questions · 7 curriculum themes · 3 school levels · Arabic (RTL), with French and English overview pages.**
+<p align="center">
+  Free, offline-first revision for the Moroccan bac philosophy exam.<br />
+  <b>349 questions · 7 modules · 3 levels</b> · an explanation after every answer · daily challenge · mistake bank.
+</p>
 
-- Live (free Cloudflare Pages URL): <https://zeos-philo.pages.dev>
-- Maintained by [ZEOS](https://github.com/zoes-tech)
-- Licence: MIT
+<p align="center">
+  <a href="https://zeos-philo.pages.dev"><b>Open the app →</b></a> ·
+  <a href="docs/ARCHITECTURE.md">Architecture</a> ·
+  <a href="SECURITY.md">Security</a> ·
+  <a href="https://github.com/zoes-tech/-zeos-2bac-philo-trivia/issues">Issues</a>
+</p>
 
-## Why this exists
+<p align="center">
+  <a href="https://github.com/zoes-tech/-zeos-2bac-philo-trivia/actions/workflows/deploy.yml"><img alt="Deploy" src="https://github.com/zoes-tech/-zeos-2bac-philo-trivia/actions/workflows/deploy.yml/badge.svg" /></a>
+  <img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-1c1a17?style=flat-square" />
+  <img alt="Next.js 16" src="https://img.shields.io/badge/Next.js-16-1c1a17?style=flat-square" />
+  <img alt="Arabic RTL" src="https://img.shields.io/badge/Arabic-RTL-b03a2c?style=flat-square" />
+</p>
 
-Most philosophy revision material for the Moroccan bac is either paid, locked
-inside a school platform, or buried in PDFs. This project is a small, fast,
-installable quiz that works offline and collects no personal data. It stays
-free, open source and free of product pitches.
+---
 
-## Features
+## Why it exists
 
-- **349 questions** across 7 themes and 3 levels (tronc commun, 1re and 2e bac).
-- **7 indexable theme pages** (`/2bac/human-condition/`, …) with an overview,
-  question distribution, worked examples and links to the quiz.
-- **Daily challenge** (10 deterministic questions per day) with a real daily
-  streak, so there is a reason to come back tomorrow.
-- **Mistake bank**: every wrong answer is stored locally and can be replayed as
-  its own quiz; repeated misses are reviewed first, and correct answers remove
-  them.
-- **Concept feedback**: a wrong answer stays on screen with the related concept,
-  a short Arabic explanation and a link to the full theme page, instead of
-  auto-advancing.
-- **Resume**: an interrupted quiz is persisted and restored on the next visit.
-- **Study mode**: a no-timer, no-speed-bonus mode for calm revision.
-- **Instant feedback** with a mistake-review card at the end of every quiz.
-- **Gamification**: base points, speed bonus, streak multipliers up to ×2.5.
-- **Offline-first**: progressive web app with a hand-written service worker.
-- **Share results** with the Web Share API (falls back to copying a link), plus
-  a "weakest concept" summary at the end of each session.
-- **First-visit onboarding** on the dashboard, dismissible and never repeated.
-- **Private by design**: no accounts, no server, no analytics cookies; progress
-  lives in `localStorage`.
-- **Trilingual web presence**: the app is Arabic; `/fr/` and `/en/` are
-  informational landing pages with unique copy, hreflang and JSON-LD.
-- **Static and free to host**: `next build` emits `out/`, deployed to
-  Cloudflare Pages.
+Philosophy is compulsory in the Moroccan bac, and most revision material is
+paid, locked inside a school platform, or buried in PDFs. This is a small,
+installable quiz that turns the curriculum into questions you can answer on a
+phone, with the correction written next to the answer. It collects nothing and
+has no account.
 
-## Stack
+## Screens
 
-Next.js 16 (static export) · React 19 · Tailwind CSS 4 · Zustand ·
-Framer Motion · TypeScript.
+| Answering | The bulletin |
+| :---: | :---: |
+| <img src="docs/assets/screens/quiz-mobile.png" width="320" alt="A question with a marked answer and the explanation in the margin" /> | <img src="docs/assets/screens/result-mobile.png" width="320" alt="The end-of-quiz bulletin with the mark, the review list and the weakest concept" /> |
 
-There is no backend. The "server" is Cloudflare Pages serving static files.
+<img src="docs/assets/screens/module-desktop.png" width="100%" alt="A module page: overview, question distribution, worked examples with explanations" />
+
+<details>
+<summary>Dark mode</summary>
+<br />
+<img src="docs/assets/screens/landing-dark.png" width="100%" alt="The same interface in the dark theme" />
+</details>
+
+## What is inside
+
+- **349 questions** over 7 modules and 3 levels (tronc commun, 1re and 2e bac).
+- **An explanation after every answer**, right or wrong, in the margin. The
+  quiz waits for you; it never auto-advances past the correction.
+- **Daily challenge**: 10 questions, the same for everyone that day, with a real
+  daily streak.
+- **Mistake bank**: a wrong answer is stored locally and can be replayed as its
+  own quiz; answering it correctly removes it.
+- **Resume**: an interrupted quiz is persisted; one confirmation protects it if
+  you start something else.
+- **Study mode**: no timer, no speed bonus.
+- **Focus mode**: while a quiz or its bulletin is open, the marketing page steps
+  aside and the sheet is the only thing on screen.
+- **Offline-first**: a PWA with a hand-written service worker.
+- **Arabic RTL** throughout, with `/fr/` and `/en/` overview pages for teachers
+  and families (indexable, with hreflang and JSON-LD).
+- **No account, no server, no tracking cookies.** Progress lives in
+  `localStorage`.
+
+## How it works
+
+<img src="docs/assets/architecture.png" width="100%" alt="Content manifests are validated at build time, exported by Next.js, shipped by GitHub Actions to Cloudflare Pages; the browser owns the state" />
+
+There is no backend. `next build` emits a static `out/`, GitHub Actions audits
+and builds it, and Cloudflare Pages serves it from the edge. The quiz state is
+one Zustand store persisted to `localStorage`; the only server-side work is done
+once, at build time, by the content and SEO scripts.
+
+## Run it locally
+
+```bash
+npm ci
+npm run dev        # http://localhost:3000
+```
+
+Node.js 22. `npm run build` runs the static export, the SEO and service-worker
+generators, and the content check (it fails if any question lacks an
+explanation).
+
+| Script | What it does |
+| --- | --- |
+| `npm run dev` | Development server |
+| `npm run build` | Static export + SEO, service worker, content check |
+| `npm run preview` | Serves `out/` locally |
+| `npm run typecheck` | `tsc --noEmit` |
+| `npm run lint` | ESLint |
+| `npm run og` | Regenerates `public/og.png` |
+| `npm run deploy` | `wrangler pages deploy out` |
 
 ## Project layout
 
 ```text
 src/
   app/
-    (ar)/            Arabic app at /            (own <html lang="ar-MA" dir="rtl">)
-    (fr)/fr/         French overview at /fr/     (own <html lang="fr" dir="ltr">)
-    (en)/en/         English overview at /en/    (own <html lang="en" dir="ltr">)
-    (ar)/[level]/[module]/   Theme pages, e.g. /2bac/human-condition/
-    globals.css
+    (ar)/                 Arabic app at /  (own <html lang="ar-MA" dir="rtl">)
+    (fr)/fr/  (en)/en/    Overview pages, indexable, with hreflang
+    (ar)/[level]/[module]/  Module pages, e.g. /2bac/human-condition/
   components/
-    game/            GameShell: the client-side quiz island
-    site/            Header, hero, FAQ, footer, providers
-    ui/              GlassCard, LiquidButton, background orbs
-    seo/             JSON-LD renderer
-  data/curriculum/   Question banks (JSON)
-  i18n/              Locale config and all site copy
-  lib/               Curriculum index, SEO, JSON-LD, scoring, site config
-  store/             Zustand game store (progress in localStorage)
+    game/                 Quiz session, dashboard rail, level browser, focus mode
+    quiz/                 Options, timer, margin feedback
+    site/                 Header, hero, curriculum, FAQ, footer
+    ui/                   Button, Progress, PenMark, ConfirmDialog, GitHubMark
+  data/                   Manifests (levels, locales, site) + curriculum banks
+  data/explanations/      One explanation for every question
+  i18n/                   Locale config and all site copy
+  lib/                    Curriculum, scoring, daily challenge, SEO, JSON-LD
+  store/                  One Zustand store, persisted
 scripts/
-  generate-seo.mjs   robots.txt, sitemap.xml, llms.txt → out/
-  generate-og.mjs    public/og.png (1200×630) from SVG
+  generate-seo.mjs        robots.txt, sitemap.xml, llms.txt, manifest
+  generate-sw.mjs         Service worker with a build-versioned cache
+  generate-og.mjs         public/og.png (1200×630) rendered from SVG
+  check-content.mjs       349/349 explanations, no orphans, no dead banks
 ```
 
-Each locale has its own root layout so `lang`/`dir` are correct in the
-server-rendered HTML. Navigation between locales performs a full page load,
-which is the expected behaviour for a static multilingual site.
-
-## Getting started
-
-```bash
-npm install
-npm run dev        # http://localhost:3000
-```
-
-Requirements: Node.js ≥ 20.9.
-
-## Scripts
-
-| Script | What it does |
-| --- | --- |
-| `npm run dev` | Development server |
-| `npm run build` | Static export to `out/`, then generates SEO files |
-| `npm run preview` | Serves `out/` locally |
-| `npm run lint` | ESLint |
-| `npm run typecheck` | `tsc --noEmit` |
-| `npm run og` | Regenerates `public/og.png` |
-| `npm run deploy` | `wrangler pages deploy out` |
+Each locale has its own root layout so `lang` and `dir` are correct in the
+server-rendered HTML.
 
 ## Curriculum data
 
-Each JSON file is an array of modules:
+Each bank is an array of modules with concepts, questions and a philosopher:
 
 ```json
 {
   "id": "human-condition",
   "title": "الوضع البشري",
-  "description": "الشخص والغير: الهوية، الحرية، والعلاقة بالآخر.",
-  "concepts": [{ "id": "person", "name": "الشخص", "description": "…", "content": "…" }],
+  "concepts": [{ "id": "person", "name": "الشخص", "description": "…" }],
   "quiz": [
-    {
-      "id": "q1",
-      "question": "…",
-      "options": ["…", "…", "…", "…"],
-      "correctAnswer": 1,
-      "category": "الشخص"
-    }
-  ],
-  "philosopher": { "id": "sartre", "name": "جان بول سارتر", "era": "القرن 20", "bio": "…", "quote": "…" }
+    { "id": "q1", "question": "…", "options": ["…"], "correctAnswer": 1, "category": "الشخص" }
+  ]
 }
 ```
 
-`src/lib/curriculum.ts` is the single place that imports and aggregates the
-banks. Counts on the site, in the sitemap, in `llms.txt` and on the generated
-theme pages are derived from this data, so adding questions updates everything
-after one build.
+`src/lib/curriculum.ts` is the only place that aggregates the banks. Counts on
+the site, the sitemap, `llms.txt`, the OG card and the module pages all derive
+from it, so adding questions updates everything after one build. Adding a module
+also creates its page automatically.
 
-Adding a module also creates its page at `/{level-slug}/{module-id}/`
-automatically (`generateStaticParams`).
+## Design
 
-## Environment variables
+The interface is the annotated exam copy: warm paper, ink, a numbered margin and
+one red pen.
 
-| Variable | Default | Purpose |
-| --- | --- | --- |
-| `NEXT_PUBLIC_SITE_URL` | `https://zeos-philo.pages.dev` | Canonical URL, sitemap, robots, OG, JSON-LD |
-| `NEXT_PUBLIC_CF_ANALYTICS_TOKEN` | unset | Optional Cloudflare Web Analytics beacon |
+- **Tokens** live in `src/app/globals.css` (`paper`, `sheet`, `well`, `ink`,
+  `ink-2`, `ink-3`, `rule`, `pen`, `correct`). Dark mode overrides the same
+  variables, so no component carries a `dark:` variant.
+- **Type**: IBM Plex Sans Arabic for the interface, Amiri for questions and
+  explanations, IBM Plex Mono for figures.
+- **Signature**: the ink tick and the pen stroke, drawn only in feedback and the
+  bulletin.
 
-`NEXT_PUBLIC_SITE_URL` is inlined at build time. Changing domains is a one-line
-change plus a rebuild — see [`docs/DEPLOY-CLOUDFLARE.md`](docs/DEPLOY-CLOUDFLARE.md).
+## Deploy
 
-## Documentation
+Static export to Cloudflare Pages, deployed by GitHub Actions on every push to
+`main`. The canonical origin comes from the `SITE_URL` repository variable, so a
+domain change is one variable plus a rebuild. Full steps:
+[docs/DEPLOY-CLOUDFLARE.md](docs/DEPLOY-CLOUDFLARE.md).
 
-- [Architecture](docs/ARCHITECTURE.md)
-- [Deploying to Cloudflare Pages](docs/DEPLOY-CLOUDFLARE.md)
-- [SEO and GEO](docs/SEO-GEO.md)
-- [Content guide](docs/CONTENT.md)
-- [Security policy](SECURITY.md)
-- [Roadmap: retention and learning first](docs/ROADMAP.md)
+## Security and privacy
 
-## Privacy
+- No backend, no database, no secrets in the client; everything ships as static
+  files.
+- CSP, HSTS, `nosniff`, `frame-ancestors 'none'`, immutable asset caching
+  (`public/_headers`).
+- `npm audit --omit=dev --audit-level=high` runs in CI before every deploy.
+- Secret scanning and push protection are enabled on the repository; `main` is
+  protected against force pushes and deletion.
+- See [SECURITY.md](SECURITY.md) for reporting.
 
-No account, no server-side database, no tracking cookies. Progress and scores
-are stored in the browser (`zeos-stats`, `zeos-game-storage`). The storage keys
-keep their historical names so existing users do not lose progress.
+## Content status
+
+Questions follow the Moroccan curriculum. **Explanations are authored drafts and
+have not been reviewed by a philosophy teacher yet**; the 2BAC set has been
+accuracy-audited (reports in [`docs/reviews/`](docs/reviews/)). The app labels
+them as explanations and never claims official status.
 
 ## Licence
 
-MIT — see [LICENSE](LICENSE). Contributions are welcome.
+MIT — see [LICENSE](LICENSE). Questions are written for this project from the
+curriculum; the interface and code are free to reuse.

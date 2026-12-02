@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="fonts.css" />
+<style>
+  :root {
+    --paper: #f6f1e7;
+    --sheet: #fffdf8;
+    --well: #ece4d5;
+    --ink: #1c1a17;
+    --ink-2: #56504a;
+    --ink-3: #665e53;
+    --rule: rgba(28, 26, 23, 0.12);
+    --rule-strong: rgba(28, 26, 23, 0.24);
+    --pen: #b03a2c;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body {
+    width: 1600px; height: 780px;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "IBM Plex Sans Arabic", sans-serif;
+    padding: 64px 80px;
+    overflow: hidden;
+  }
+  .head { display: flex; justify-content: space-between; align-items: baseline; }
+  .head h1 { font-family: Amiri, serif; font-weight: 400; font-size: 44px; }
+  .head .url { font-family: "IBM Plex Mono", monospace; font-size: 20px; color: var(--ink-3); }
+  .sub { margin-top: 8px; font-size: 22px; color: var(--ink-3); }
+  .flow { display: grid; grid-template-columns: 1fr 64px 1fr 64px 1fr; align-items: stretch; margin-top: 44px; }
+  .arrow { display: flex; align-items: center; justify-content: center; color: var(--ink-3); }
+  .arrow svg { width: 34px; height: 34px; }
+  .box {
+    background: var(--sheet);
+    border: 1px solid var(--rule);
+    border-radius: 16px;
+    padding: 26px 28px;
+    box-shadow: 0 1px 2px rgba(28,26,23,.04);
+  }
+  .step { font-family: "IBM Plex Mono", monospace; font-size: 17px; color: var(--ink-3); }
+  .box h2 { font-size: 30px; font-weight: 500; margin-top: 8px; }
+  .box ul { list-style: none; margin: 16px 0 0; padding: 0; }
+  .box li { font-size: 21px; line-height: 1.55; color: var(--ink-2); padding: 7px 0; border-top: 1px solid var(--rule); }
+  .box li:first-child { border-top: 0; }
+  .box .mono { font-family: "IBM Plex Mono", monospace; font-size: 19px; color: var(--ink-2); }
+  .pen { color: var(--pen); }
+  .band {
+    margin-top: 44px;
+    display: grid; grid-template-columns: 220px 1fr; gap: 32px;
+    align-items: center;
+    background: var(--well);
+    border: 1px solid var(--rule);
+    border-radius: 16px;
+    padding: 24px 28px;
+  }
+  .band h2 { font-size: 26px; font-weight: 500; }
+  .band p { font-size: 21px; color: var(--ink-2); }
+  .chips { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+  .chip {
+    font-family: "IBM Plex Mono", monospace; font-size: 17px;
+    border: 1px solid var(--rule-strong); border-radius: 6px;
+    padding: 4px 10px; color: var(--ink-2); background: var(--paper);
+  }
+</style>
+</head>
+<body>
+  <div class="head">
+    <h1>How it is built</h1>
+    <span class="url">zeos-philo.pages.dev</span>
+  </div>
+  <p class="sub">Static export, no backend, no account. Content is validated at build time and the browser owns the state.</p>
+
+  <div class="flow">
+    <div class="box">
+      <span class="step">01 · content</span>
+      <h2>Data manifests</h2>
+      <ul>
+        <li><span class="mono">levels.json · locales.json · site.json</span></li>
+        <li>Curriculum banks and 349 explanations</li>
+        <li>Build check: 349/349, no orphans</li>
+      </ul>
+    </div>
+
+    <div class="arrow">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg>
+    </div>
+
+    <div class="box">
+      <span class="step">02 · build</span>
+      <h2>Next.js static export</h2>
+      <ul>
+        <li>App Router, Arabic RTL, one page composition</li>
+        <li>JSON-LD, sitemap, robots, llms.txt</li>
+        <li>Service worker and OG card generated</li>
+      </ul>
+    </div>
+
+    <div class="arrow pen">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg>
+    </div>
+
+    <div class="box">
+      <span class="step">03 · ship</span>
+      <h2>Cloudflare Pages</h2>
+      <ul>
+        <li>GitHub Actions: audit → typecheck → lint → build</li>
+        <li>Global CDN, HSTS, CSP, immutable assets</li>
+        <li>Deploy on every push to <span class="mono">main</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="band">
+    <h2>04 · browser</h2>
+    <div>
+      <p>Zustand store persisted to <span class="mono">localStorage</span>. No server, no analytics cookies, no account.</p>
+      <div class="chips">
+        <span class="chip">points</span>
+        <span class="chip">streaks</span>
+        <span class="chip">mistakes</span>
+        <span class="chip">current attempt</span>
+        <span class="chip">daily challenge</span>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

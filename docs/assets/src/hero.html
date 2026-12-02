@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="fonts.css" />
+<style>
+  :root {
+    --paper: #f6f1e7;
+    --sheet: #fffdf8;
+    --well: #ece4d5;
+    --ink: #1c1a17;
+    --ink-2: #56504a;
+    --ink-3: #665e53;
+    --rule: rgba(28, 26, 23, 0.12);
+    --rule-strong: rgba(28, 26, 23, 0.24);
+    --pen: #b03a2c;
+    --correct: #2f6b4f;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body {
+    width: 1600px; height: 900px;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "IBM Plex Sans Arabic", sans-serif;
+    overflow: hidden;
+    position: relative;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 660px;
+    gap: 80px;
+    align-items: center;
+    height: 100%;
+    padding: 0 96px;
+  }
+  .eyebrow { font-size: 22px; color: var(--ink-3); }
+  h1 {
+    font-family: Amiri, serif;
+    font-weight: 400;
+    font-size: 132px;
+    line-height: 1.15;
+    margin-top: 18px;
+  }
+  .sub { font-size: 40px; color: var(--ink-2); margin-top: 6px; }
+  .meta {
+    margin-top: 40px;
+    font-size: 26px;
+    color: var(--ink-3);
+    font-variant-numeric: tabular-nums;
+  }
+  .url {
+    margin-top: 14px;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 24px;
+    color: var(--ink-3);
+  }
+  .rule {
+    width: 132px; height: 2px; background: var(--pen);
+    margin: 34px 0 26px;
+  }
+  .card {
+    background: var(--sheet);
+    border: 1px solid var(--rule);
+    border-radius: 20px;
+    box-shadow: 0 2px 4px rgba(28,26,23,.05), 0 40px 70px -50px rgba(28,26,23,.55);
+    padding: 34px 36px 30px;
+  }
+  .card-head {
+    display: flex; justify-content: space-between; align-items: baseline;
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 18px;
+    font-size: 20px; color: var(--ink-3);
+  }
+  .card-head .n { font-family: "IBM Plex Mono", monospace; }
+  .q {
+    font-family: Amiri, serif;
+    font-size: 34px;
+    line-height: 1.55;
+    margin-top: 22px;
+  }
+  ul { list-style: none; padding: 0; margin: 18px 0 0; }
+  li {
+    display: flex; align-items: center; gap: 16px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--rule);
+    font-size: 25px;
+    color: var(--ink-2);
+  }
+  li:first-child { border-top: 1px solid var(--rule); }
+  li .i {
+    width: 22px; text-align: center;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 19px; color: var(--ink-3);
+  }
+  li .t { flex: 1; }
+  li.ok { color: var(--ink); }
+  li.ok .i { color: var(--correct); }
+  .tick { width: 22px; height: 22px; color: var(--correct); }
+  .note {
+    margin-top: 22px;
+    border-inline-start: 3px solid var(--pen);
+    background: rgba(176, 58, 44, 0.07);
+    border-start-start-radius: 0; border-end-start-radius: 0;
+    border-start-end-radius: 10px; border-end-end-radius: 10px;
+    padding: 14px 18px;
+  }
+  .note .label { font-size: 19px; color: var(--pen); }
+  .note p {
+    font-family: Amiri, serif;
+    font-size: 24px;
+    line-height: 1.7;
+    color: var(--ink-2);
+    margin-top: 4px;
+  }
+</style>
+</head>
+<body>
+  <div class="grid">
+    <div>
+      <p class="eyebrow">مفتوح المصدر · بدون حساب · يعمل دون إنترنت</p>
+      <h1>رحلة الفيلسوف</h1>
+      <p class="sub">اختبار الفلسفة للباكالوريا المغربية</p>
+      <div class="rule"></div>
+      <p class="meta">349 سؤالاً · 7 محاور · 3 مستويات</p>
+      <p class="url">zeos-philo.pages.dev</p>
+    </div>
+
+    <div class="card" dir="rtl">
+      <div class="card-head">
+        <span>الوضع البشري · الشخص</span>
+        <span class="n">سؤال 01</span>
+      </div>
+      <p class="q">ما هو المفهوم الذي يشير إلى تطابق الذات مع نفسها واستمرارية وحدتها عبر الزمن؟</p>
+      <ul>
+        <li><span class="i">1</span><span class="t">القيمة</span></li>
+        <li class="ok"><span class="i">2</span><span class="t">الهوية</span>
+          <svg class="tick" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11.5c1.6 1.4 2.7 3 3.8 5 1.7-4.8 4.6-8.6 8.7-11.5"/></svg>
+        </li>
+        <li><span class="i">3</span><span class="t">الضرورة</span></li>
+        <li><span class="i">4</span><span class="t">الشخصنة</span></li>
+      </ul>
+      <div class="note">
+        <span class="label">الشرح</span>
+        <p>الهوية ليست اسماً ولا صفة عارضة، بل استمرارية الوعي بإثبات وتطابقها مع نفسها رغم تغيّرات الجسد والحالات.</p>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
