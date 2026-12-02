@@ -80,13 +80,13 @@ has no account.
 ## Shortcuts and modes
 
 | Key | Action |
-| --- | --- |
+| :---: | :---: |
 | <kbd>1</kbd>–<kbd>4</kbd> | Select an answer |
 | <kbd>Enter</kbd> | Confirm, then continue to the next question |
 | <kbd>Esc</kbd> | Close a dialog |
 
 | Mode | Timer | Speed bonus | For |
-| --- | --- | --- | --- |
+| :---: | :---: | :---: | :---: |
 | Timed | 20s per question (18s ≤25, 15s >25), +3s for a correct answer | Yes | Exam pace |
 | Study | None | No | Calm revision |
 
@@ -124,7 +124,7 @@ generators, and the content check (it fails if any question lacks an
 explanation).
 
 | Script | What it does |
-| --- | --- |
+| :---: | :---: |
 | `npm run dev` | Development server |
 | `npm run build` | Static export + SEO, service worker, content check |
 | `npm run preview` | Serves `out/` locally |
@@ -205,7 +205,7 @@ domain change is one variable plus a rebuild. Full steps:
 <summary>Environment variables</summary>
 
 | Variable | Default | Purpose |
-| --- | --- | --- |
+| :---: | :---: | :---: |
 | `NEXT_PUBLIC_SITE_URL` | `https://zeos-philo.pages.dev` | Canonical URL, sitemap, robots, OG, JSON-LD |
 | `NEXT_PUBLIC_CF_ANALYTICS_TOKEN` | unset | Optional Cloudflare Web Analytics beacon |
 
