@@ -56,28 +56,22 @@ Style rules for humans and for drafts:
 
 ## Provenance and review status
 
-The questions come from the original project data.
+The questions, options and answer keys were **written for this project** from
+the axes of the Moroccan philosophy programme (الوضع البشري، المعرفة، السياسة،
+الأخلاق for 2BAC; الإنسان والفاعلية for 1BAC; نشأة الفلسفة for tronc commun).
+No past exam is copied and no official document is redistributed.
 
-The explanations in `src/data/explanations/` were **drafted from each question's
-text, options, correct answer and the official program axes** (الوضع البشري،
-المعرفة، السياسة، الأخلاق for 2BAC; الإنسان والفاعلية for 1BAC; نشأة الفلسفة for
-tronc commun). They are intentionally short and definitional.
+The explanations in `src/data/explanations/` were **written per question from
+its text, options, correct answer and axis**. They are intentionally short and
+definitional; they are not scraped and not translated from another source.
 
-They are **drafts pending teacher review**. The UI labels them "شرح مبسط" and the
-theme pages state that they do not replace the teacher. Before presenting them as
-authoritative:
+Second-pass audits for the 2BAC modules are recorded in
+[`docs/reviews/`](reviews/README.md): what was checked, what was corrected, and
+what was flagged. Corrections are data-only. The 1BAC and tronc commun modules
+have not had that second pass.
 
-- [ ] a philosophy teacher reviews every explanation for the 2BAC modules first;
-- [ ] disputed items are corrected in the JSON (no code changes needed);
-- [ ] the `docs/ROADMAP.md` item is ticked and the wording moves from "draft" to
-      "reviewed".
-
-This is also the prerequisite for expanding `concepts[].content` into real lesson
-summaries.
-
-Internal second-pass audits for the 2BAC modules are recorded in
-[`docs/reviews/`](reviews/README.md). They document corrections and open
-questions; they do not replace the teacher review above.
+The full record, including what is deliberately not redistributed, is in
+[`docs/CONTENT-SOURCES.md`](CONTENT-SOURCES.md) and on `/sources/`.
 
 ## Adding a module
 

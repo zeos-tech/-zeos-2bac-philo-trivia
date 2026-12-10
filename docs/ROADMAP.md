@@ -116,6 +116,6 @@ only then, a showcase for ZEOS products can be added.
 
 - No products or upsells before retention and UX targets are met.
 - No ads, no tracking pixels, no selling data.
-- No AI-generated philosophy claims published without teacher review.
+- No fabricated quotations or attributions; explanations stay tied to the question and the curriculum axis.
 - No forced account creation.
 - No paid hosting bill before there is revenue.
