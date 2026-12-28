@@ -126,6 +126,11 @@ Cloudflare Pages is the only deployment target. The previous Vercel project
 was deleted on 2026-11-24; no Vercel files, scripts, dependencies or config
 remain in this repository.
 
+The old URL still had to work: Google kept listing
+`zeos-2bac-philo-trivia.vercel.app` after it started returning 404. A small
+redirect project reuses that name and answers with a 308 to the same path on
+`zeos-philo.pages.dev`; its two files live in `legacy/vercel-redirect/`.
+
 Do not reintroduce Vercel: it would create a second origin, split indexing
 between two canonical hosts, and put an unmaintained deployment back online.
 `https://zeos-philo.pages.dev` (or `NEXT_PUBLIC_SITE_URL`) is the only origin.
