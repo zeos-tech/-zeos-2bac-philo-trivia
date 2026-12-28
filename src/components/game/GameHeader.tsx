@@ -4,6 +4,7 @@ import { useScoreAnimation } from "@/hooks/use-animations";
 import { dayCountLabel } from "@/i18n/labels";
 import { calculateStreakMultiplier, getRankInfo } from "@/lib/scoring";
 import { useGameStore } from "@/store/useStore";
+import { ProjectorToggle } from "@/components/game/ProjectorToggle";
 
 /** A quiet figures bar: one row of numbers, no pills and no glow. */
 export function GameHeader() {
@@ -49,7 +50,10 @@ export function GameHeader() {
         </p>
       )}
 
-      <p className="ms-auto text-[13px] text-ink-3">{rank.rank}</p>
+      <div className="ms-auto flex items-center gap-2">
+        <p className="text-[13px] text-ink-3">{rank.rank}</p>
+        <ProjectorToggle />
+      </div>
     </header>
   );
 }

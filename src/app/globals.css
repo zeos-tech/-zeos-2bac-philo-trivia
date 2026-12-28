@@ -216,6 +216,57 @@ html[data-exam] [data-worksheet] {
   margin-inline: auto;
 }
 
+/*
+ * Projector mode: a teacher reading a quiz aloud to a class. Bigger type and
+ * a forced light scheme, whatever the reader's theme is.
+ */
+html[data-projector] {
+  color-scheme: light !important;
+}
+
+html[data-projector] [data-worksheet] {
+  max-width: 1120px;
+}
+
+html[data-projector] #play h3 {
+  font-size: 2.4rem;
+  line-height: 1.5;
+}
+
+html[data-projector] #play ul li button {
+  font-size: 1.45rem;
+  padding-block: 1rem;
+}
+
+html[data-projector] #play ul li button > span:first-child {
+  font-size: 1.1rem;
+}
+
+html[data-projector] #play p {
+  font-size: 1.15rem;
+}
+
+html[data-projector] #play button,
+html[data-projector] #play a {
+  font-size: 1.1rem;
+}
+
+html[data-projector] #play p.font-reading {
+  font-size: 1.45rem;
+  line-height: 1.7;
+}
+
+html[data-projector] #play .sticky button {
+  height: 3.4rem;
+  font-size: 1.2rem;
+}
+
+html[data-projector] #play .keycap {
+  height: 1.6rem;
+  min-width: 1.6rem;
+  font-size: 0.85rem;
+}
+
 @keyframes enter {
   from {
     opacity: 0;

@@ -10,7 +10,7 @@ import { getMasteryLabel } from "@/lib/scoring";
 import { mistakeCountLabel } from "@/i18n/labels";
 import { getModulePath } from "@/lib/curriculum";
 import { challengeUrl } from "@/lib/challenge";
-import { downloadScorecard } from "@/lib/scorecard";
+import { downloadScorecard, renderScorecard } from "@/lib/scorecard";
 import { cn } from "@/lib/utils";
 import type { QuizResult } from "@/types/quiz";
 
@@ -84,6 +84,24 @@ export function QuizResultCard({
     const url = challengeLink ?? `${window.location.origin}${path ?? "/"}`;
 
     try {
+      // On phones that can share files, send the scorecard image itself.
+      const blob = await renderScorecard(result);
+      if (blob) {
+        const file = new File([blob], "zeos-philo-score.png", {
+          type: "image/png",
+        });
+        if (
+          typeof navigator.canShare === "function" &&
+          navigator.canShare({ files: [file] })
+        ) {
+          await navigator.share({
+            title: "رحلة الفيلسوف",
+            text: `${text}\n${url}`,
+            files: [file],
+          });
+          return;
+        }
+      }
       if (navigator.share) {
         await navigator.share({ title: "رحلة الفيلسوف", text, url });
         return;

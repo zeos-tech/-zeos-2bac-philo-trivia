@@ -82,6 +82,9 @@ instead of an empty client shell.
   same quiz. The seed and the challenger's score travel in the result and feed
   the comparison banner and the shared link; no server is involved.
 - The result card can render a 1080×1080 PNG scorecard with the canvas API.
+- Projector mode is a `data-projector` attribute on `<html>`: it forces the
+  light scheme and enlarges the quiz type; the choice is stored in
+  `zeos-projector`.
 
 ## State
 

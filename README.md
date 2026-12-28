@@ -72,7 +72,10 @@ has no account.
   both players get the same 10 questions in the same option order, and the
   bulletin says who won. No backend.
 - **Share card**: the result can be downloaded as a 1080×1080 PNG with the
-  score, module and the site address.
+  score, module and the site address, and on phones that support file sharing
+  the image is attached to the native share sheet.
+- **Projector mode**: larger type and a forced light scheme for a teacher
+  projecting a quiz to a class.
 - **Study mode**: no timer, no speed bonus.
 - **Focus mode**: while a quiz or its bulletin is open, the marketing page steps
   aside and the sheet is the only thing on screen.
