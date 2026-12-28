@@ -52,6 +52,7 @@ export const CONCEPT_PAGE_COPY = {
 
 export const MODULE_PAGE_COPY = {
   startCta: "ابدأ اختبار هذا المحور",
+  challengeCta: "تحدَّ صديقاً (10 أسئلة)",
   startNote: "يفتح التطبيق ويبدأ هذا الاختبار مباشرة",
   categoriesTitle: "توزيع الأسئلة حسب المفهوم",
   categoriesIntro: "عدد الأسئلة المخصصة لكل مفهوم داخل هذا المحور",

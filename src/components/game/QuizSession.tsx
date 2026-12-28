@@ -84,6 +84,7 @@ export function QuizSession() {
         onAnswer={submitAnswer}
         onNext={advanceOrEnd}
         timeLimit={timeLimitFor(attempt.total)}
+        challengeSeed={attempt.challenge?.seed}
       />
 
       <EndQuizDialog

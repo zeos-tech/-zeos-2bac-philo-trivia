@@ -77,6 +77,11 @@ instead of an empty client shell.
 - The quiz card's action bar is sticky inside the sheet, so it stays reachable
   when a correction is longer than the phone screen.
 - An unknown `?module=` id clears itself from the URL and shows a notice.
+- A challenge link (`?challenge=<module>&seed=<n>&beat=<score>`) picks 10
+  questions and shuffles options from a seeded PRNG, so both players see the
+  same quiz. The seed and the challenger's score travel in the result and feed
+  the comparison banner and the shared link; no server is involved.
+- The result card can render a 1080×1080 PNG scorecard with the canvas API.
 
 ## State
 

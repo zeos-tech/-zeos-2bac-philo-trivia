@@ -5,7 +5,7 @@ export interface QuizQuestion extends Question {
   moduleId: string;
 }
 
-export type QuizKind = "module" | "daily" | "review";
+export type QuizKind = "module" | "daily" | "review" | "challenge";
 
 export type QuizMode = "timed" | "study";
 
@@ -19,6 +19,13 @@ export interface QuizReviewItem {
   isCorrect: boolean;
 }
 
+export interface AttemptChallenge {
+  /** Deterministic seed: same questions and option order for both players. */
+  seed: number;
+  /** The challenger's correct count, when this attempt came from a link. */
+  beat?: number;
+}
+
 export interface CurrentAttempt {
   kind: QuizKind;
   moduleId: string;
@@ -30,6 +37,7 @@ export interface CurrentAttempt {
   total: number;
   reviewItems: QuizReviewItem[];
   startedAt: string;
+  challenge?: AttemptChallenge;
 }
 
 export interface QuizResult {
@@ -42,6 +50,7 @@ export interface QuizResult {
   accuracy: number;
   pointsEarned: number;
   reviewItems: QuizReviewItem[];
+  challenge?: AttemptChallenge;
 }
 
 export interface DailyResult {

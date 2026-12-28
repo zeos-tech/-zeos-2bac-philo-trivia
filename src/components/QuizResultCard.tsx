@@ -9,6 +9,8 @@ import { PromoSlot } from "@/components/site/PromoSlot";
 import { getMasteryLabel } from "@/lib/scoring";
 import { mistakeCountLabel } from "@/i18n/labels";
 import { getModulePath } from "@/lib/curriculum";
+import { challengeUrl } from "@/lib/challenge";
+import { downloadScorecard } from "@/lib/scorecard";
 import { cn } from "@/lib/utils";
 import type { QuizResult } from "@/types/quiz";
 
@@ -18,6 +20,7 @@ interface QuizResultCardProps {
   onClose: () => void;
   onRetry: () => void;
   onReviewMistakes: () => void;
+  onChallenge: () => void;
 }
 
 /**
@@ -30,6 +33,7 @@ export function QuizResultCard({
   onClose,
   onRetry,
   onReviewMistakes,
+  onChallenge,
 }: QuizResultCardProps) {
   const [shareState, setShareState] = useState<"idle" | "copied">("idle");
   const headingRef = useRef<HTMLHeadingElement>(null);
@@ -59,12 +63,25 @@ export function QuizResultCard({
   )[0];
   const reviewPath =
     result.kind === "module" ? getModulePath(result.moduleId) : undefined;
+  const challengeLink = result.challenge
+    ? challengeUrl(result.moduleId, result.challenge.seed, result.correct)
+    : null;
+  const challengeOutcome =
+    result.challenge?.beat === undefined
+      ? null
+      : result.correct > result.challenge.beat
+        ? "فزت"
+        : result.correct === result.challenge.beat
+          ? "تعادل"
+          : "لم تتغلبه هذه المرة";
 
   const shareResult = async () => {
-    const text = `حصلت على ${result.correct}/${result.total} في ${title} — رحلة الفيلسوف`;
+    const text = challengeLink
+      ? `جبت ${result.correct}/${result.total} في ${title} — هل تتغلبني؟`
+      : `حصلت على ${result.correct}/${result.total} في ${title} — رحلة الفيلسوف`;
     const path =
       result.kind === "module" ? getModulePath(result.moduleId) : undefined;
-    const url = `${window.location.origin}${path ?? "/"}`;
+    const url = challengeLink ?? `${window.location.origin}${path ?? "/"}`;
 
     try {
       if (navigator.share) {
@@ -111,6 +128,16 @@ export function QuizResultCard({
           </div>
         ))}
       </dl>
+
+      {result.challenge?.beat !== undefined && challengeOutcome && (
+        <div className="margin-note mx-5 mb-4">
+          <p className="text-[13px] text-ink-3">تحدي صديق</p>
+          <p className="mt-0.5 text-sm text-ink">
+            صديقك أجاب صحيحاً على {result.challenge.beat} من {result.total} —{" "}
+            {challengeOutcome}
+          </p>
+        </div>
+      )}
 
       {weakest && result.correct < result.total && (
         <div className="margin-note mx-5 mb-4">
@@ -229,6 +256,20 @@ export function QuizResultCard({
           </Button>
         )}
 
+        {result.kind === "module" && (
+          <Button variant="outline" onClick={onChallenge}>
+            تحدَّ صديقاً
+          </Button>
+        )}
+
+        <button
+          type="button"
+          onClick={() => void downloadScorecard(result)}
+          className={buttonStyles({ variant: "quiet" })}
+        >
+          حمّل بطاقة النتيجة
+        </button>
+
         <button
           type="button"
           onClick={shareResult}
@@ -237,7 +278,11 @@ export function QuizResultCard({
             className: "ms-auto",
           })}
         >
-          {shareState === "copied" ? "تم نسخ الرابط" : "شارك نتيجتك"}
+          {shareState === "copied"
+            ? "تم نسخ الرابط"
+            : challengeLink
+              ? "شارك التحدي"
+              : "شارك نتيجتك"}
         </button>
       </div>
 

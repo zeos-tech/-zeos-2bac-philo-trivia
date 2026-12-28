@@ -25,6 +25,7 @@ import {
 } from "@/lib/curriculum";
 import { buttonStyles } from "@/components/ui/Button";
 import { SITE } from "@/lib/site";
+import { challengeHref } from "@/lib/challenge";
 import type { Module } from "@/types";
 
 /**
@@ -94,13 +95,21 @@ export function ModulePage({
         <p className="text-[13px] leading-[1.7] text-ink-2">
           {MODULE_PAGE_COPY.startNote}
         </p>
-        <Link
-          href={playHref(module.id)}
-          className={buttonStyles({ className: "shrink-0" })}
-        >
-          <Play aria-hidden="true" className="h-4 w-4" strokeWidth={1.5} />
-          {MODULE_PAGE_COPY.startCta}
-        </Link>
+        <div className="flex flex-wrap items-center gap-2">
+          <Link
+            href={challengeHref(module.id)}
+            className={buttonStyles({ variant: "outline", className: "shrink-0" })}
+          >
+            {MODULE_PAGE_COPY.challengeCta}
+          </Link>
+          <Link
+            href={playHref(module.id)}
+            className={buttonStyles({ className: "shrink-0" })}
+          >
+            <Play aria-hidden="true" className="h-4 w-4" strokeWidth={1.5} />
+            {MODULE_PAGE_COPY.startCta}
+          </Link>
+        </div>
       </section>
 
       <section className="mt-12">

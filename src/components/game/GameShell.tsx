@@ -9,6 +9,11 @@ import { ConfirmDialog } from "@/components/ui/ConfirmDialog";
 import { MODULE_QUERY_PARAM, PLAY_ANCHOR } from "@/lib/routes";
 import { scrollToId } from "@/lib/scroll";
 import { getModuleById } from "@/lib/curriculum";
+import {
+  BEAT_PARAM,
+  CHALLENGE_PARAM,
+  SEED_PARAM,
+} from "@/lib/challenge";
 import { useGameStore } from "@/store/useStore";
 
 /**
@@ -25,6 +30,7 @@ export function GameShell() {
     (state) => state.startDailyChallenge,
   );
   const startReview = useGameStore((state) => state.startReview);
+  const startChallenge = useGameStore((state) => state.startChallenge);
   const startReviewFromResult = useGameStore(
     (state) => state.startReviewFromResult,
   );
@@ -45,9 +51,33 @@ export function GameShell() {
   });
 
   useEffect(() => {
-    const moduleId = new URLSearchParams(window.location.search).get(
-      MODULE_QUERY_PARAM,
-    );
+    const params = new URLSearchParams(window.location.search);
+
+    // A challenge link: /?challenge=<module>&seed=<n>&beat=<score>#play
+    const challengeModule = params.get(CHALLENGE_PARAM);
+    if (challengeModule) {
+      if (getModuleById(challengeModule)) {
+        const rawSeed = Number(params.get(SEED_PARAM));
+        const rawBeat = Number(params.get(BEAT_PARAM));
+        const seed =
+          Number.isFinite(rawSeed) && rawSeed > 0
+            ? Math.floor(rawSeed)
+            : undefined;
+        const beat =
+          params.has(BEAT_PARAM) && Number.isFinite(rawBeat) && rawBeat >= 0
+            ? Math.floor(rawBeat)
+            : undefined;
+        startChallenge(challengeModule, seed, beat);
+      }
+      const url = new URL(window.location.href);
+      url.searchParams.delete(CHALLENGE_PARAM);
+      url.searchParams.delete(SEED_PARAM);
+      url.searchParams.delete(BEAT_PARAM);
+      window.history.replaceState({}, "", url);
+      return;
+    }
+
+    const moduleId = params.get(MODULE_QUERY_PARAM);
     if (!moduleId) return;
 
     if (!getModuleById(moduleId)) {
@@ -60,7 +90,7 @@ export function GameShell() {
     if (!useGameStore.getState().currentAttempt) {
       startModuleQuiz(moduleId);
     }
-  }, [startModuleQuiz]);
+  }, [startModuleQuiz, startChallenge]);
 
   useEffect(() => {
     if (startedAt) {
@@ -86,11 +116,19 @@ export function GameShell() {
       startReview();
       return;
     }
+    if (lastResult.kind === "challenge") {
+      startChallenge(lastResult.moduleId, lastResult.challenge?.seed);
+      return;
+    }
     startModuleQuiz(lastResult.moduleId);
   };
 
   const handleReviewMistakes = () => {
     if (lastResult) startReviewFromResult(lastResult);
+  };
+
+  const handleChallenge = () => {
+    if (lastResult) startChallenge(lastResult.moduleId);
   };
 
   return (
@@ -126,6 +164,7 @@ export function GameShell() {
               onClose={clearLastResult}
               onRetry={handleRetry}
               onReviewMistakes={handleReviewMistakes}
+              onChallenge={handleChallenge}
             />
           )}
           <LevelBrowser />

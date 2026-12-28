@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { shuffleArray } from "@/lib/utils";
+import { optionSeed, seededShuffle } from "@/lib/challenge";
 import { Button } from "@/components/ui/Button";
 import { QuizTimer } from "@/components/game/quiz/QuizTimer";
 import { AnswerOptions } from "@/components/game/quiz/AnswerOptions";
@@ -19,6 +20,8 @@ interface QuizCardProps {
   ) => AnswerScoreBreakdown | null;
   onNext: () => void;
   timeLimit: number;
+  /** When set, option order is derived from the seed so both players see the same. */
+  challengeSeed?: number;
 }
 
 /**
@@ -32,6 +35,7 @@ export function QuizCard({
   onAnswer,
   onNext,
   timeLimit,
+  challengeSeed,
 }: QuizCardProps) {
   const timed = mode === "timed";
 
@@ -47,13 +51,12 @@ export function QuizCard({
   const questionRef = useRef<HTMLHeadingElement>(null);
   const nextRef = useRef<HTMLButtonElement>(null);
 
-  const shuffled = useMemo(
-    () =>
-      shuffleArray(
-        question.options.map((text, index) => ({ text, index })),
-      ),
-    [question],
-  );
+  const shuffled = useMemo(() => {
+    const options = question.options.map((text, index) => ({ text, index }));
+    return challengeSeed !== undefined
+      ? seededShuffle(options, optionSeed(challengeSeed, question.id))
+      : shuffleArray(options);
+  }, [question, challengeSeed]);
   const shuffledOptions = useMemo(
     () => shuffled.map((option) => option.text),
     [shuffled],

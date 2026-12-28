@@ -8,12 +8,14 @@ import {
   yesterdayKey,
 } from "@/lib/daily";
 import { questionsForKeys } from "@/lib/questions";
+import { pickChallengeQuestions, randomSeed } from "@/lib/challenge";
 import {
   accuracyOf,
   calculateAnswerScore,
   type AnswerScoreBreakdown,
 } from "@/lib/scoring";
 import type {
+  AttemptChallenge,
   CurrentAttempt,
   DailyResult,
   MistakeMap,
@@ -27,7 +29,13 @@ import type {
 export type PendingStart =
   | { kind: "module"; moduleId: string }
   | { kind: "daily" }
-  | { kind: "review"; keys?: string[] };
+  | { kind: "review"; keys?: string[] }
+  | {
+      kind: "challenge";
+      moduleId: string;
+      seed?: number;
+      beat?: number;
+    };
 
 interface GameState {
   currentLevel: LevelId;
@@ -55,6 +63,7 @@ interface GameState {
   startDailyChallenge: () => void;
   startReview: (keys?: string[]) => void;
   startReviewFromResult: (result: QuizResult) => void;
+  startChallenge: (moduleId: string, seed?: number, beat?: number) => void;
   confirmPendingStart: () => void;
   cancelPendingStart: () => void;
   submitAnswer: (
@@ -137,6 +146,7 @@ function normalizeAttempt(value: unknown): CurrentAttempt | null {
     total: attempt.total ?? attempt.questions.length,
     reviewItems: attempt.reviewItems ?? [],
     startedAt: attempt.startedAt ?? new Date().toISOString(),
+    ...(attempt.challenge ? { challenge: attempt.challenge } : {}),
   };
 }
 
@@ -159,6 +169,7 @@ function normalizeResult(value: unknown): QuizResult | null {
       result.accuracy ?? accuracyOf(result.correct ?? 0, answered),
     pointsEarned: result.pointsEarned ?? 0,
     reviewItems: result.reviewItems ?? [],
+    ...(result.challenge ? { challenge: result.challenge } : {}),
   };
 }
 
@@ -194,6 +205,7 @@ export const useGameStore = create<GameState>()(
         moduleId: string,
         moduleTitle: string,
         questions: QuizQuestion[],
+        challenge?: AttemptChallenge,
       ) => {
         if (questions.length === 0) return;
 
@@ -210,6 +222,7 @@ export const useGameStore = create<GameState>()(
             total: questions.length,
             reviewItems: [],
             startedAt: new Date().toISOString(),
+            ...(challenge ? { challenge } : {}),
           },
         });
       };
@@ -239,6 +252,27 @@ export const useGameStore = create<GameState>()(
           REVIEW_TITLE,
           questionsForKeys(keys.slice(0, MAX_REVIEW)),
         );
+
+      const startChallengeNow = (
+        moduleId: string,
+        seed = randomSeed(),
+        beat?: number,
+      ) => {
+        const owner = getModuleById(moduleId);
+        if (!owner?.quiz?.length) return;
+
+        const questions = owner.quiz.map((question) => ({
+          ...question,
+          moduleId: owner.id,
+        }));
+        begin(
+          "challenge",
+          owner.id,
+          owner.title,
+          pickChallengeQuestions(questions, seed),
+          { seed, ...(beat !== undefined ? { beat } : {}) },
+        );
+      };
 
       return {
         ...INITIAL_DATA,
@@ -300,6 +334,26 @@ export const useGameStore = create<GameState>()(
           get().startReview(keys);
         },
 
+        startChallenge: (moduleId, seed, beat) => {
+          if (!getModuleById(moduleId)?.quiz?.length) return;
+
+          const attempt = get().currentAttempt;
+          if (attempt) {
+            // Already on this exact challenge: stay on it.
+            if (
+              attempt.kind === "challenge" &&
+              attempt.moduleId === moduleId &&
+              seed !== undefined &&
+              attempt.challenge?.seed === seed
+            ) {
+              return;
+            }
+            set({ pendingStart: { kind: "challenge", moduleId, seed, beat } });
+            return;
+          }
+          startChallengeNow(moduleId, seed, beat);
+        },
+
         confirmPendingStart: () => {
           const pending = get().pendingStart;
           set({ pendingStart: null });
@@ -307,6 +361,8 @@ export const useGameStore = create<GameState>()(
 
           if (pending.kind === "module") startModule(pending.moduleId);
           else if (pending.kind === "daily") startDaily();
+          else if (pending.kind === "challenge")
+            startChallengeNow(pending.moduleId, pending.seed, pending.beat);
           else startReviewNow(pending.keys ?? []);
         },
 
@@ -396,6 +452,7 @@ export const useGameStore = create<GameState>()(
             accuracy: accuracyOf(attempt.score, answered),
             pointsEarned: attempt.points,
             reviewItems: attempt.reviewItems,
+            ...(attempt.challenge ? { challenge: attempt.challenge } : {}),
           };
 
           const completedModules =
