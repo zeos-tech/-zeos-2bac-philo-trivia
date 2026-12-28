@@ -59,7 +59,7 @@ export interface SiteContent {
 export const SITE_CONTENT = {
   ar: {
     meta: {
-      title: "رحلة الفيلسوف — اختبار الفلسفة للباكالوريا المغربية",
+      title: "رحلة الفيلسوف | Zeos-Philo — اختبار الفلسفة لجميع المستويات",
       description:
         `تطبيق مجاني ومفتوح المصدر لمراجعة الفلسفة للباكالوريا المغربية: ${TOTAL_QUESTIONS} سؤالاً على ${TOTAL_MODULES} محاور و${LEVELS.length} مستويات، مع تصحيح فوري ومراجعة للأخطاء. يعمل دون إنترنت وبدون حساب.`,
       keywords: [
@@ -82,7 +82,7 @@ export const SITE_CONTENT = {
     hero: {
       eyebrow: "مجاني · مفتوح المصدر · بدون حساب",
       title: "رحلة الفيلسوف",
-      titleLine2: "اختبار الفلسفة للباكالوريا المغربية",
+      titleLine2: "الجذع المشترك · الأولى باك · الثانية باك",
       subtitle:
         `أسئلة اختيار متعدد على ${TOTAL_QUESTIONS} سؤالاً موزعة على ${TOTAL_MODULES} محاور و${LEVELS.length} مستويات، مع تصحيح فوري وشرح مبسط، وتحدٍّ يومي، وبنك أخطاء يعيد إليك ما أخطأت فيه.`,
       primaryCta: "ابدأ الاختبار الآن",
@@ -202,7 +202,7 @@ export const SITE_CONTENT = {
   },
   fr: {
     meta: {
-      title: "Philosophe 2BAC — quiz de philosophie pour le bac marocain",
+      title: "Philosophe (Zeos-Philo) — quiz de philosophie, du tronc commun au 2BAC",
       description:
         `Application gratuite et open source pour réviser la philosophie du baccalauréat marocain : ${TOTAL_QUESTIONS} questions, ${TOTAL_MODULES} thèmes, ${LEVELS.length} niveaux, correction immédiate et révision des erreurs. Sans compte, fonctionne hors ligne.`,
       keywords: [
@@ -343,7 +343,7 @@ export const SITE_CONTENT = {
   },
   en: {
     meta: {
-      title: "Philosophy Quiz for the Moroccan Baccalaureate (2BAC)",
+      title: "Philosophy Quiz (Zeos-Philo) — Moroccan high school, all levels",
       description:
         `Free, open-source philosophy revision for Moroccan Baccalaureate students: ${TOTAL_QUESTIONS} interactive questions across ${TOTAL_MODULES} themes and ${LEVELS.length} levels, with instant feedback and mistake review. No account, works offline.`,
       keywords: [

@@ -24,6 +24,7 @@ import {
   type LevelId,
 } from "@/lib/curriculum";
 import { buttonStyles } from "@/components/ui/Button";
+import { SITE } from "@/lib/site";
 import type { Module } from "@/types";
 
 /**
@@ -228,6 +229,14 @@ export function ModulePage({
         <p className="mt-2 max-w-lg text-[13px] leading-[1.8] text-ink-3">
           {MODULE_PAGE_COPY.disclaimer}
         </p>
+        <a
+          href={`${SITE.github}/issues/new?template=content-fix.yml`}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-2 inline-block text-[13px] text-ink-2 underline-offset-4 transition-colors hover:text-ink hover:underline"
+        >
+          وجدت خطأ في المحتوى؟ اقترح تصحيحاً
+        </a>
       </div>
     </div>
   );

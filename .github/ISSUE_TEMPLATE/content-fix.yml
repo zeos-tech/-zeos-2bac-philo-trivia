@@ -1,0 +1,44 @@
+name: Content fix
+description: Report a wrong answer key, explanation or question wording
+title: "[Content] "
+labels: ["content"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form for a question, its answer key or its explanation.
+        One report per question.
+  - type: input
+    id: module
+    attributes:
+      label: Module
+      description: Module id or title, e.g. `human-condition` أو «الوضع البشري»
+      placeholder: human-condition
+    validations:
+      required: true
+  - type: input
+    id: question
+    attributes:
+      label: Question
+      description: Question id (q12) or the first words of the question
+      placeholder: q12
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What is wrong
+      options:
+        - Answer key
+        - Explanation
+        - Question wording
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: What should it say instead
+      description: Explain the correction and, if you can, the page or lesson it comes from
+    validations:
+      required: true

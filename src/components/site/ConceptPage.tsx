@@ -5,6 +5,7 @@ import { PageSeo } from "@/components/site/PageSeo";
 import { SampleQuestionCard } from "@/components/site/SampleQuestionCard";
 import { ModuleMiniQuiz } from "@/components/site/ModuleMiniQuiz";
 import { buttonStyles } from "@/components/ui/Button";
+import { SITE } from "@/lib/site";
 import { getLevelCopy, getModuleCopy } from "@/i18n/curriculum-copy";
 import { CONCEPT_PAGE_COPY, MODULE_PAGE_COPY } from "@/i18n/labels";
 import { MODULE_PAGE_LOCALES } from "@/i18n/locales";
@@ -171,6 +172,14 @@ export function ConceptPage({
         <p className="mt-2 max-w-lg text-[13px] leading-[1.8] text-ink-3">
           {MODULE_PAGE_COPY.disclaimer}
         </p>
+        <a
+          href={`${SITE.github}/issues/new?template=content-fix.yml`}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-2 inline-block text-[13px] text-ink-2 underline-offset-4 transition-colors hover:text-ink hover:underline"
+        >
+          وجدت خطأ في المحتوى؟ اقترح تصحيحاً
+        </a>
       </div>
     </div>
   );
