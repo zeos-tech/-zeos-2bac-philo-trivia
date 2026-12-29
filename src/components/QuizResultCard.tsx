@@ -94,7 +94,7 @@ export function QuizResultCard({
   const shareResult = () => setShareOpen(true);
 
   return (
-    <div className="sheet enter">
+    <div className="sheet enter result-sheet">
       <header className="flex items-end justify-between gap-4 border-b border-rule px-5 py-4">
         <div className="min-w-0">
           <p className="truncate text-[13px] text-ink-3">{title}</p>

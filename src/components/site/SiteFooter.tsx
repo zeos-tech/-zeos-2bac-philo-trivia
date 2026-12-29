@@ -10,7 +10,7 @@ export function SiteFooter({ locale }: { locale: Locale }) {
 
   return (
     <footer className="mt-20 border-t border-rule">
-      <div className="mx-auto w-full max-w-6xl px-6 py-10 text-[13px] text-ink-3">
+      <div className="page-container py-10 text-[13px] text-ink-3">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-ink-2">{content.footer.made}</p>
 

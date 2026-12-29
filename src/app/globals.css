@@ -134,6 +134,26 @@
 }
 
 @layer components {
+  /* Main reading width: grows on laptop/desktop so the page uses the space. */
+  .page-container {
+    margin-inline: auto;
+    width: 100%;
+    max-width: 72rem;
+    padding-inline: 1.5rem;
+  }
+
+  @media (min-width: 1280px) {
+    .page-container {
+      max-width: 80rem;
+    }
+  }
+
+  @media (min-width: 1536px) {
+    .page-container {
+      max-width: 90rem;
+    }
+  }
+
   /* A sheet of paper: the one raised surface in the product. */
   .sheet {
     background-color: var(--sheet);
@@ -214,6 +234,24 @@ html[data-exam] [data-worksheet] {
   grid-template-columns: minmax(0, 1fr);
   max-width: 760px;
   margin-inline: auto;
+}
+
+/* The result is wider than the quiz: it has stats, a share bar and a review
+   list, so on laptop/desktop it earns the extra room. */
+@media (min-width: 1280px) {
+  html[data-exam] [data-worksheet] {
+    max-width: 880px;
+  }
+
+  html[data-exam] [data-worksheet]:has(.result-sheet) {
+    max-width: 1080px;
+  }
+}
+
+@media (min-width: 1536px) {
+  html[data-exam] [data-worksheet]:has(.result-sheet) {
+    max-width: 1280px;
+  }
 }
 
 /*

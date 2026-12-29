@@ -107,7 +107,7 @@ export function Hero({
   canStart?: boolean;
 }) {
   return (
-    <section data-marketing className="mx-auto w-full max-w-6xl px-6 pb-16 pt-14 lg:pt-20">
+    <section data-marketing className="page-container pb-16 pt-14 lg:pt-20">
       <div className="grid items-center gap-14 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-20">
         <div>
           <p className="text-[13px] text-ink-3">
@@ -159,7 +159,7 @@ export function StatsGrid({ content }: { content: SiteContent }) {
     <section
       aria-label={content.hero.title}
       data-marketing
-      className="mx-auto w-full max-w-6xl px-6"
+      className="page-container"
     >
       <dl className="grid grid-cols-2 gap-y-6 border-y border-rule py-6 sm:grid-cols-4">
         {content.stats.map((stat, index) => (
@@ -203,7 +203,7 @@ function SectionHead({
 
 export function FeatureGrid({ content }: { content: SiteContent }) {
   return (
-    <section data-marketing className="mx-auto w-full max-w-6xl px-6 py-20">
+    <section data-marketing className="page-container py-20">
       <SectionHead
         title={content.features.title}
         intro={content.features.intro}
@@ -236,7 +236,7 @@ export function CurriculumList({
     <section
       id="curriculum"
       data-marketing
-      className="mx-auto w-full max-w-6xl scroll-mt-8 px-6 py-20"
+      className="page-container scroll-mt-8 py-20"
     >
       <SectionHead
         title={content.curriculum.title}
@@ -306,7 +306,7 @@ export function CurriculumList({
 
 export function HowItWorks({ content }: { content: SiteContent }) {
   return (
-    <section data-marketing className="mx-auto w-full max-w-6xl px-6 py-20">
+    <section data-marketing className="page-container py-20">
       <SectionHead title={content.how.title} />
 
       <ol className="mt-8 grid gap-8 border-t border-rule pt-8 sm:grid-cols-3">

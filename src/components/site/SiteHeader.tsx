@@ -12,7 +12,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
 
   return (
     <header className="border-b border-rule">
-      <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-4 px-6">
+      <div className="page-container flex h-16 items-center justify-between gap-4">
         <Link
           href={localePath(locale)}
           className="flex items-baseline gap-2 rounded-lg leading-none"

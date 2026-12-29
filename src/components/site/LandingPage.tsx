@@ -41,7 +41,7 @@ export function LandingPage({
       <Hero content={content} playHref={playHref} canStart={Boolean(game)} />
       {showStats && <StatsGrid content={content} />}
       {dashboard && game && (
-        <section className="mx-auto w-full max-w-6xl px-6 pt-10">
+        <section className="page-container pt-10">
           <ExamMode />
           <div
             data-worksheet
