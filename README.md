@@ -17,7 +17,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/zeos-tech/-zeos-2bac-philo-trivia/actions/workflows/deploy.yml"><img alt="Deploy" src="https://img.shields.io/github/actions/workflow/status/zoes-tech/-zeos-2bac-philo-trivia/deploy.yml?style=for-the-badge&label=deploy&labelColor=1c1a17&color=2f6b4f" /></a>
+  <a href="https://github.com/zeos-tech/-zeos-2bac-philo-trivia/actions/workflows/deploy.yml"><img alt="Deploy" src="https://img.shields.io/github/actions/workflow/status/zeos-tech/-zeos-2bac-philo-trivia/deploy.yml?style=for-the-badge&label=deploy&labelColor=1c1a17&color=2f6b4f" /></a>
   <img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-1c1a17?style=for-the-badge&labelColor=1c1a17&color=b03a2c" />
   <img alt="Next.js 16" src="https://img.shields.io/badge/Next.js-16-1c1a17?style=for-the-badge&labelColor=1c1a17" />
   <img alt="Arabic RTL" src="https://img.shields.io/badge/Arabic-RTL-1c1a17?style=for-the-badge&labelColor=b03a2c" />
