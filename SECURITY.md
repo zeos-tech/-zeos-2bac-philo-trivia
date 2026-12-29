@@ -4,7 +4,7 @@
 
 Please use GitHub's private vulnerability reporting:
 
-<https://github.com/zoes-tech/-zeos-2bac-philo-trivia/security/advisories/new>
+<https://github.com/zeos-tech/-zeos-2bac-philo-trivia/security/advisories/new>
 
 Do not open a public issue for a vulnerability. Include the affected URL or file,
 reproduction steps, and impact. This is a volunteer open-source project, so there
