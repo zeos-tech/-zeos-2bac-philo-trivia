@@ -34,6 +34,11 @@ export function RootShell({
         <Script id="theme-boot" strategy="beforeInteractive">
           {`(function(){try{var t=localStorage.getItem("zeos-theme");if(t==="light"||t==="dark"){document.documentElement.style.colorScheme=t;document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){m.setAttribute("content",t==="dark"?"#14120f":"#f6f1e7")})}}catch(e){}})()`}
         </Script>
+        {/* Capture the install prompt before hydration so it is never missed. */}
+        {/* eslint-disable-next-line @next/next/no-before-interactive-script-outside-document */}
+        <Script id="install-boot" strategy="beforeInteractive">
+          {`(function(){window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__zeosInstallPrompt=e;window.dispatchEvent(new Event("zeos-install-available"))})})()`}
+        </Script>
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:start-3 focus:z-50 focus:rounded-lg focus:bg-action focus:px-4 focus:py-2 focus:text-sm focus:text-on-action"

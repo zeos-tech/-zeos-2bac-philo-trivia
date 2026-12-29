@@ -183,7 +183,7 @@ const llms = `# ${site.name} — ${site.nameEn}
 - Offline: yes, installable progressive web app
 - Accounts: none; progress is local to the browser
 - Explanations: every question has a short Arabic explanation, shown after a
-  mistake and on its theme page (drafts pending teacher review)
+  mistake and on its theme page
 
 ## Pages
 

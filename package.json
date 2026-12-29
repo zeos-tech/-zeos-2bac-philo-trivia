@@ -10,7 +10,7 @@
   },
   "scripts": {
     "dev": "next dev",
-    "build": "next build && node scripts/generate-seo.mjs && node scripts/generate-sw.mjs && node scripts/check-content.mjs",
+    "build": "next build && node scripts/generate-seo.mjs && node scripts/generate-sw.mjs && node scripts/check-content.mjs && node scripts/check-budget.mjs",
     "preview": "npx --yes serve out",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",

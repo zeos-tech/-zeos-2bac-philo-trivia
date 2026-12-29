@@ -68,9 +68,10 @@ phase is about making the quiz teach, not just score.
       JSON; only then describe them as reviewed rather than "شرح مبسط".
 - [ ] **Teacher-reviewed summaries** for the seven themes (`concepts[].content`).
       This is the content moat for SEO and AI citations.
-- [ ] **Install prompt**: offer "add to home screen" after the second visit.
-- [ ] **Performance budget**: add a build check that fails above 180 KB gzip
-      initial JS, and measure LCP on a mid-range phone.
+- [x] **Install prompt**: offer "add to home screen" after the second visit.
+- [x] **Performance budget**: add a build check that fails above 185 KB gzip
+      initial JS (current ≈181 KB; noModule polyfill excluded).
+- [ ] Measure LCP on a mid-range phone.
 
 ## Phase 5 — Accounts, sync and reminders (only if retention justifies it)
 

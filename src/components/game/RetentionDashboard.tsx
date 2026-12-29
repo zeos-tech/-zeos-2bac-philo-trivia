@@ -11,6 +11,7 @@ import { DASHBOARD_ANCHOR, PLAY_ANCHOR } from "@/lib/routes";
 import { useGameStore } from "@/store/useStore";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/Button";
+import { InstallPrompt } from "@/components/InstallPrompt";
 import { PromoSlot } from "@/components/site/PromoSlot";
 
 /**
@@ -59,6 +60,7 @@ export function RetentionDashboard() {
       aria-label="لوحة التقدم"
       className="sheet scroll-mt-6"
     >
+      <InstallPrompt />
       <header className="flex items-baseline justify-between gap-3 px-5 pb-3 pt-4">
         <h2 className="font-sans text-[15px] font-medium text-ink">
           لوحة التقدم
