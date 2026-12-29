@@ -2,8 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ChevronRight } from "lucide-react";
-import { Button, buttonStyles } from "@/components/ui/Button";
+import { ChevronRight, Download, Share2 } from "lucide-react";
+import { Button } from "@/components/ui/Button";
 import { PenMark } from "@/components/ui/PenMark";
 import { ShareResultDialog } from "@/components/ShareResultDialog";
 import { PromoSlot } from "@/components/site/PromoSlot";
@@ -136,6 +136,47 @@ export function QuizResultCard({
         </div>
       )}
 
+      <div className="margin-note margin-note--tint mx-5 mb-4 flex flex-col gap-3 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex items-start gap-3">
+          <span
+            aria-hidden="true"
+            className="grid h-9 w-9 shrink-0 place-items-center rounded-lg border border-pen/30 bg-sheet text-pen"
+          >
+            <Share2 className="h-4 w-4" />
+          </span>
+          <div className="min-w-0">
+            <p className="text-sm text-ink">شارك نتيجتك وتحدَّ أصدقاءك</p>
+            <p className="mt-0.5 text-[13px] leading-[1.7] text-ink-2">
+              بطاقة نتيجة مع رمز QR للتحدي، ونصوص جاهزة لواتساب وإنستغرام
+              وفيسبوك.
+            </p>
+          </div>
+        </div>
+        <div className="flex flex-wrap gap-2 sm:shrink-0">
+          <Button
+            size="sm"
+            onClick={shareResult}
+            className="flex-1 sm:flex-none"
+          >
+            <Share2 aria-hidden="true" className="h-3.5 w-3.5" />
+            شارك النتيجة
+          </Button>
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() =>
+              void downloadScorecard(result, {
+                challengeUrl: challengeLink ?? undefined,
+              })
+            }
+            className="flex-1 sm:flex-none"
+          >
+            <Download aria-hidden="true" className="h-3.5 w-3.5" />
+            حمّل البطاقة
+          </Button>
+        </div>
+      </div>
+
       {weakest && result.correct < result.total && (
         <div className="margin-note mx-5 mb-4">
           <p className="text-[13px] text-ink-3">أكثر ما يحتاج مراجعة</p>
@@ -258,27 +299,6 @@ export function QuizResultCard({
             تحدَّ صديقاً
           </Button>
         )}
-
-        <button
-          type="button"
-          onClick={() => void downloadScorecard(result, {
-            challengeUrl: challengeLink ?? undefined,
-          })}
-          className={buttonStyles({ variant: "quiet" })}
-        >
-          حمّل بطاقة النتيجة
-        </button>
-
-        <button
-          type="button"
-          onClick={shareResult}
-          className={buttonStyles({
-            variant: "quiet",
-            className: "ms-auto",
-          })}
-        >
-          شارك النتيجة
-        </button>
       </div>
 
       {shareOpen && (
