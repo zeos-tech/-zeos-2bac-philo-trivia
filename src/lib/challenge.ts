@@ -49,6 +49,21 @@ export function randomSeed(): number {
   return Math.floor(Math.random() * 900000) + 100000;
 }
 
+/** Stable seed for a normal result, so sharing the same result gives one challenge. */
+export function resultSeed(
+  moduleId: string,
+  correct: number,
+  total: number,
+): number {
+  let hash = 2166136261;
+  const key = `${moduleId}:${correct}:${total}`;
+  for (let index = 0; index < key.length; index += 1) {
+    hash ^= key.charCodeAt(index);
+    hash = Math.imul(hash, 16777619);
+  }
+  return (Math.abs(hash) % 900000) + 100000;
+}
+
 /** Relative link to a 10-question challenge, optionally with the score to beat. */
 export function challengeHref(
   moduleId: string,
@@ -67,6 +82,8 @@ export function challengeUrl(
   moduleId: string,
   seed: number,
   beat: number,
+  origin = typeof window !== "undefined" ? window.location.origin : "",
 ): string {
-  return `${window.location.origin}${challengeHref(moduleId, seed, beat)}`;
+  const href = challengeHref(moduleId, seed, beat);
+  return origin ? `${origin}${href}` : href;
 }

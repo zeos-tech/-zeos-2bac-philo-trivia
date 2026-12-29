@@ -68,12 +68,14 @@ has no account.
   own quiz; answering it correctly removes it.
 - **Resume**: an interrupted quiz is persisted; one confirmation protects it if
   you start something else.
-- **Challenge a friend**: a link carries a seed and a score (`?challenge=…&seed=…&beat=…`);
-  both players get the same 10 questions in the same option order, and the
-  bulletin says who won. No backend.
-- **Share card**: the result can be downloaded as a 1080×1080 PNG with the
-  score, module and the site address, and on phones that support file sharing
-  the image is attached to the native share sheet.
+- **Challenge a friend**: every module result builds a link carrying a seed and
+  the score (`?challenge=…&seed=…&beat=…`); both players get the same 10
+  questions in the same option order, and the bulletin says who won. No backend.
+- **Share card**: the result generates a 1080×1080 PNG with the score, module,
+  site address and a QR code to the challenge link. The share sheet offers the
+  image with native file sharing on phones, a copyable challenge link, and
+  ready-to-post captions for WhatsApp, Instagram and Facebook with UTM-tagged
+  links.
 - **Projector mode**: larger type and a forced light scheme for a teacher
   projecting a quiz to a class.
 - **Study mode**: no timer, no speed bonus.

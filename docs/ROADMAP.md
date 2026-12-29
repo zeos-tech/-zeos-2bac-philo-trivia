@@ -95,8 +95,11 @@ only then, a showcase for ZEOS products can be added.
 
 - [ ] Product pages with real, verifiable descriptions (no placeholders).
 - [ ] One low-friction capture, clearly optional.
-- [ ] Shareable result cards with a branded image.
-- [ ] UTM convention and a privacy page in Arabic, French and English.
+- [x] Shareable result cards with a branded image (QR challenge link and
+      ready captions for WhatsApp, Instagram and Facebook).
+- [x] UTM convention on shared links (`utm_source=whatsapp|instagram|facebook`,
+      `utm_medium=share`, `utm_campaign=result`); the privacy page covers it in
+      Arabic, French and English.
 
 **Do not** gate the quiz, add interstitials, or sell student data.
 

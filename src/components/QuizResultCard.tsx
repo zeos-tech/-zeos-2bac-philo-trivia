@@ -5,12 +5,13 @@ import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import { Button, buttonStyles } from "@/components/ui/Button";
 import { PenMark } from "@/components/ui/PenMark";
+import { ShareResultDialog } from "@/components/ShareResultDialog";
 import { PromoSlot } from "@/components/site/PromoSlot";
 import { getMasteryLabel } from "@/lib/scoring";
 import { mistakeCountLabel } from "@/i18n/labels";
 import { getModulePath } from "@/lib/curriculum";
-import { challengeUrl } from "@/lib/challenge";
-import { downloadScorecard, renderScorecard } from "@/lib/scorecard";
+import { challengeUrl, resultSeed } from "@/lib/challenge";
+import { downloadScorecard } from "@/lib/scorecard";
 import { cn } from "@/lib/utils";
 import type { QuizResult } from "@/types/quiz";
 
@@ -35,13 +36,16 @@ export function QuizResultCard({
   onReviewMistakes,
   onChallenge,
 }: QuizResultCardProps) {
-  const [shareState, setShareState] = useState<"idle" | "copied">("idle");
+  const [shareOpen, setShareOpen] = useState(false);
   const headingRef = useRef<HTMLHeadingElement>(null);
 
   // The bulletin replaces the quiz; move focus so it is announced, not skipped.
   useEffect(() => {
     headingRef.current?.focus({ preventScroll: true });
   }, []);
+
+  const origin =
+    typeof window !== "undefined" ? window.location.origin : "";
 
   const mastery = getMasteryLabel(result.accuracy);
   const mistakes = result.reviewItems.filter((item) => !item.isCorrect);
@@ -63,9 +67,18 @@ export function QuizResultCard({
   )[0];
   const reviewPath =
     result.kind === "module" ? getModulePath(result.moduleId) : undefined;
-  const challengeLink = result.challenge
-    ? challengeUrl(result.moduleId, result.challenge.seed, result.correct)
+  const isModuleResult =
+    result.kind === "module" || result.kind === "challenge";
+  const modulePath = isModuleResult
+    ? getModulePath(result.moduleId)
+    : undefined;
+  const shareSeed =
+    result.challenge?.seed ??
+    resultSeed(result.moduleId, result.correct, result.total);
+  const challengeLink = isModuleResult
+    ? challengeUrl(result.moduleId, shareSeed, result.correct, origin)
     : null;
+  const siteUrl = origin ? `${origin}${modulePath ?? "/"}` : "/";
   const challengeOutcome =
     result.challenge?.beat === undefined
       ? null
@@ -75,44 +88,10 @@ export function QuizResultCard({
           ? "تعادل"
           : "لم تتغلبه هذه المرة";
 
-  const shareResult = async () => {
-    const text = challengeLink
-      ? `جبت ${result.correct}/${result.total} في ${title} — هل تتغلبني؟`
-      : `حصلت على ${result.correct}/${result.total} في ${title} — رحلة الفيلسوف`;
-    const path =
-      result.kind === "module" ? getModulePath(result.moduleId) : undefined;
-    const url = challengeLink ?? `${window.location.origin}${path ?? "/"}`;
-
-    try {
-      // On phones that can share files, send the scorecard image itself.
-      const blob = await renderScorecard(result);
-      if (blob) {
-        const file = new File([blob], "zeos-philo-score.png", {
-          type: "image/png",
-        });
-        if (
-          typeof navigator.canShare === "function" &&
-          navigator.canShare({ files: [file] })
-        ) {
-          await navigator.share({
-            title: "رحلة الفيلسوف",
-            text: `${text}\n${url}`,
-            files: [file],
-          });
-          return;
-        }
-      }
-      if (navigator.share) {
-        await navigator.share({ title: "رحلة الفيلسوف", text, url });
-        return;
-      }
-      await navigator.clipboard.writeText(`${text}\n${url}`);
-      setShareState("copied");
-      window.setTimeout(() => setShareState("idle"), 2000);
-    } catch {
-      // Sharing was cancelled or is unavailable; nothing to do.
-    }
-  };
+  // The share sheet generates the scorecard image, so the image is used for
+  // native sharing wherever the browser supports file sharing, and the same
+  // generated card plus ready promo captions is available everywhere else.
+  const shareResult = () => setShareOpen(true);
 
   return (
     <div className="sheet enter">
@@ -282,7 +261,9 @@ export function QuizResultCard({
 
         <button
           type="button"
-          onClick={() => void downloadScorecard(result)}
+          onClick={() => void downloadScorecard(result, {
+            challengeUrl: challengeLink ?? undefined,
+          })}
           className={buttonStyles({ variant: "quiet" })}
         >
           حمّل بطاقة النتيجة
@@ -296,13 +277,18 @@ export function QuizResultCard({
             className: "ms-auto",
           })}
         >
-          {shareState === "copied"
-            ? "تم نسخ الرابط"
-            : challengeLink
-              ? "شارك التحدي"
-              : "شارك نتيجتك"}
+          شارك النتيجة
         </button>
       </div>
+
+      {shareOpen && (
+        <ShareResultDialog
+          result={result}
+          challengeUrl={challengeLink}
+          siteUrl={siteUrl}
+          onClose={() => setShareOpen(false)}
+        />
+      )}
 
       <PromoSlot placement="result" />
     </div>

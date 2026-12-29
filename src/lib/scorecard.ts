@@ -12,8 +12,58 @@ const FONT_ARABIC = '"IBM Plex Sans Arabic", sans-serif';
 const FONT_READING = "Amiri, serif";
 const FONT_MONO = '"IBM Plex Mono", monospace';
 
+interface ScorecardOptions {
+  /** Absolute link to the seeded challenge; drawn as a QR code. */
+  challengeUrl?: string;
+}
+
+interface QrCode {
+  addData(data: string): void;
+  make(): void;
+  getModuleCount(): number;
+  isDark(row: number, col: number): boolean;
+}
+
+type QrFactory = (typeNumber: number, level: "L" | "M" | "Q" | "H") => QrCode;
+
+async function drawQr(
+  ctx: CanvasRenderingContext2D,
+  data: string,
+  top: number,
+  size: number,
+): Promise<void> {
+  const mod = await import("qrcode-generator");
+  const factory = ((mod as unknown as { default?: QrFactory }).default ??
+    mod) as unknown as QrFactory;
+  const qr = factory(0, "M");
+  qr.addData(data);
+  qr.make();
+
+  const count = qr.getModuleCount();
+  const margin = 4;
+  const cell = size / (count + margin * 2);
+  const left = SIZE / 2 - size / 2;
+
+  // Quiet zone keeps the code scannable against the sheet.
+  ctx.fillStyle = SHEET;
+  ctx.fillRect(left, top, size, size);
+
+  ctx.fillStyle = INK;
+  for (let row = 0; row < count; row += 1) {
+    for (let col = 0; col < count; col += 1) {
+      if (!qr.isDark(row, col)) continue;
+      const x = left + (col + margin) * cell;
+      const y = top + (row + margin) * cell;
+      ctx.fillRect(x, y, Math.ceil(cell), Math.ceil(cell));
+    }
+  }
+}
+
 /** Renders the result as a 1080×1080 PNG, drawn with the app's own tokens. */
-export async function renderScorecard(result: QuizResult): Promise<Blob | null> {
+export async function renderScorecard(
+  result: QuizResult,
+  options: ScorecardOptions = {},
+): Promise<Blob | null> {
   if (typeof document === "undefined") return null;
   await document.fonts.ready;
 
@@ -40,43 +90,61 @@ export async function renderScorecard(result: QuizResult): Promise<Blob | null> 
 
   ctx.fillStyle = INK;
   ctx.font = `400 64px ${FONT_READING}`;
-  ctx.fillText("رحلة الفيلسوف", SIZE / 2, 210);
+  ctx.fillText("رحلة الفيلسوف", SIZE / 2, 178);
 
   ctx.fillStyle = INK_2;
   ctx.font = `400 32px ${FONT_ARABIC}`;
-  ctx.fillText(result.moduleTitle ?? "اختبار الفلسفة", SIZE / 2, 272);
+  ctx.fillText(result.moduleTitle ?? "اختبار الفلسفة", SIZE / 2, 238);
 
   ctx.fillStyle = INK;
-  ctx.font = `400 176px ${FONT_MONO}`;
-  ctx.fillText(`${result.correct}/${result.total}`, SIZE / 2, 520);
+  ctx.font = `400 168px ${FONT_MONO}`;
+  ctx.fillText(`${result.correct}/${result.total}`, SIZE / 2, 462);
 
   ctx.fillStyle = INK_2;
   ctx.font = `400 36px ${FONT_ARABIC}`;
   ctx.fillText(
     `الدقة ${result.accuracy}% · ${result.pointsEarned} نقطة`,
     SIZE / 2,
-    596,
+    532,
   );
 
-  if (result.challenge?.beat !== undefined) {
+  const challengeUrl = options.challengeUrl?.trim();
+  const hasChallenge = Boolean(challengeUrl);
+
+  if (hasChallenge) {
     ctx.fillStyle = PEN;
     ctx.font = `400 32px ${FONT_ARABIC}`;
-    ctx.fillText(
-      `تحدي صديق: ${result.challenge.beat} من ${result.total}`,
-      SIZE / 2,
-      668,
-    );
+    const headline =
+      result.challenge?.beat !== undefined
+        ? `تحدي صديق: ${result.challenge.beat} من ${result.total} — هل تتغلبه؟`
+        : "هل تتغلبني؟";
+    ctx.fillText(headline, SIZE / 2, 600);
+  } else {
+    ctx.fillStyle = INK_2;
+    ctx.font = `400 32px ${FONT_ARABIC}`;
+    ctx.fillText("راجع الفلسفة وتحدَّ أصدقاءك", SIZE / 2, 600);
   }
 
   ctx.fillStyle = PEN;
-  ctx.fillRect(SIZE / 2 - 56, 722, 112, 4);
+  ctx.fillRect(SIZE / 2 - 56, 626, 112, 4);
+
+  if (hasChallenge && challengeUrl) {
+    await drawQr(ctx, challengeUrl, 642, 202);
+    ctx.fillStyle = INK_2;
+    ctx.font = `400 28px ${FONT_ARABIC}`;
+    ctx.fillText("امسح الرمز لقبول التحدي", SIZE / 2, 892);
+  } else {
+    ctx.fillStyle = INK_2;
+    ctx.font = `400 44px ${FONT_READING}`;
+    ctx.fillText("اختبارات مجانية للباكالوريا", SIZE / 2, 790);
+  }
 
   ctx.fillStyle = INK_3;
   ctx.font = `400 30px ${FONT_MONO}`;
-  ctx.fillText("zeos-philo.pages.dev", SIZE / 2, 900);
+  ctx.fillText("zeos-philo.pages.dev", SIZE / 2, 944);
 
   ctx.font = `400 28px ${FONT_ARABIC}`;
-  ctx.fillText("من ZEOS", SIZE / 2, 950);
+  ctx.fillText("من ZEOS", SIZE / 2, 984);
 
   ctx.direction = "ltr";
 
@@ -85,8 +153,11 @@ export async function renderScorecard(result: QuizResult): Promise<Blob | null> 
   );
 }
 
-export async function downloadScorecard(result: QuizResult): Promise<void> {
-  const blob = await renderScorecard(result);
+export async function downloadScorecard(
+  result: QuizResult,
+  options: ScorecardOptions = {},
+): Promise<void> {
+  const blob = await renderScorecard(result, options);
   if (!blob) return;
 
   const url = URL.createObjectURL(blob);
